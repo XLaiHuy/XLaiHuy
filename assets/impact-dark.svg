@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 116" width="100%" role="img" aria-label="Engineering &amp; Research Impact Metrics">
+  <rect x="0" y="4" width="282" height="108" rx="14" fill="#0d0e3b" stroke="#23266a" stroke-width="1.25"/>
+  <rect x="22" y="4" width="52" height="3" rx="1.5" fill="#38bdf8"/>
+  <text x="22" y="32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#7dd3fc">EDGE AI · CYBERTECH</text>
+  <text x="22" y="66" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#eef2fb">20 AI Streams</text>
+  <text x="22" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#a4aecb">4GB Jetson Orin · +162% FPS</text>
+  <rect x="306" y="4" width="282" height="108" rx="14" fill="#0d0e3b" stroke="#23266a" stroke-width="1.25"/>
+  <rect x="328" y="4" width="52" height="3" rx="1.5" fill="#818cf8"/>
+  <text x="328" y="32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#a5b4fc">NLP BENCHMARK</text>
+  <text x="328" y="66" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#eef2fb">372K Sentences</text>
+  <text x="328" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#a4aecb">14 LLMs · Kaggle 10/10</text>
+  <rect x="612" y="4" width="282" height="108" rx="14" fill="#0d0e3b" stroke="#23266a" stroke-width="1.25"/>
+  <rect x="634" y="4" width="52" height="3" rx="1.5" fill="#0ea5e9"/>
+  <text x="634" y="32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#7dd3fc">LEGAL SAFE-RAG</text>
+  <text x="634" y="66" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#eef2fb">0 / 140 Errors</text>
+  <text x="634" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#a4aecb">81.97% Hit@10 · 109 Tests</text>
+  <rect x="918" y="4" width="282" height="108" rx="14" fill="#0d0e3b" stroke="#23266a" stroke-width="1.25"/>
+  <rect x="940" y="4" width="52" height="3" rx="1.5" fill="#3e9bdc"/>
+  <text x="940" y="32" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#7cbdea">HONORS &amp; AWARDS</text>
+  <text x="940" y="66" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4" fill="#eef2fb">GPA 3.41 · 6×</text>
+  <text x="940" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#a4aecb">Top Faculty · OlpAI'26 · GPPM 3rd</text>
+</svg>
