@@ -1,0 +1,61 @@
+name: Court Duel Mini-Game
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+concurrency:
+  group: court-duel
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'court:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Simulate play and render scoreboard SVGs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          REPLY_FILE: ${{ runner.temp }}/court_reply.md
+        run: python scripts/play_court_duel.py
+
+      - name: Commit updated scoreboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/court-duel.json assets/court-duel-dark.svg assets/court-duel-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(court-duel): update scoreboard [skip ci]"
+            git push
+          fi
+
+      - name: Comment result and close issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPLY_FILE: ${{ runner.temp }}/court_reply.md
+        run: |
+          if [ -f "$REPLY_FILE" ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file "$REPLY_FILE"
+          fi
+          gh issue close "$ISSUE_NUMBER" --reason completed

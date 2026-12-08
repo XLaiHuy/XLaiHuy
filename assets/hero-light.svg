@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Phan Cao Huy — AI Engineer &amp; Researcher">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Phan Cao Huy — AI Engineer &amp; Software Builder">
   <defs>
     <clipPath id="banner-clip">
       <rect x="1" y="1" width="1198" height="318" rx="18"/>
@@ -14,54 +14,53 @@
       <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
     </linearGradient>
     <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.15" fill="rgba(10,112,184,0.08)"/>
+      <circle cx="1.5" cy="1.5" r="1.1" fill="rgba(10,112,184,0.075)"/>
     </pattern>
 
-    <radialGradient id="hex-aura-outer" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="48%" stop-color="#6366f1" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0a70b8" stop-opacity="0"/>
+    <radialGradient id="court-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="52%" stop-color="#6366f1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="hex-aura-hub" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="55%" stop-color="#0a70b8" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#0a70b8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="hex-node-hub" cx="34%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="35%" stop-color="#0ea5e9"/>
-      <stop offset="78%" stop-color="#0a70b8"/>
-      <stop offset="100%" stop-color="#4338ca"/>
-    </radialGradient>
-    <radialGradient id="hex-node-cyan" cx="32%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#bae6fd"/>
-      <stop offset="42%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#075985"/>
-    </radialGradient>
-    <radialGradient id="hex-node-indigo" cx="32%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#c7d2fe"/>
-      <stop offset="45%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#3730a3"/>
-    </radialGradient>
-    <radialGradient id="hex-node-soft" cx="34%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="52%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#0a70b8"/>
-    </radialGradient>
-    <linearGradient id="hex-edge-strong" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a70b8" stop-opacity="0.68"/>
-      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.58"/>
+    <linearGradient id="traj-grad" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#0a70b8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.95"/>
     </linearGradient>
+    <radialGradient id="ball-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0a70b8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0a70b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ball-core" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="48%" stop-color="#0a70b8"/>
+      <stop offset="100%" stop-color="#080830"/>
+    </radialGradient>
+
+    <path id="traj-arc" d="M 768,224 Q 934,34 1096,144"/>
 
     <style>
-      .pulse-hub { animation: corePulse 4s ease-in-out infinite; }
-      .synapse { animation: synPulse 3.2s ease-in-out infinite; }
-      @keyframes corePulse {
-        0%, 100% { opacity: 0.72; }
-        50% { opacity: 1; }
+      .traj-flow {
+        animation: dashFlow 1.4s linear infinite;
       }
-      @keyframes synPulse {
-        0%, 100% { opacity: 0.6; }
+      .target-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: targetPulse 2.6s ease-out infinite;
+      }
+      .hud-blink {
+        animation: hudFade 2.8s ease-in-out infinite;
+      }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 28; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes targetPulse {
+        0% { transform: scale(0.85); opacity: 0.75; }
+        70% { transform: scale(1.65); opacity: 0; }
+        100% { transform: scale(1.65); opacity: 0; }
+      }
+      @keyframes hudFade {
+        0%, 100% { opacity: 0.62; }
         50% { opacity: 1; }
       }
     </style>
@@ -72,126 +71,94 @@
     <rect x="1" y="1" width="1198" height="318" fill="url(#dot-grid)"/>
     <rect x="28" y="1" width="380" height="2.5" fill="url(#top-hairline)"/>
 
-    <!-- Left Column: Identity & Focus -->
-    <rect x="54" y="42" width="336" height="28" rx="14" fill="#dff0fc" stroke="#b3d9f4" stroke-width="1"/>
+    <!-- Left Column: Natural Identity & Focus -->
+    <rect x="54" y="42" width="268" height="28" rx="14" fill="#dff0fc" stroke="#b3d9f4" stroke-width="1"/>
     <circle cx="71" cy="56" r="3.5" fill="#0a70b8"/>
-    <text x="84" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#0a5a96">HCMOU CS HONORS · AI ENGINEER &amp; RESEARCHER</text>
+    <text x="84" y="60" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.9" fill="#0a5a96">HO CHI MINH CITY · AI &amp; SOFTWARE</text>
 
     <text x="54" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8" fill="#0b0c2b">Phan Cao Huy</text>
-    <text x="54" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="600" fill="#0a70b8">AI Engineer · Applied LLM, Computer Vision &amp; Edge AI</text>
+    <text x="54" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="600" fill="#0a70b8">AI Engineer · LLMs, Computer Vision &amp; Edge AI</text>
 
-    <text x="54" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#475375">Building verifiable Vision-Language &amp; Multi-LLM systems —</text>
-    <text x="54" y="220" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#475375">from PyTorch benchmarks to 20-stream Jetson Orin Edge deployments.</text>
+    <text x="54" y="198" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#475375">Curious about turning AI research into practical software —</text>
+    <text x="54" y="220" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#475375">from multimodal models and web apps to tinkering on edge hardware.</text>
 
     <rect x="54" y="248" width="134" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
     <text x="121.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Vision-Language</text>
-    <rect x="198" y="248" width="134" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
-    <text x="265.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Multi-LLM &amp; RAG</text>
-    <rect x="342" y="248" width="140" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
-    <text x="412.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Edge AI · Jetson</text>
-    <rect x="492" y="248" width="118" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
-    <text x="551.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Full-Stack AI</text>
+    <rect x="198" y="248" width="108" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
+    <text x="252.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">LLMs &amp; RAG</text>
+    <rect x="316" y="248" width="128" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
+    <text x="380.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Edge Tinkering</text>
+    <rect x="454" y="248" width="118" height="30" rx="8" fill="#ffffff" stroke="#c7daf0" stroke-width="1"/>
+    <text x="513.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#0b0c2b">Full-Stack AI</text>
 
-    <!-- Right Column: HeroNeuralCore 19-node Crystalline Hexagonal Lattice -->
-    <g transform="translate(975, 160) scale(0.62) translate(-260, -240)">
-      <circle cx="260.0" cy="240.0" r="218" fill="url(#hex-aura-outer)"/>
-      <circle class="pulse-hub" cx="260.0" cy="240.0" r="76" fill="url(#hex-aura-hub)"/>
+    <!-- Right Column: Tactical Court x AI Trajectory (Subtle CV HUD) -->
+    <g>
+      <circle cx="935" cy="172" r="195" fill="url(#court-glow)"/>
 
-      <circle cx="260.0" cy="240.0" r="172" stroke="rgba(10,112,184,0.22)" stroke-width="1" stroke-dasharray="4 6" fill="none"/>
-      <circle cx="260.0" cy="240.0" r="84" stroke="rgba(79,70,229,0.22)" stroke-width="1" fill="none"/>
+      <!-- Perspective Court Blueprint -->
+      <polygon points="715,252 785,164 1095,164 1152,252" fill="rgba(10,112,184,0.045)" stroke="rgba(10,112,184,0.34)" stroke-width="1.1" stroke-linejoin="round"/>
+      <line x1="840" y1="164" x2="792" y2="252" stroke="rgba(79,70,229,0.22)" stroke-width="0.9" stroke-dasharray="3 4"/>
+      <line x1="1048" y1="164" x2="1008" y2="252" stroke="rgba(79,70,229,0.22)" stroke-width="0.9" stroke-dasharray="3 4"/>
+      <line x1="945" y1="164" x2="905" y2="252" stroke="rgba(10,112,184,0.34)" stroke-width="1" stroke-dasharray="4 4"/>
+      <ellipse cx="925" cy="208" rx="34" ry="11" fill="none" stroke="rgba(79,70,229,0.22)" stroke-width="0.95"/>
 
-      <ellipse cx="260.0" cy="240.0" rx="208" ry="118" transform="rotate(-24 260.0 240.0)" stroke="rgba(10,112,184,0.34)" stroke-width="1.2" stroke-dasharray="6 8" fill="none"/>
-      <ellipse cx="260.0" cy="240.0" rx="204" ry="114" transform="rotate(26 260.0 240.0)" stroke="rgba(79,70,229,0.28)" stroke-width="1.15" stroke-dasharray="4 9" fill="none"/>
+      <!-- Basketball 3-Point Arc & Key -->
+      <path d="M 1032,172 Q 974,208 1040,246" fill="none" stroke="rgba(10,112,184,0.34)" stroke-width="1.15"/>
+      <polygon points="1055,192 1114,192 1126,222 1046,222" fill="none" stroke="rgba(79,70,229,0.22)" stroke-width="0.95"/>
 
-      <line x1="260.0" y1="240.0" x2="260.0" y2="156.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="240.0" x2="332.7" y2="198.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="240.0" x2="332.7" y2="282.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="240.0" x2="260.0" y2="324.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="240.0" x2="187.3" y2="282.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="240.0" x2="187.3" y2="198.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="156.0" x2="332.7" y2="198.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="332.7" y1="198.0" x2="332.7" y2="282.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="332.7" y1="282.0" x2="260.0" y2="324.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="324.0" x2="187.3" y2="282.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="187.3" y1="282.0" x2="187.3" y2="198.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="187.3" y1="198.0" x2="260.0" y2="156.0" stroke="url(#hex-edge-strong)" stroke-width="1.75" stroke-linecap="round"/>
-      <line x1="260.0" y1="156.0" x2="260.0" y2="68.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="260.0" y1="156.0" x2="188.0" y2="115.3" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="156.0" x2="332.0" y2="115.3" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="332.7" y1="198.0" x2="409.0" y2="154.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="332.7" y1="198.0" x2="332.0" y2="115.3" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="332.7" y1="198.0" x2="404.0" y2="240.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="332.7" y1="282.0" x2="409.0" y2="326.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="332.7" y1="282.0" x2="404.0" y2="240.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="332.7" y1="282.0" x2="332.0" y2="364.7" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="324.0" x2="260.0" y2="412.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="260.0" y1="324.0" x2="332.0" y2="364.7" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="324.0" x2="188.0" y2="364.7" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="187.3" y1="282.0" x2="111.0" y2="326.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="187.3" y1="282.0" x2="188.0" y2="364.7" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="187.3" y1="282.0" x2="116.0" y2="240.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="187.3" y1="198.0" x2="111.0" y2="154.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="187.3" y1="198.0" x2="116.0" y2="240.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="187.3" y1="198.0" x2="188.0" y2="115.3" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="68.0" x2="332.0" y2="115.3" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="332.0" y1="115.3" x2="409.0" y2="154.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="409.0" y1="154.0" x2="404.0" y2="240.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="404.0" y1="240.0" x2="409.0" y2="326.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="409.0" y1="326.0" x2="332.0" y2="364.7" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="332.0" y1="364.7" x2="260.0" y2="412.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="412.0" x2="188.0" y2="364.7" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="188.0" y1="364.7" x2="111.0" y2="326.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="111.0" y1="326.0" x2="116.0" y2="240.0" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="116.0" y1="240.0" x2="111.0" y2="154.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="111.0" y1="154.0" x2="188.0" y2="115.3" stroke="rgba(10,112,184,0.44)" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="188.0" y1="115.3" x2="260.0" y2="68.0" stroke="rgba(10,112,184,0.26)" stroke-width="1.05" stroke-linecap="round"/>
-      <line x1="260.0" y1="68.0" x2="409.0" y2="154.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="409.0" y1="154.0" x2="409.0" y2="326.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="409.0" y1="326.0" x2="260.0" y2="412.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="260.0" y1="412.0" x2="111.0" y2="326.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="111.0" y1="326.0" x2="111.0" y2="154.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="111.0" y1="154.0" x2="260.0" y2="68.0" stroke="rgba(79,70,229,0.18)" stroke-width="0.9" stroke-linecap="round"/>
-      <circle cx="260.0" cy="198.0" r="7.5" fill="#0a70b8" opacity="0.22"/>
-      <circle class="synapse" cx="260.0" cy="198.0" r="3.2" fill="#0a70b8"/>
-      <circle cx="296.4" cy="219.0" r="7.5" fill="#4f46e5" opacity="0.22"/>
-      <circle class="synapse" cx="296.4" cy="219.0" r="3.2" fill="#4f46e5"/>
-      <circle cx="223.6" cy="261.0" r="7.5" fill="#0284c7" opacity="0.22"/>
-      <circle class="synapse" cx="223.6" cy="261.0" r="3.2" fill="#0284c7"/>
-      <circle cx="296.4" cy="261.0" r="7.5" fill="#6366f1" opacity="0.22"/>
-      <circle class="synapse" cx="296.4" cy="261.0" r="3.2" fill="#6366f1"/>
-      <circle cx="260.0" cy="240.0" r="28.5" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="260.0" cy="240.0" r="15.0" fill="url(#hex-node-hub)" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
-      <circle cx="256.0" cy="235.5" r="3.5" fill="rgba(255,255,255,0.72)"/>
-      <circle cx="260.0" cy="156.0" r="18.1" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="260.0" cy="156.0" r="9.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="332.7" cy="198.0" r="16.1" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="332.7" cy="198.0" r="8.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="332.7" cy="282.0" r="18.1" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="332.7" cy="282.0" r="9.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="260.0" cy="324.0" r="16.1" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="260.0" cy="324.0" r="8.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="187.3" cy="282.0" r="18.1" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="187.3" cy="282.0" r="9.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="187.3" cy="198.0" r="16.1" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="187.3" cy="198.0" r="8.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="260.0" cy="68.0" r="14.2" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="260.0" cy="68.0" r="7.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="332.0" cy="115.3" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="409.0" cy="154.0" r="14.2" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="409.0" cy="154.0" r="7.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="404.0" cy="240.0" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="409.0" cy="326.0" r="14.2" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="409.0" cy="326.0" r="7.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="332.0" cy="364.7" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="260.0" cy="412.0" r="14.2" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="260.0" cy="412.0" r="7.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="188.0" cy="364.7" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="111.0" cy="326.0" r="14.2" fill="rgba(10,112,184,0.16)"/>
-      <circle cx="111.0" cy="326.0" r="7.5" fill="url(#hex-node-cyan)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="116.0" cy="240.0" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="111.0" cy="154.0" r="14.2" fill="rgba(99,102,241,0.16)"/>
-      <circle cx="111.0" cy="154.0" r="7.5" fill="url(#hex-node-indigo)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
-      <circle cx="188.0" cy="115.3" r="5.5" fill="url(#hex-node-soft)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
+      <!-- Isometric Volleyball Net -->
+      <polygon points="945,118 905,200 905,228 945,146" fill="rgba(79,70,229,0.08)"/>
+      <line x1="945" y1="125.0" x2="905" y2="207.0" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="945" y1="132.0" x2="905" y2="214.0" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="945" y1="139.0" x2="905" y2="221.0" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="937.0" y1="134.4" x2="937.0" y2="162.4" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="929.0" y1="150.8" x2="929.0" y2="178.8" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="921.0" y1="167.2" x2="921.0" y2="195.2" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="913.0" y1="183.6" x2="913.0" y2="211.6" stroke="rgba(79,70,229,0.28)" stroke-width="0.8"/>
+      <line x1="945" y1="164" x2="945" y2="116" stroke="rgba(11,12,43,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="905" y1="252" x2="905" y2="198" stroke="rgba(11,12,43,0.55)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="945" y1="118" x2="905" y2="200" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="945" y1="146" x2="905" y2="228" stroke="rgba(79,70,229,0.22)" stroke-width="1" stroke-linecap="round"/>
+
+      <!-- Basketball Stanchion, Backboard & Rim -->
+      <line x1="1124" y1="204" x2="1124" y2="122" stroke="rgba(71,83,117,0.55)" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="1124" y1="132" x2="1116" y2="132" stroke="rgba(71,83,117,0.55)" stroke-width="1.4"/>
+      <line x1="1116" y1="112" x2="1116" y2="152" stroke="rgba(10,112,184,0.65)" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="1116" y1="144" x2="1109" y2="144" stroke="#0a70b8" stroke-width="1.5"/>
+      <ellipse cx="1096" cy="144" rx="13" ry="4.6" fill="none" stroke="#0a70b8" stroke-width="1.7"/>
+      <line x1="1084" y1="145" x2="1089" y2="161" stroke="rgba(79,70,229,0.22)" stroke-width="0.9"/>
+      <line x1="1108" y1="145" x2="1103" y2="161" stroke="rgba(79,70,229,0.22)" stroke-width="0.9"/>
+      <line x1="1096" y1="149" x2="1096" y2="162" stroke="rgba(79,70,229,0.22)" stroke-width="0.9"/>
+
+      <!-- Launch & Target HUD Markers -->
+      <circle cx="768" cy="224" r="5.5" fill="none" stroke="#0a70b8" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="768" cy="224" r="2.2" fill="#0a70b8"/>
+      <ellipse class="target-ring" cx="1096" cy="144" rx="14" ry="5.5" fill="none" stroke="#0a70b8" stroke-width="1.2"/>
+
+      <!-- Animated Parabolic Trajectory -->
+      <use xlink:href="#traj-arc" stroke="rgba(10,112,184,0.16)" stroke-width="4" stroke-linecap="round"/>
+      <use xlink:href="#traj-arc" class="traj-flow" stroke="url(#traj-grad)" stroke-width="1.7" stroke-dasharray="7 7" stroke-linecap="round"/>
+
+      <!-- CV Tracking Bracket at Apex (933, 109) -->
+      <g stroke="rgba(10,112,184,0.78)" stroke-width="1.2" fill="none">
+        <path d="M 917,101 L 917,95 L 923,95"/>
+        <path d="M 943,95 L 949,95 L 949,101"/>
+        <path d="M 917,117 L 917,123 L 923,123"/>
+        <path d="M 943,123 L 949,123 L 949,117"/>
+      </g>
+      <text x="933" y="88" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#0a5a96">ARC · 46°</text>
+
+      <!-- Target Status Label -->
+      <text class="hud-blink" x="1116" y="106" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#0a5a96">LOCK · LIVE</text>
+
+      <!-- Gliding Energy Ball -->
+      <g>
+        <circle r="10" fill="url(#ball-halo)"/>
+        <circle r="4.3" fill="url(#ball-core)"/>
+        <animateMotion dur="3.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1">
+          <mpath xlink:href="#traj-arc"/>
+        </animateMotion>
+      </g>
     </g>
   </g>
 
