@@ -118,9 +118,12 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     best_streak = int(state.get("best_streak", 0))
 
     total_pts = b_pts + v_pts
-    if total_pts == 0:
+    if total_plays == 0:
         b_ratio = 0.5
         lead_text = "Tied 0 – 0 · Tip-off awaits!"
+    elif total_pts == 0:
+        b_ratio = 0.5
+        lead_text = "Still 0 – 0 · Next make breaks the ice!"
     else:
         b_ratio = max(0.08, min(0.92, b_pts / total_pts))
         if b_pts > v_pts:
@@ -128,7 +131,7 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
         elif v_pts > b_pts:
             lead_text = f"Volleyball leads by {v_pts - b_pts} pts ({round(100 * v_pts / total_pts)}%)"
         else:
-            lead_text = f"All tied up at {b_pts} – {v_pts}!"
+            lead_text = f"All tied at {b_pts} – {v_pts}!"
 
     bar_x, bar_y, bar_w, bar_h = 340, 96, 520, 14
     split_w = round(bar_w * b_ratio, 1)
@@ -195,8 +198,7 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
       <path d="M 13,-13 Q 3,0 13,13" fill="none" stroke="{bball_color}" stroke-width="1.3"/>
     </g>
     <text x="90" y="88" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{muted_color}">TEAM BASKETBALL</text>
-    <text x="90" y="124" font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{bball_color}">{b_pts}</text>
-    <text x="275" y="114" text-anchor="end" font-family="{MONO_FONT}" font-size="11" fill="{muted_color}">PTS</text>
+    <text x="90" y="124"><tspan font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{bball_color}">{b_pts}</tspan><tspan dx="8" font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{muted_color}">PTS</tspan></text>
 
     <!-- Center Tug-of-War Progress Bar -->
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="{bar_bg}"/>
@@ -210,8 +212,7 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
 
     <!-- Volleyball Team (Right) -->
     <text x="1110" y="88" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{muted_color}">TEAM VOLLEYBALL</text>
-    <text x="1110" y="124" text-anchor="end" font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{vball_color}">{v_pts}</text>
-    <text x="925" y="114" font-family="{MONO_FONT}" font-size="11" fill="{muted_color}">PTS</text>
+    <text x="1110" y="124" text-anchor="end"><tspan font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{muted_color}">PTS</tspan><tspan dx="8" font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{vball_color}">{v_pts}</tspan></text>
     <g transform="translate(1144, 98)">
       <circle cx="0" cy="0" r="19" fill="none" stroke="{vball_color}" stroke-width="2"/>
       <path d="M -17,-7 Q 0,-12 17,-4" fill="none" stroke="{vball_color}" stroke-width="1.35"/>

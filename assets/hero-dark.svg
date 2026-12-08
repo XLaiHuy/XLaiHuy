@@ -17,50 +17,72 @@
       <circle cx="1.5" cy="1.5" r="1.1" fill="rgba(56,189,248,0.08)"/>
     </pattern>
 
-    <radialGradient id="court-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
-      <stop offset="52%" stop-color="#6366f1" stop-opacity="0.08"/>
+    <radialGradient id="aurora-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="traj-grad" x1="0%" y1="50%" x2="100%" y2="20%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.95"/>
+    <radialGradient id="aurora-indigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.65"/>
     </linearGradient>
-    <radialGradient id="ball-halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+    <linearGradient id="wave-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#818cf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="core-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="ball-core" cx="35%" cy="32%" r="68%">
+    <radialGradient id="core-orb" cx="34%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="48%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#0a70b8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
     </radialGradient>
 
-    <path id="traj-arc" d="M 768,224 Q 934,34 1096,144"/>
+    <path id="signal-wave" d="M 795,160 C 835,160 850,122 890,122 C 930,122 940,198 980,198 C 1020,198 1035,160 1115,160" fill="none"/>
 
     <style>
-      .traj-flow {
-        animation: dashFlow 1.4s linear infinite;
+      .spin-cw {
+        transform-origin: 955px 160px;
+        animation: spinCW 22s linear infinite;
       }
-      .target-ring {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: targetPulse 2.6s ease-out infinite;
+      .spin-ccw {
+        transform-origin: 955px 160px;
+        animation: spinCCW 16s linear infinite;
       }
-      .hud-blink {
-        animation: hudFade 2.8s ease-in-out infinite;
+      .orbit-dash {
+        animation: orbitDash 4s linear infinite;
       }
-      @keyframes dashFlow {
-        from { stroke-dashoffset: 28; }
+      .wave-flow {
+        animation: waveFlow 2.6s linear infinite;
+      }
+      .core-pulse {
+        animation: corePulse 3.6s ease-in-out infinite;
+      }
+      @keyframes spinCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes orbitDash {
+        from { stroke-dashoffset: 24; }
         to { stroke-dashoffset: 0; }
       }
-      @keyframes targetPulse {
-        0% { transform: scale(0.85); opacity: 0.75; }
-        70% { transform: scale(1.65); opacity: 0; }
-        100% { transform: scale(1.65); opacity: 0; }
+      @keyframes waveFlow {
+        from { stroke-dashoffset: 36; }
+        to { stroke-dashoffset: 0; }
       }
-      @keyframes hudFade {
-        0%, 100% { opacity: 0.62; }
+      @keyframes corePulse {
+        0%, 100% { opacity: 0.72; }
         50% { opacity: 1; }
       }
     </style>
@@ -91,74 +113,40 @@
     <rect x="454" y="248" width="118" height="30" rx="8" fill="#11124a" stroke="#23266a" stroke-width="1"/>
     <text x="513.0" y="267" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#d8ecfa">Full-Stack AI</text>
 
-    <!-- Right Column: Tactical Court x AI Trajectory (Subtle CV HUD) -->
+    <!-- Right Column: Minimalist Aurora & Orbital Signal -->
     <g>
-      <circle cx="935" cy="172" r="195" fill="url(#court-glow)"/>
+      <circle cx="910" cy="145" r="175" fill="url(#aurora-cyan)"/>
+      <circle cx="1010" cy="180" r="165" fill="url(#aurora-indigo)"/>
 
-      <!-- Perspective Court Blueprint -->
-      <polygon points="715,252 785,164 1095,164 1152,252" fill="rgba(56,189,248,0.04)" stroke="rgba(56,189,248,0.28)" stroke-width="1.1" stroke-linejoin="round"/>
-      <line x1="840" y1="164" x2="792" y2="252" stroke="rgba(129,140,248,0.18)" stroke-width="0.9" stroke-dasharray="3 4"/>
-      <line x1="1048" y1="164" x2="1008" y2="252" stroke="rgba(129,140,248,0.18)" stroke-width="0.9" stroke-dasharray="3 4"/>
-      <line x1="945" y1="164" x2="905" y2="252" stroke="rgba(56,189,248,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
-      <ellipse cx="925" cy="208" rx="34" ry="11" fill="none" stroke="rgba(129,140,248,0.18)" stroke-width="0.95"/>
+      <!-- Concentric Orbital Rings -->
+      <circle cx="955" cy="160" r="124" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.1" stroke-dasharray="3 7"/>
+      <circle cx="955" cy="160" r="86" fill="none" stroke="rgba(129,140,248,0.26)" stroke-width="1.15"/>
+      <circle cx="955" cy="160" r="48" fill="none" stroke="url(#ring-grad)" stroke-width="1.4"/>
 
-      <!-- Basketball 3-Point Arc & Key -->
-      <path d="M 1032,172 Q 974,208 1040,246" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.15"/>
-      <polygon points="1055,192 1114,192 1126,222 1046,222" fill="none" stroke="rgba(129,140,248,0.18)" stroke-width="0.95"/>
+      <!-- Tilted Elliptical Orbits -->
+      <ellipse class="orbit-dash" cx="955" cy="160" rx="146" ry="48" transform="rotate(-24 955 160)" fill="none" stroke="rgba(56,189,248,0.36)" stroke-width="1.15" stroke-dasharray="6 6"/>
+      <ellipse class="orbit-dash" cx="955" cy="160" rx="146" ry="48" transform="rotate(24 955 160)" fill="none" stroke="rgba(129,140,248,0.34)" stroke-width="1.15" stroke-dasharray="5 7"/>
 
-      <!-- Isometric Volleyball Net -->
-      <polygon points="945,118 905,200 905,228 945,146" fill="rgba(129,140,248,0.09)"/>
-      <line x1="945" y1="125.0" x2="905" y2="207.0" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="945" y1="132.0" x2="905" y2="214.0" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="945" y1="139.0" x2="905" y2="221.0" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="937.0" y1="134.4" x2="937.0" y2="162.4" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="929.0" y1="150.8" x2="929.0" y2="178.8" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="921.0" y1="167.2" x2="921.0" y2="195.2" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="913.0" y1="183.6" x2="913.0" y2="211.6" stroke="rgba(165,180,252,0.28)" stroke-width="0.8"/>
-      <line x1="945" y1="164" x2="945" y2="116" stroke="rgba(186,230,253,0.55)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="905" y1="252" x2="905" y2="198" stroke="rgba(186,230,253,0.55)" stroke-width="1.5" stroke-linecap="round"/>
-      <line x1="945" y1="118" x2="905" y2="200" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="945" y1="146" x2="905" y2="228" stroke="rgba(129,140,248,0.18)" stroke-width="1" stroke-linecap="round"/>
+      <!-- Neural Signal Sine Wave -->
+      <use xlink:href="#signal-wave" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="5" stroke-linecap="round"/>
+      <use xlink:href="#signal-wave" class="wave-flow" fill="none" stroke="url(#wave-grad)" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
 
-      <!-- Basketball Stanchion, Backboard & Rim -->
-      <line x1="1124" y1="204" x2="1124" y2="122" stroke="rgba(148,163,184,0.45)" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="1124" y1="132" x2="1116" y2="132" stroke="rgba(148,163,184,0.45)" stroke-width="1.4"/>
-      <line x1="1116" y1="112" x2="1116" y2="152" stroke="rgba(186,230,253,0.58)" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="1116" y1="144" x2="1109" y2="144" stroke="#38bdf8" stroke-width="1.5"/>
-      <ellipse cx="1096" cy="144" rx="13" ry="4.6" fill="none" stroke="#38bdf8" stroke-width="1.7"/>
-      <line x1="1084" y1="145" x2="1089" y2="161" stroke="rgba(129,140,248,0.18)" stroke-width="0.9"/>
-      <line x1="1108" y1="145" x2="1103" y2="161" stroke="rgba(129,140,248,0.18)" stroke-width="0.9"/>
-      <line x1="1096" y1="149" x2="1096" y2="162" stroke="rgba(129,140,248,0.18)" stroke-width="0.9"/>
-
-      <!-- Launch & Target HUD Markers -->
-      <circle cx="768" cy="224" r="5.5" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/>
-      <circle cx="768" cy="224" r="2.2" fill="#38bdf8"/>
-      <ellipse class="target-ring" cx="1096" cy="144" rx="14" ry="5.5" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
-
-      <!-- Animated Parabolic Trajectory -->
-      <use xlink:href="#traj-arc" stroke="rgba(56,189,248,0.18)" stroke-width="4" stroke-linecap="round"/>
-      <use xlink:href="#traj-arc" class="traj-flow" stroke="url(#traj-grad)" stroke-width="1.7" stroke-dasharray="7 7" stroke-linecap="round"/>
-
-      <!-- CV Tracking Bracket at Apex (933, 109) -->
-      <g stroke="rgba(56,189,248,0.75)" stroke-width="1.2" fill="none">
-        <path d="M 917,101 L 917,95 L 923,95"/>
-        <path d="M 943,95 L 949,95 L 949,101"/>
-        <path d="M 917,117 L 917,123 L 923,123"/>
-        <path d="M 943,123 L 949,123 L 949,117"/>
+      <!-- Rotating Orbital Beads -->
+      <g class="spin-cw">
+        <circle cx="955" cy="36" r="6.5" fill="#7dd3fc" opacity="0.22"/>
+        <circle cx="955" cy="36" r="3.4" fill="#7dd3fc"/>
+        <circle cx="1079" cy="160" r="5.5" fill="#a5b4fc" opacity="0.22"/>
+        <circle cx="1079" cy="160" r="2.8" fill="#a5b4fc"/>
       </g>
-      <text x="933" y="88" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#7dd3fc">ARC · 46°</text>
-
-      <!-- Target Status Label -->
-      <text class="hud-blink" x="1116" y="106" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#7dd3fc">LOCK · LIVE</text>
-
-      <!-- Gliding Energy Ball -->
-      <g>
-        <circle r="10" fill="url(#ball-halo)"/>
-        <circle r="4.3" fill="url(#ball-core)"/>
-        <animateMotion dur="3.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1">
-          <mpath xlink:href="#traj-arc"/>
-        </animateMotion>
+      <g class="spin-ccw">
+        <circle cx="955" cy="246" r="6" fill="#a5b4fc" opacity="0.24"/>
+        <circle cx="955" cy="246" r="3.2" fill="#a5b4fc"/>
       </g>
+
+      <!-- Radiant Center Core -->
+      <circle class="core-pulse" cx="955" cy="160" r="28" fill="url(#core-halo)"/>
+      <circle cx="955" cy="160" r="9.5" fill="url(#core-orb)"/>
+      <circle cx="952.4" cy="157.2" r="2.3" fill="rgba(255,255,255,0.82)"/>
     </g>
   </g>
 

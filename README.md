@@ -63,7 +63,7 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 
 ---
 
-### 🏀 × 🏐 Court Duel (Interactive)
+### Court Duel — Basketball vs Volleyball
 
 <p align="center">
   <picture>
@@ -74,10 +74,10 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 </p>
 
 <p align="center">
-  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Alayup&body=Driving%20to%20the%20hoop!"><img src="https://img.shields.io/badge/%F0%9F%8F%80_Layup-(%2B2_pts)-0a70b8?style=for-the-badge" alt="Play Basketball Layup" /></a>
-  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3A3pt&body=Pulling%20up%20from%20downtown!"><img src="https://img.shields.io/badge/%F0%9F%8F%80_3--Pointer-(%2B3_pts)-1a82c8?style=for-the-badge" alt="Play Basketball 3-Pointer" /></a>
-  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Aserve&body=Jump%20serve%20incoming!"><img src="https://img.shields.io/badge/%F0%9F%8F%90_Jump_Serve-(%2B2_pts)-4f46e5?style=for-the-badge" alt="Play Volleyball Jump Serve" /></a>
-  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Aspike&body=Cross-court%20spike!"><img src="https://img.shields.io/badge/%F0%9F%8F%90_Cross--Court_Spike-(%2B3_pts)-6366f1?style=for-the-badge" alt="Play Volleyball Cross-Court Spike" /></a>
+  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Alayup&body=Driving%20to%20the%20hoop!"><img src="./assets/btn-layup.svg" alt="Play Basketball Layup (+2)" height="38" /></a>
+  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3A3pt&body=Pulling%20up%20from%20downtown!"><img src="./assets/btn-3pt.svg" alt="Play Basketball 3-Pointer (+3)" height="38" /></a>
+  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Aserve&body=Jump%20serve%20incoming!"><img src="./assets/btn-serve.svg" alt="Play Volleyball Jump Serve (+2)" height="38" /></a>
+  <a href="https://github.com/XLaiHuy/XLaiHuy/issues/new?title=court%3Aspike&body=Cross-court%20spike!"><img src="./assets/btn-spike.svg" alt="Play Volleyball Cross-Court Spike (+3)" height="38" /></a>
 </p>
 
 <p align="center">
@@ -90,8 +90,8 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/github-snake-light.svg" />
-    <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/github-snake-dark.svg" alt="GitHub Contribution Snake" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-light.svg" />
+    <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-dark.svg" alt="16-Week Contribution Activity Wave" width="100%" />
   </picture>
 </p>

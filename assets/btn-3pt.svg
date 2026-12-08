@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 40" width="164" height="40" role="img" aria-label="3-Pointer (+3)">
+  <defs>
+    <linearGradient id="btn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a82c8"/>
+      <stop offset="100%" stop-color="#0a70b8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="162.5" height="38.5" rx="10" fill="url(#btn-bg)" stroke="#7dd3fc" stroke-width="1.2"/>
+  <line x1="12" y1="1.6" x2="152" y2="1.6" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linecap="round"/>
+  <g transform="translate(22, 20)" fill="none" stroke="#ffffff" stroke-width="1.55">
+    <circle cx="0" cy="0" r="8.5"/>
+    <line x1="-8.5" y1="0" x2="8.5" y2="0"/>
+    <line x1="0" y1="-8.5" x2="0" y2="8.5"/>
+    <path d="M -5.8,-6 Q -1.2,0 -5.8,6"/>
+    <path d="M 5.8,-6 Q 1.2,0 5.8,6"/>
+  </g>
+  <text x="39" y="24.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">3-Pointer</text>
+  <rect x="122" y="9" width="34" height="22" rx="6" fill="rgba(5,5,31,0.28)"/>
+  <text x="139.0" y="24" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e0f2fe">+3</text>
+</svg>
