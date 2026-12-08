@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 30" width="88" height="30" role="img" aria-label="Kaggle">
+  <defs>
+    <linearGradient id="pill-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0e3b"/>
+      <stop offset="100%" stop-color="#11124a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="86.5" height="28.5" rx="8" fill="url(#pill-bg)" stroke="#23266a" stroke-width="1.15"/>
+  <g transform="translate(17, 15)" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-3.2" y1="-5.5" x2="-3.2" y2="5.5"/>
+    <polyline points="3.5,-2.5 -2.5,1.2 3.8,5.5"/>
+  </g>
+  <text x="30" y="19" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#eef2fb">Kaggle</text>
+</svg>

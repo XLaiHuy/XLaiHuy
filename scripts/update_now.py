@@ -83,6 +83,8 @@ def fetch_latest_repo():
             name = (r.get("name") or "").strip()
             if not name or name.lower() == "xlaihuy":
                 continue
+            display_overrides = {"porfolio": "Portfolio"}
+            name = display_overrides.get(name.lower(), name)
             if len(name) > 17:
                 name = name[:16] + "…"
             lang = (r.get("language") or "Code").strip()

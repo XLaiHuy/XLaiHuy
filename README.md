@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://ch-phan.tech"><img src="https://img.shields.io/badge/Portfolio-ch--phan.tech-0a70b8?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/cao-huy-phan-194195373/"><img src="https://img.shields.io/badge/LinkedIn-Cao_Huy_Phan-0d4a7a?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://www.kaggle.com/huyzzz2109"><img src="https://img.shields.io/badge/Kaggle-huyzzz2109-1a82c8?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" /></a>
-  <a href="https://ch-phan.tech/resume.pdf"><img src="https://img.shields.io/badge/Resume-PDF-080830?style=flat-square&logo=readthedocs&logoColor=38bdf8" alt="Resume PDF" /></a>
-  <a href="mailto:phanhuy210925@gmail.com"><img src="https://img.shields.io/badge/Email-phanhuy210925%40gmail.com-142258?style=flat-square&logo=gmail&logoColor=38bdf8" alt="Email" /></a>
+  <a href="https://ch-phan.tech"><img src="./assets/link-portfolio.svg" alt="Portfolio: ch-phan.tech" height="30" /></a>
+  <a href="https://www.linkedin.com/in/cao-huy-phan-194195373/"><img src="./assets/link-linkedin.svg" alt="LinkedIn" height="30" /></a>
+  <a href="https://www.kaggle.com/huyzzz2109"><img src="./assets/link-kaggle.svg" alt="Kaggle" height="30" /></a>
+  <a href="https://ch-phan.tech/resume.pdf"><img src="./assets/link-resume.svg" alt="Resume PDF" height="30" /></a>
+  <a href="mailto:phanhuy210925@gmail.com"><img src="./assets/link-email.svg" alt="Email: phanhuy210925@gmail.com" height="30" /></a>
 </p>
 
 Hey, I'm **Huy** — a CS student and AI engineer in Ho Chi Minh City who loves taking ideas from papers and turning them into software people can actually run. I spend most of my time tinkering with LLMs, computer vision, and small edge devices, usually with a side project or two running late into the night.
