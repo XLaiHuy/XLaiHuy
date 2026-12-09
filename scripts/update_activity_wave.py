@@ -3,6 +3,7 @@ import html
 import json
 import math
 import os
+import random
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -26,6 +27,38 @@ query($login: String!) {
   }
 }
 """
+
+MOON_10 = [
+    "...YYYY...",
+    "..YYYA....",
+    ".YYY......",
+    "YYYA......",
+    "YYY.......",
+    "YYY.......",
+    "YYYA......",
+    ".YYY......",
+    "..YYYA....",
+    "...YYYY...",
+]
+
+
+def merge_row_rects(rows: list[str], ox: int, oy: int, px: int, color_map: dict[str, str], indent: str = "    ") -> list[str]:
+    rects = []
+    for r_idx, row in enumerate(rows):
+        c = 0
+        n = len(row)
+        while c < n:
+            ch = row[c]
+            if ch in color_map:
+                start = c
+                while c < n and row[c] == ch:
+                    c += 1
+                rects.append(
+                    f'{indent}<rect x="{ox + start * px}" y="{oy + r_idx * px}" width="{(c - start) * px}" height="{px}" fill="{color_map[ch]}"/>'
+                )
+            else:
+                c += 1
+    return rects
 
 
 def pixel_frame(x: int, y: int, w: int, h: int, step: int, bw: int, bg: str, border: str, bevel_hi: str) -> str:
@@ -62,7 +95,7 @@ def fetch_calendar_weeks(login: str = "XLaiHuy"):
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/vnd.github+json",
-            "User-Agent": "XLaiHuy-Activity-Skyline",
+            "User-Agent": "XLaiHuy-Saigon-Commit-City",
         },
         method="POST",
     )
@@ -88,127 +121,275 @@ def render_wave_svg(theme: str, series: list) -> str:
     if is_dark:
         bg = "#171312"
         header_bg = "#221b18"
+        footer_bg = "#171312"
         border = "#4a3c34"
         bevel = "#332924"
         axis_text = "#b0a496"
-        grid_line = "#2c241f"
-        empty_brick = "#29211d"
-        tier_cols = [
-            ("#993f1a", "#c85424"),  # base terracotta
-            ("#e06c3a", "#f29366"),  # mid bright terracotta
-            ("#e8b054", "#f7d894"),  # peak lamp amber
-        ]
-        cursor_col = "#7fa676"
+        header_ink = "#d6cab8"
     else:
         bg = "#f5efe4"
         header_bg = "#ece3d3"
+        footer_bg = "#ece3d3"
         border = "#5c4d42"
         bevel = "#ffffff"
         axis_text = "#63584f"
-        grid_line = "#ded4c3"
-        empty_brick = "#dfd5c5"
-        tier_cols = [
-            ("#a8441c", "#c85424"),
-            ("#c85424", "#e06c3a"),
-            ("#d4932a", "#e8b054"),
-        ]
-        cursor_col = "#4f7348"
+        header_ink = "#2a211d"
 
     total_16w = sum(item["sum"] for item in series)
-    raw_max = max((item["sum"] for item in series), default=0)
+    raw_max = max((item["sum"] for item in series), default=1)
     y_max = max(4, int(math.ceil(max(raw_max, 4) / 2.0) * 2))
-    y_mid = y_max // 2
 
-    plot_left = 72
-    plot_right = 1152
-    y_bottom = 168
-    brick_h = 7
-    brick_gap = 3
-    brick_pitch = brick_h + brick_gap  # 10px per brick
-    max_bricks = 10
-    plot_top = y_bottom - max_bricks * brick_pitch  # 68
-    y_mid_px = y_bottom - (max_bricks // 2) * brick_pitch  # 118
+    # Stepped nocturnal twilight sky (y=42..210)
+    sky_bands = [
+        (42, 34, "#120e14"),
+        (76, 36, "#171218"),
+        (112, 34, "#1d161b"),
+        (146, 32, "#251b1d"),
+        (178, 32, "#2f211e"),
+    ]
+    sky_elems = [f'    <rect x="4" y="{sy}" width="1192" height="{sh}" fill="{scol}"/>' for sy, sh, scol in sky_bands]
 
-    col_w = 48
-    col_gap = 20
-    pitch_x = col_w + col_gap  # 68px; 16*68 - 20 = 1068 -> 72..1140
+    # Twinkling pixel stars
+    stars = [
+        (68, 56, "tw1"), (132, 82, "tw2"), (194, 62, "tw3"), (264, 96, "tw1"),
+        (318, 54, "tw2"), (410, 74, "tw3"), (488, 60, "tw1"), (554, 88, "tw2"),
+        (634, 52, "tw3"), (704, 78, "tw1"), (774, 58, "tw2"), (836, 90, "tw3"),
+        (932, 62, "tw1"), (986, 84, "tw2"), (1114, 58, "tw3"), (1154, 88, "tw1"),
+        (102, 108, "tw3"), (442, 106, "tw2"), (674, 104, "tw1"), (954, 110, "tw3"),
+    ]
+    for sx, sy, cls in stars:
+        sky_elems.append(f'    <rect class="{cls}" x="{sx}" y="{sy}" width="2" height="2" fill="#f5e6c8"/>')
 
-    grid_elems = [
-        f'  <rect x="{plot_left - 8}" y="{plot_top}" width="{plot_right - plot_left + 8}" height="1" fill="{grid_line}"/>',
-        f'  <rect x="{plot_left - 8}" y="{y_mid_px}" width="{plot_right - plot_left + 8}" height="1" fill="{grid_line}"/>',
-        f'  <rect x="{plot_left - 8}" y="{y_bottom}" width="{plot_right - plot_left + 8}" height="2" fill="{border}"/>',
-        f'  <text x="52" y="{plot_top + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">{y_max}</text>',
-        f'  <text x="52" y="{y_mid_px + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">{y_mid}</text>',
-        f'  <text x="52" y="{y_bottom + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">0</text>',
+    # Crescent moon
+    moon_elems = merge_row_rects(MOON_10, 1042, 58, 2, {"Y": "#f7e2ad", "A": "#e8b054"}, "    ")
+
+    # Distant Saigon Landmarks Silhouette Layer (Landmark 81 at x~344, Bitexco at x~864)
+    landmark_elems = [
+        # Landmark 81 stepped skyscraper silhouette
+        '    <rect x="352" y="54" width="2" height="16" fill="#2b2122"/>',
+        '    <rect class="beacon-blink" x="352" y="51" width="2" height="3" fill="#ff5a36"/>',
+        '    <rect x="348" y="70" width="10" height="18" fill="#1e171b"/>',
+        '    <rect x="344" y="88" width="18" height="26" fill="#1d161a"/>',
+        '    <rect x="340" y="114" width="26" height="96" fill="#1b1418"/>',
+        '    <rect x="364" y="114" width="2" height="96" fill="#3b2b27"/>',
+        '    <rect x="344" y="124" width="2" height="2" fill="#f4b860" opacity="0.6"/>',
+        '    <rect x="352" y="138" width="2" height="2" fill="#e06c3a" opacity="0.5"/>',
+        # Background mid-rise blocks
+        '    <rect x="206" y="136" width="38" height="74" fill="#1b1518"/>',
+        '    <rect x="520" y="128" width="44" height="82" fill="#1b1518"/>',
+        '    <rect x="706" y="138" width="42" height="72" fill="#1b1518"/>',
+        # Bitexco Financial Tower silhouette + helipad
+        '    <rect x="862" y="78" width="16" height="14" fill="#1f181c"/>',
+        '    <rect x="860" y="92" width="24" height="18" fill="#1d161a"/>',
+        '    <rect x="878" y="98" width="16" height="3" fill="#3b2b27"/>',
+        '    <rect x="858" y="110" width="28" height="100" fill="#1b1418"/>',
+        '    <rect x="884" y="110" width="2" height="100" fill="#47332b"/>',
+        '    <rect x="864" y="122" width="2" height="2" fill="#f4b860" opacity="0.65"/>',
+        '    <rect x="872" y="136" width="2" height="2" fill="#f7d894" opacity="0.55"/>',
     ]
 
-    brick_elems = []
+    # 16 Data-Driven Riverside Commit Buildings (y_base = 210)
+    y_base = 210
+    start_x = 46
+    pitch = 70
+    col_w = 54
+    bld_elems = []
+    refl_elems = []
     month_elems = []
     last_month = None
-    last_x = -999
-    n = len(series)
+    last_mx = -999
 
     for i, item in enumerate(series):
-        cx = plot_left + i * pitch_x
-        cnt = item["sum"]
+        cx = start_x + i * pitch
+        cnt = int(item["sum"])
+        rng = random.Random(i * 131 + cnt * 19 + 42)
+        is_latest = (i == len(series) - 1)
 
         if cnt <= 0:
-            brick_elems.append(f'  <rect x="{cx}" y="{y_bottom - 4}" width="{col_w}" height="4" fill="{empty_brick}"/>')
-            top_y = y_bottom - 4
+            # Cozy low Saigon riverside shophouse
+            bh = 18
+            by = y_base - bh
+            bld_elems.append(f'    <rect x="{cx + 2}" y="{by + 4}" width="{col_w - 4}" height="{bh - 4}" fill="#261d1c"/>')
+            bld_elems.append(f'    <rect x="{cx}" y="{by}" width="{col_w}" height="5" fill="#7d361a"/>')
+            bld_elems.append(f'    <rect x="{cx}" y="{by}" width="{col_w}" height="2" fill="#a84a26"/>')
+            # Warm shopfront glow
+            bld_elems.append(f'    <rect x="{cx + 10}" y="{y_base - 8}" width="10" height="8" fill="#e8b054" opacity="0.72"/>')
+            bld_elems.append(f'    <rect x="{cx + 28}" y="{y_base - 6}" width="14" height="4" fill="#c85424" opacity="0.55"/>')
+            # Soft reflection
+            refl_elems.append(f'    <rect class="sh1" x="{cx + 10}" y="228" width="12" height="2" fill="#e8b054" opacity="0.40"/>')
+            refl_elems.append(f'    <rect class="sh2" x="{cx + 14}" y="234" width="10" height="2" fill="#c85424" opacity="0.28"/>')
+            top_y = by
         else:
-            nb = max(1, min(max_bricks, round((cnt / y_max) * max_bricks)))
-            for b in range(nb):
-                by = y_bottom - (b + 1) * brick_pitch + brick_gap
-                if b <= 2:
-                    fill, hi = tier_cols[0]
-                elif b <= 6:
-                    fill, hi = tier_cols[1]
-                else:
-                    fill, hi = tier_cols[2]
-                brick_elems.append(f'  <rect x="{cx}" y="{by}" width="{col_w}" height="{brick_h}" fill="{fill}"/>')
-                brick_elems.append(f'  <rect x="{cx}" y="{by}" width="{col_w}" height="2" fill="{hi}"/>')
-            top_y = y_bottom - nb * brick_pitch + brick_gap
+            ratio = min(1.0, cnt / y_max)
+            bh = int(round(34 + ratio * 92))
+            by = y_base - bh
+            body_col = "#241c1d" if i % 2 == 0 else "#281f20"
+            hi_col = "#3d2f2b"
 
-        if i == n - 1:
-            cursor_y = max(plot_top - 10, top_y - 9)
-            brick_elems.append(f'  <rect class="cursor-blink" x="{cx + 12}" y="{cursor_y}" width="{col_w - 24}" height="4" fill="{cursor_col}"/>')
+            # Tower body + roof style
+            bld_elems.append(f'    <rect x="{cx}" y="{by}" width="{col_w}" height="{bh}" fill="{body_col}"/>')
+            bld_elems.append(f'    <rect x="{cx}" y="{by}" width="2" height="{bh}" fill="{hi_col}"/>')
+            bld_elems.append(f'    <rect x="{cx}" y="{by}" width="{col_w}" height="3" fill="{hi_col}"/>')
+
+            roof_type = i % 3
+            if roof_type == 0:
+                bld_elems.append(f'    <rect x="{cx + 8}" y="{by - 6}" width="{col_w - 16}" height="6" fill="#2e2323"/>')
+                bld_elems.append(f'    <rect x="{cx + col_w // 2 - 1}" y="{by - 15}" width="2" height="9" fill="#4a3c34"/>')
+                top_y = by - 15
+            elif roof_type == 1:
+                bld_elems.append(f'    <rect x="{cx + 6}" y="{by - 4}" width="18" height="4" fill="#7d361a"/>')
+                bld_elems.append(f'    <rect x="{cx + 34}" y="{by - 5}" width="10" height="5" fill="#4a3c34"/>')
+                top_y = by - 5
+            else:
+                bld_elems.append(f'    <rect x="{cx + 12}" y="{by - 5}" width="{col_w - 24}" height="5" fill="#3b2c27"/>')
+                top_y = by - 5
+
+            # Window grid (4x4 windows across 5 columns)
+            lit_prob = 0.28 + 0.56 * ratio
+            n_floors = max(2, (bh - 10) // 10)
+            lit_colors = []
+            for fl in range(n_floors):
+                wy = by + 6 + fl * 10
+                for wc in range(5):
+                    wx = cx + 6 + wc * 9
+                    if rng.random() < lit_prob:
+                        pick = rng.random()
+                        if pick < 0.45:
+                            wcol = "#f7d894"
+                        elif pick < 0.80:
+                            wcol = "#e8b054"
+                        else:
+                            wcol = "#e06c3a"
+                        bld_elems.append(f'    <rect x="{wx}" y="{wy}" width="5" height="5" fill="{wcol}"/>')
+                        lit_colors.append(wcol)
+                    else:
+                        bld_elems.append(f'    <rect x="{wx}" y="{wy}" width="5" height="5" fill="#171214"/>')
+
+            # Shimmering Saigon River water reflections below this tower
+            refl_depth = max(14, int(round(bh * 0.54)))
+            n_ripples = max(3, refl_depth // 6)
+            for rp in range(n_ripples):
+                ry = 228 + rp * 6
+                if ry >= 294:
+                    break
+                rcol = rng.choice(lit_colors) if lit_colors else "#e8b054"
+                rw = max(10, int((col_w - 8) * (1.0 - rp / (n_ripples + 2)) * (0.65 + 0.35 * rng.random())))
+                rx = cx + 4 + rng.randint(0, max(0, col_w - 8 - rw))
+                op = round(max(0.14, 0.58 - rp * 0.045), 2)
+                scls = "sh1" if (rp + i) % 2 == 0 else "sh2"
+                refl_elems.append(
+                    f'    <rect class="{scls}" x="{rx}" y="{ry}" width="{rw}" height="2" fill="{rcol}" opacity="{op}"/>'
+                )
+
+        if is_latest:
+            bld_elems.append(
+                f'    <rect class="cursor-blink" x="{cx + col_w // 2 - 4}" y="{max(48, top_y - 10)}" width="8" height="4" fill="#7fa676"/>'
+            )
 
         dt = datetime.strptime(item["week"], "%Y-%m-%d")
         m_label = dt.strftime("%b").upper()
-        if m_label != last_month and (cx - last_x) >= 68:
+        if m_label != last_month and (cx - last_mx) >= 70:
             month_elems.append(
-                f'  <text x="{cx}" y="192" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{axis_text}">{html.escape(m_label)}</text>'
+                f'    <text x="{cx + col_w // 2}" y="309" text-anchor="middle" font-family="{MONO_FONT}" font-size="10" font-weight="700" fill="{axis_text}">{html.escape(m_label)}</text>'
             )
             last_month = m_label
-            last_x = cx
+            last_mx = cx
 
-    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · PIXEL SKYLINE")
+    # Riverside promenade, streetlamps & illuminated bridge deck (y=210..222)
+    quay_elems = [
+        '    <rect x="4" y="210" width="1192" height="5" fill="#2c2220"/>',
+        '    <rect x="4" y="215" width="1192" height="5" fill="#1e1718"/>',
+        '    <rect x="4" y="220" width="1192" height="2" fill="#3d2f2b"/>',
+    ]
+    for lx in range(28, 1180, 44):
+        quay_elems.append(f'    <rect x="{lx}" y="207" width="3" height="3" fill="#f7d894"/>')
+        quay_elems.append(f'    <rect x="{lx - 2}" y="227" width="6" height="2" fill="#e8b054" opacity="0.35"/>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" shape-rendering="crispEdges" role="img" aria-label="16-Week Contribution Pixel Skyline">
+    # Moving bridge pixel headlights & taillights
+    traffic_elems = [
+        '    <rect class="car-r1" x="0" y="212" width="8" height="2" fill="#faf0d7"/>',
+        '    <rect class="car-r2" x="0" y="212" width="6" height="2" fill="#f7d894"/>',
+        '    <rect class="car-l1" x="0" y="213" width="8" height="2" fill="#e06c3a"/>',
+        '    <rect class="car-l2" x="0" y="213" width="6" height="2" fill="#ff5a36"/>',
+    ]
+
+    # Stepped nocturnal river water base (y=222..298)
+    river_elems = [
+        '    <rect x="4" y="222" width="1192" height="24" fill="#130f15"/>',
+        '    <rect x="4" y="246" width="1192" height="26" fill="#161117"/>',
+        '    <rect x="4" y="272" width="1192" height="26" fill="#110d12"/>',
+    ]
+
+    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · LIVE RIVER SKYLINE")
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" shape-rendering="crispEdges" role="img" aria-label="Saigon Commit City — 16-Week Live Skyline">
   <defs>
+    <clipPath id="city-clip">
+      <rect x="4" y="42" width="1192" height="256"/>
+    </clipPath>
     <style>
-      .cursor-blink {{ animation: stepCursor 1.2s steps(1) infinite; }}
-      @keyframes stepCursor {{
-        0%, 49.9% {{ opacity: 1; }}
-        50%, 100% {{ opacity: 0; }}
+      .cursor-blink {{ animation: stepBlink 1.2s steps(1) infinite; }}
+      .beacon-blink {{ animation: stepBlink 1.7s steps(1) infinite; }}
+      .tw1 {{ animation: twinkle 2.4s steps(1) infinite; }}
+      .tw2 {{ animation: twinkle 3.1s steps(1) 0.8s infinite; }}
+      .tw3 {{ animation: twinkle 2.8s steps(1) 1.5s infinite; }}
+      .sh1 {{ animation: rippleA 2.6s steps(2) infinite; }}
+      .sh2 {{ animation: rippleB 3.0s steps(2) 0.9s infinite; }}
+      .car-r1 {{ animation: glideRight 11s linear infinite; }}
+      .car-r2 {{ animation: glideRight 15s linear 4.5s infinite; }}
+      .car-l1 {{ animation: glideLeft 13s linear infinite; }}
+      .car-l2 {{ animation: glideLeft 17s linear 6s infinite; }}
+      @keyframes stepBlink {{
+        0%, 52% {{ opacity: 1; }}
+        53%, 100% {{ opacity: 0.15; }}
+      }}
+      @keyframes twinkle {{
+        0%, 64% {{ opacity: 0.9; }}
+        65%, 100% {{ opacity: 0.25; }}
+      }}
+      @keyframes rippleA {{
+        0%, 100% {{ transform: translateX(0px); }}
+        50% {{ transform: translateX(2px); opacity: 0.72; }}
+      }}
+      @keyframes rippleB {{
+        0%, 100% {{ transform: translateX(0px); }}
+        50% {{ transform: translateX(-2px); opacity: 0.65; }}
+      }}
+      @keyframes glideRight {{
+        0% {{ transform: translateX(-20px); }}
+        100% {{ transform: translateX(1220px); }}
+      }}
+      @keyframes glideLeft {{
+        0% {{ transform: translateX(1220px); }}
+        100% {{ transform: translateX(-20px); }}
       }}
     </style>
   </defs>
 
-{pixel_frame(2, 2, 1196, 212, 4, 2, bg, border, bevel)}
+{pixel_frame(2, 2, 1196, 316, 4, 2, bg, border, bevel)}
   <rect x="4" y="4" width="1192" height="36" fill="{header_bg}"/>
   <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
 
   <!-- Header -->
-  <text x="28" y="26" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{axis_text}">ACTIVITY SKYLINE // LAST 16 WEEKS</text>
+  <text x="28" y="26" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{header_ink}">SAIGON COMMIT CITY // LAST 16 WEEKS</text>
   <text x="1172" y="26" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.8" fill="{axis_text}">{badge_text}</text>
 
-  <!-- Grid & Axis -->
-{chr(10).join(grid_elems)}
-{chr(10).join(month_elems)}
+  <!-- Saigon Night River Diorama -->
+  <g clip-path="url(#city-clip)">
+{chr(10).join(sky_elems)}
+{chr(10).join(moon_elems)}
+{chr(10).join(landmark_elems)}
+{chr(10).join(bld_elems)}
+{chr(10).join(river_elems)}
+{chr(10).join(refl_elems)}
+{chr(10).join(quay_elems)}
+{chr(10).join(traffic_elems)}
+  </g>
 
-  <!-- 16-Week Pixel Brick Columns -->
-{chr(10).join(brick_elems)}
+  <!-- Clean Month Timeline Footer -->
+  <rect x="4" y="296" width="1192" height="2" fill="{border}"/>
+  <rect x="4" y="298" width="1192" height="18" fill="{footer_bg}"/>
+{chr(10).join(month_elems)}
 </svg>
 '''
 
@@ -229,7 +410,7 @@ def main():
 
     (out_dir / "activity-wave-dark.svg").write_text(render_wave_svg("dark", series), encoding="utf-8")
     (out_dir / "activity-wave-light.svg").write_text(render_wave_svg("light", series), encoding="utf-8")
-    print(f"Generated Pixel Skyline SVGs in {out_dir} ({len(series)} weeks, {sum(s['sum'] for s in series)} total)")
+    print(f"Generated Saigon Commit City SVGs in {out_dir} ({len(series)} weeks, {sum(s['sum'] for s in series)} total)")
 
 
 if __name__ == "__main__":

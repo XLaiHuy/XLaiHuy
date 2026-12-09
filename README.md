@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://ch-phan.tech" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-      <img src="./assets/hero-dark.svg" alt="Phan Cao Huy — AI Engineer & Software Builder" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/live-now/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/live-now/hero-light.svg" />
+      <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/live-now/hero-dark.svg" alt="Phan Cao Huy — Saigon Rooftop Hi-Bit Panorama" width="100%" />
     </picture>
   </a>
 </p>
@@ -28,9 +28,9 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
   </picture>
 </p>
 
----
-
-### Research & Experiments
+<p align="left">
+  <img src="./assets/hdr-research.svg" alt="Research & Experiments" width="100%" />
+</p>
 
 | Project | Focus & Approach | Links |
 | :--- | :--- | :--- |
@@ -39,9 +39,9 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 | **[Multi-Agent Safe-RAG](https://github.com/XLaiHuy/Multi-Agent-RAG)** | Evidence-bounded legal contract assistant with Planner, Critic & Verifier agents (`FastAPI` · `React 19`) | [Repo](https://github.com/XLaiHuy/Multi-Agent-RAG) |
 | **[EfficientNet-Hybrid-FER](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER)** | Comparing lightweight EfficientNet-B0 hybrid architectures for facial emotion recognition | [Paper PDF](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER/blob/main/assets/paper/A_Comparative_Study_of_EfficientNet_B0.pdf) · [Repo](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER) |
 
----
-
-### Things I've Built
+<p align="left">
+  <img src="./assets/hdr-builds.svg" alt="Things I've Built" width="100%" />
+</p>
 
 | Project | What It Does | Links |
 | :--- | :--- | :--- |
@@ -50,9 +50,9 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 | **[SignEmo](https://github.com/XLaiHuy/Sign-Emotion)** | Privacy-first, on-device accessible communication app with Vietnamese Sign Language | [Live App](https://sign-emotion.vercel.app) · [Repo](https://github.com/XLaiHuy/Sign-Emotion) |
 | **[AirSense AI](https://github.com/XLaiHuy/AirSense-AI)** | Urban air quality Web GIS with forecasting and clean-route planning (`Next.js` · `PostGIS`) | [Live App](https://air-sense-ai-six.vercel.app) · [Repo](https://github.com/XLaiHuy/AirSense-AI) |
 
----
-
-### Core Stack
+<p align="left">
+  <img src="./assets/hdr-stack.svg" alt="Core Stack" width="100%" />
+</p>
 
 | Area | Tools |
 | :--- | :--- |
@@ -61,9 +61,9 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 | **Edge & Infra** | NVIDIA Jetson Orin · ONNX Runtime · WebGPU & WASM · Multi-Stream RTSP · Docker · OCI |
 | **Backend & Web** | Python · FastAPI · TypeScript · React 19 · Next.js 15 · PostgreSQL / PostGIS · Redis |
 
----
-
-### Court Duel — Basketball vs Volleyball
+<p align="left">
+  <img src="./assets/hdr-court.svg" alt="Court Duel — Basketball vs Volleyball" width="100%" />
+</p>
 
 <p align="center">
   <picture>
@@ -84,14 +84,14 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
   <sub>Pick a move → submit the pre-filled issue → GitHub Actions simulates the play, updates the scoreboard, comments &amp; closes it in ~15s.</sub>
 </p>
 
----
-
-### Contribution Activity
+<p align="left">
+  <img src="./assets/hdr-city.svg" alt="Saigon Commit City" width="100%" />
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-light.svg" />
-    <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-dark.svg" alt="16-Week Contribution Activity Wave" width="100%" />
+    <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/output/activity-wave-dark.svg" alt="Saigon Commit City — 16-Week Live Skyline" width="100%" />
   </picture>
 </p>

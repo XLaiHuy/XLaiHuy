@@ -1,4 +1,5 @@
 import argparse
+import base64
 import html
 import json
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "court-duel.json"
 ASSETS_DIR = ROOT / "assets"
+COURT_BG_PATH = ASSETS_DIR / "scenes" / "rooftop-court.png"
 
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
@@ -164,10 +166,9 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     is_dark = theme == "dark"
     if is_dark:
         bg = "#171312"
-        strip_bg = "#221b18"
+        strip_bg = "#1c1614"
         border = "#4a3c34"
         bevel = "#332924"
-        shadow = "#0e0b0a"
         ink = "#f5efe4"
         muted = "#b0a496"
         b_col, b_hi = "#e06c3a", "#f29366"
@@ -177,11 +178,12 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
         strip_bg = "#ece3d3"
         border = "#5c4d42"
         bevel = "#ffffff"
-        shadow = "#d6cab8"
         ink = "#1e1815"
         muted = "#63584f"
         b_col, b_hi = "#c85424", "#e06c3a"
         v_col, v_hi = "#4f7348", "#7fa676"
+
+    court_b64 = base64.b64encode(COURT_BG_PATH.read_bytes()).decode("ascii")
 
     b_pts = int(state.get("basketball_pts", 0))
     v_pts = int(state.get("volleyball_pts", 0))
@@ -190,13 +192,13 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     best_streak = int(state.get("best_streak", 0))
 
     total_pts = b_pts + v_pts
-    n_leds = 26
+    n_leds = 20
     if total_plays == 0:
-        b_leds = 13
+        b_leds = 10
         lead_text = "Tied 0 – 0 · Tip-off awaits"
     elif total_pts == 0:
-        b_leds = 13
-        lead_text = "Still 0 – 0 · Next bucket breaks the ice"
+        b_leds = 10
+        lead_text = "Still 0 – 0 · Next play breaks the ice"
     else:
         b_leds = round(n_leds * (b_pts / total_pts))
         if b_pts > v_pts:
@@ -206,41 +208,40 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
         else:
             lead_text = f"All tied at {b_pts} – {v_pts}"
 
-    # 26 discrete chunky pixel LED blocks centered at x=600 (each 16px wide + 4px gap = 516px)
+    # 20 LED blocks centered at x=600 (10px wide + 2px gap = 238px total -> start 481)
     led_elems = []
-    led_x0 = 342
+    led_x0 = 481
     for i in range(n_leds):
-        lx = led_x0 + i * 20
+        lx = led_x0 + i * 12
         if i < b_leds:
-            fill, hi = b_col, b_hi
+            fill, hi = "#e06c3a", "#f4b860"
         else:
-            fill, hi = v_col, v_hi
-        led_elems.append(f'    <rect x="{lx}" y="98" width="16" height="14" fill="{fill}"/>')
-        led_elems.append(f'    <rect x="{lx}" y="98" width="16" height="3" fill="{hi}"/>')
+            fill, hi = "#7fa676", "#a6c79e"
+        led_elems.append(f'    <rect x="{lx}" y="106" width="10" height="12" fill="{fill}"/>')
+        led_elems.append(f'    <rect x="{lx}" y="106" width="10" height="3" fill="{hi}"/>')
 
-    # 15x15 pixel sports sprites (px=2 -> 30x26)
+    # Floating Stadium LED Scoreboard Cabinet sits centered in the open sky (x=265..935, y=18..182)
     bball_svg = "\n".join(
         merge_row_rects(
             BASKETBALL_15,
-            34,
-            90,
+            284,
+            96,
             2,
-            {"O": "#3d180b", "t": b_col, "T": "#993f1a", "S": b_hi, "K": "#241610"},
+            {"O": "#3d180b", "t": "#e06c3a", "T": "#993f1a", "S": "#f29366", "K": "#241610"},
         )
     )
     vball_svg = "\n".join(
         merge_row_rects(
             VOLLEYBALL_15,
-            1134,
-            90,
+            886,
+            96,
             2,
-            {"O": "#243820", "c": "#f5efe4" if is_dark else "#ffffff", "S": v_col},
+            {"O": "#243820", "c": "#f5efe4", "S": "#7fa676"},
         )
     )
 
-    # Pixel Arcade Score Digits (scale=5 -> 35px tall)
-    b_digits_svg, b_w = draw_pixel_digits(str(b_pts), 86, 94, 5, b_col, shadow, right_align=False)
-    v_digits_svg, v_w = draw_pixel_digits(str(v_pts), 1114, 94, 5, v_col, shadow, right_align=True)
+    b_digits_svg, b_w = draw_pixel_digits(str(b_pts), 332, 98, 5, "#f28552", "#0d0908", right_align=False)
+    v_digits_svg, v_w = draw_pixel_digits(str(v_pts), 868, 98, 5, "#8fc284", "#0d0908", right_align=True)
 
     last_play = state.get("last_play")
     if last_play:
@@ -264,41 +265,93 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     play_word = "PLAY" if total_plays == 1 else "PLAYS"
     streak_badge = html.escape(f"STREAK {cur_streak} · BEST {best_streak} · {total_plays} {play_word}")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 224" width="100%" shape-rendering="crispEdges" role="img" aria-label="Court Duel Arcade Scoreboard">
-{pixel_frame(2, 2, 1196, 220, 4, 2, bg, border, bevel)}
-  <rect x="4" y="4" width="1192" height="36" fill="{strip_bg}"/>
-  <rect x="4" y="170" width="1192" height="50" fill="{strip_bg}"/>
-  <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
-  <rect x="4" y="170" width="1192" height="2" fill="{border}"/>
-  <rect x="708" y="172" width="2" height="48" fill="{border}"/>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="100%" shape-rendering="crispEdges" role="img" aria-label="Court Duel Saigon Rooftop Arena">
+  <defs>
+    <clipPath id="court-clip">
+      <rect x="4" y="4" width="1192" height="562"/>
+    </clipPath>
+    <style>
+      .arc-bball {{ stroke-dasharray: 7 7; animation: dashFlow 2.6s linear infinite; }}
+      .arc-vball {{ stroke-dasharray: 7 7; animation: dashFlowReverse 2.8s linear infinite; }}
+      .lamp-glow {{ animation: lampPulse 2.4s steps(2) infinite; }}
+      @keyframes dashFlow {{
+        from {{ stroke-dashoffset: 56; }}
+        to {{ stroke-dashoffset: 0; }}
+      }}
+      @keyframes dashFlowReverse {{
+        from {{ stroke-dashoffset: 0; }}
+        to {{ stroke-dashoffset: 56; }}
+      }}
+      @keyframes lampPulse {{
+        0%, 100% {{ opacity: 0.32; }}
+        50% {{ opacity: 0.56; }}
+      }}
+    </style>
+  </defs>
 
-  <!-- Arcade Header -->
-  <text x="28" y="26" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{muted}">COURT DUEL // 16-BIT SCOREBOARD</text>
-  <text x="1172" y="26" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.8" fill="{muted}">{streak_badge}</text>
+{pixel_frame(2, 2, 1196, 616, 4, 2, bg, border, bevel)}
 
-  <!-- Team Basketball (Left) -->
+  <!-- Saigon Rooftop Night Court Backdrop -->
+  <g clip-path="url(#court-clip)">
+    <image href="data:image/png;base64,{court_b64}" x="4" y="4" width="1192" height="562" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <rect class="lamp-glow" x="192" y="54" width="44" height="18" fill="#f7d894"/>
+    <rect class="lamp-glow" x="962" y="54" width="44" height="18" fill="#f7d894"/>
+
+    <!-- Subtle Animated Trajectory Arcs (fill="none" strictly explicit) -->
+    <path class="arc-bball" d="M 432 452 Q 318 190 212 246" fill="none" stroke="#f4b860" stroke-width="2.5" opacity="0.72"/>
+    <rect x="206" y="242" width="6" height="6" fill="#f4b860" opacity="0.85"/>
+
+    <path class="arc-vball" d="M 762 392 Q 920 206 1106 442" fill="none" stroke="#a6c79e" stroke-width="2.5" opacity="0.68"/>
+    <rect x="1010" y="324" width="6" height="6" fill="#a6c79e" opacity="0.85"/>
+  </g>
+
+  <!-- Floating Stadium Pixel LED Scoreboard in Upper Open Sky -->
+  <g>
+    <rect x="270" y="22" width="668" height="162" fill="#0c0807" opacity="0.76"/>
+    <rect x="266" y="18" width="668" height="162" fill="#171312" opacity="0.94"/>
+    <rect x="266" y="18" width="668" height="30" fill="#221b18"/>
+    <rect x="266" y="18" width="668" height="2" fill="#5c4a3f"/>
+    <rect x="266" y="48" width="668" height="2" fill="#4a3c34"/>
+    <rect x="266" y="178" width="668" height="2" fill="#4a3c34"/>
+    <rect x="266" y="18" width="2" height="162" fill="#4a3c34"/>
+    <rect x="932" y="18" width="2" height="162" fill="#4a3c34"/>
+    <!-- Corner Pixel Bolts -->
+    <rect x="272" y="24" width="4" height="4" fill="#756254"/>
+    <rect x="924" y="24" width="4" height="4" fill="#756254"/>
+    <rect x="272" y="170" width="4" height="4" fill="#756254"/>
+    <rect x="924" y="170" width="4" height="4" fill="#756254"/>
+
+    <text x="286" y="37" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#d6cab8">COURT DUEL // SAIGON ROOFTOP ARENA</text>
+    <text x="914" y="37" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.7" fill="#b0a496">{streak_badge}</text>
+
+    <!-- Left: Basketball -->
 {bball_svg}
-  <text x="86" y="78" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.9" fill="{muted}">TEAM BASKETBALL</text>
+    <text x="332" y="80" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#d6cab8">BASKETBALL</text>
 {b_digits_svg}
-  <text x="{86 + b_w + 10}" y="129" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{muted}">PTS</text>
+    <text x="{332 + b_w + 8}" y="133" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="#b0a496">PTS</text>
 
-  <!-- Center Pixel LED Ratio Bar -->
-  <text x="600" y="80" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="1.0" fill="{muted}">BASKETBALL  VS  VOLLEYBALL</text>
+    <!-- Center: VS & Pixel LED Ratio Bar -->
+    <text x="600" y="84" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#b0a496">BASKETBALL  VS  VOLLEYBALL</text>
 {chr(10).join(led_elems)}
-  <text x="600" y="138" text-anchor="middle" font-family="{MONO_FONT}" font-size="12" font-weight="700" fill="{ink}">{html.escape(lead_text)}</text>
+    <text x="600" y="148" text-anchor="middle" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="#f5efe4">{html.escape(lead_text)}</text>
 
-  <!-- Team Volleyball (Right) -->
-  <text x="1114" y="78" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.9" fill="{muted}">TEAM VOLLEYBALL</text>
-  <text x="{1114 - v_w - 10}" y="129" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{muted}">PTS</text>
+    <!-- Right: Volleyball -->
+    <text x="868" y="80" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#d6cab8">VOLLEYBALL</text>
+    <text x="{868 - v_w - 8}" y="133" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="#b0a496">PTS</text>
 {v_digits_svg}
 {vball_svg}
+  </g>
 
-  <!-- Bottom Pixel RPG Ledger Row -->
-  <text x="28" y="200" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{b_col}">LAST PLAY:</text>
-  <text x="114" y="200" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{ink}">{last_text}</text>
+  <!-- Solid Bottom Broadcast Ticker Bar -->
+  <rect x="4" y="566" width="1192" height="2" fill="{border}"/>
+  <rect x="4" y="568" width="1192" height="48" fill="{strip_bg}"/>
+  <rect x="708" y="568" width="2" height="48" fill="{border}"/>
 
-  <text x="732" y="200" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{v_col}">TOP SCORERS:</text>
-  <text x="836" y="200" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{muted}">{top_text}</text>
+  <text x="26" y="596" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{b_col}">LAST PLAY:</text>
+  <text x="112" y="596" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{ink}">{last_text}</text>
+
+  <text x="732" y="596" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{v_col}">TOP SCORERS:</text>
+  <text x="836" y="596" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{muted}">{top_text}</text>
 </svg>
 '''
 
@@ -333,7 +386,7 @@ def main():
 
     if args.render_only:
         write_svgs(state)
-        print("Rendered pixel court-duel SVGs from existing state.")
+        print("Rendered Saigon Rooftop Court Duel SVGs from existing state.")
         return
 
     event_name = os.environ.get("EVENT_NAME", "").strip()
@@ -342,7 +395,7 @@ def main():
 
     if event_name == "workflow_dispatch" and not raw_title:
         write_svgs(state)
-        print("Re-rendered pixel court-duel SVGs on manual dispatch.")
+        print("Re-rendered Saigon Rooftop Court Duel SVGs on manual dispatch.")
         return
 
     move = MOVES.get(raw_title)

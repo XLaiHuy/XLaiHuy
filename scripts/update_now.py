@@ -1,4 +1,5 @@
 import argparse
+import base64
 import html
 import json
 import os
@@ -6,8 +7,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+SCENES_DIR = ROOT / "assets" / "scenes"
+
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+
+RAIN_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82, 95, 96, 99}
 
 WMO_LABELS = {
     0: "Clear",
@@ -30,6 +36,57 @@ WMO_LABELS = {
     95: "Thunderstorm",
     96: "Thunderstorm",
     99: "Thunderstorm",
+}
+
+FONT_5X7 = {
+    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
+}
+
+SCENE_META = {
+    "morning": {
+        "file": "saigon-morning.png",
+        "badge": "MORNING BREW",
+        "badge_col": "#7fa676",
+        "steam_x": 596,
+        "steam_y": 420,
+        "spire_x": 748,
+        "spire_y": 11,
+        "scrim_op_start": "0.86",
+        "scrim_op_mid": "0.70",
+        "scrim_op_tail": "0.26",
+    },
+    "sunset": {
+        "file": "saigon-sunset.png",
+        "badge": "GOLDEN HOUR",
+        "badge_col": "#f4b860",
+        "steam_x": 611,
+        "steam_y": 417,
+        "spire_x": 1045,
+        "spire_y": 8,
+        "scrim_op_start": "0.84",
+        "scrim_op_mid": "0.66",
+        "scrim_op_tail": "0.22",
+    },
+    "night": {
+        "file": "saigon-night.png",
+        "badge": "RAINY NIGHT",
+        "badge_col": "#e06c3a",
+        "steam_x": 1031,
+        "steam_y": 452,
+        "spire_x": 664,
+        "spire_y": 120,
+        "scrim_op_start": "0.76",
+        "scrim_op_mid": "0.52",
+        "scrim_op_tail": "0.14",
+    },
 }
 
 SUN_10 = [
@@ -143,6 +200,18 @@ def merge_row_rects(rows: list[str], ox: int, oy: int, px: int, color_map: dict[
     return rects
 
 
+def draw_pixel_text(text: str, x: int, y: int, scale: int, fill: str, shadow_fill: str) -> str:
+    parts = []
+    cx = x
+    for ch in text.upper():
+        glyph = FONT_5X7.get(ch)
+        if glyph and ch != " ":
+            parts.extend(merge_row_rects(glyph, cx + 4, y + 4, scale, {"1": shadow_fill}, "    "))
+            parts.extend(merge_row_rects(glyph, cx, y, scale, {"1": fill}, "    "))
+        cx += (4 if ch == " " else 6) * scale
+    return "\n".join(parts)
+
+
 def pixel_frame(x: int, y: int, w: int, h: int, step: int, bw: int, bg: str, border: str, bevel_hi: str) -> str:
     pts = (
         f"{x + step},{y} {x + w - step},{y} {x + w - step},{y + step} {x + w},{y + step} "
@@ -188,7 +257,7 @@ def pick_weather_sprite(code: int) -> list[str]:
         return SUN_10
     if code in (95, 96, 99):
         return STORM_10
-    if code in (51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82):
+    if code in RAIN_CODES:
         return RAIN_10
     return CLOUD_10
 
@@ -205,7 +274,19 @@ def get_ict_status():
         mood = "Court time?"
     else:
         mood = "Late-night coding"
-    return f"{now.strftime('%H:%M')} ICT · {mood}"
+    time_str = now.strftime("%H:%M") + " ICT"
+    return f"{time_str} · {mood}", time_str, mood, h
+
+
+def choose_scene(ict_hour: int, weather_code: int, force_scene: str, force_rain: bool) -> tuple[str, bool]:
+    is_rain = force_rain or (weather_code in RAIN_CODES)
+    if force_scene != "auto":
+        return force_scene, is_rain
+    if is_rain or ict_hour >= 19 or ict_hour < 5:
+        return "night", True if ict_hour >= 19 or ict_hour < 5 or is_rain else False
+    if 16 <= ict_hour <= 18:
+        return "sunset", is_rain
+    return "morning", is_rain
 
 
 def fetch_latest_repo():
@@ -233,6 +314,208 @@ def fetch_latest_repo():
     except Exception:
         pass
     return "Side Projects", "Python & TypeScript"
+
+
+def load_scene_b64(filename: str) -> str:
+    p = SCENES_DIR / filename
+    return base64.b64encode(p.read_bytes()).decode("ascii")
+
+
+def render_hero_svg(
+    theme: str,
+    scene: str,
+    is_rain: bool,
+    weather_val: str,
+    time_str: str,
+) -> str:
+    is_dark = theme == "dark"
+    border = "#4a3c34" if is_dark else "#5c4d42"
+    bevel = "#332924" if is_dark else "#ffffff"
+    bg_outer = "#171312" if is_dark else "#f5efe4"
+
+    meta = SCENE_META[scene]
+    scene_b64 = load_scene_b64(meta["file"])
+    badge_label = "RAINY NIGHT" if (scene == "night" and is_rain) else ("SAIGON NIGHT" if scene == "night" else meta["badge"])
+    badge_col = meta["badge_col"]
+
+    sx = meta["steam_x"]
+    sy = meta["steam_y"]
+    bx = meta["spire_x"]
+    by = meta["spire_y"]
+
+    # Falling pixel rain streaks ONLY for rainy/night state
+    rain_elems = []
+    if is_rain or scene == "night":
+        drops = [
+            (46, -40, 14, 0.28, "r1"),
+            (118, 80, 18, 0.34, "r2"),
+            (184, 10, 12, 0.24, "r3"),
+            (258, 150, 16, 0.32, "r1"),
+            (334, 40, 14, 0.26, "r2"),
+            (412, 190, 18, 0.30, "r3"),
+            (498, 20, 14, 0.28, "r1"),
+            (580, 120, 16, 0.24, "r2"),
+            (668, 50, 14, 0.22, "r3"),
+            (748, 160, 16, 0.26, "r1"),
+            (830, 30, 12, 0.24, "r2"),
+            (920, 110, 16, 0.22, "r3"),
+            (1010, 70, 14, 0.20, "r1"),
+        ]
+        for dx, dy, dh, op, cls in drops:
+            rain_elems.append(
+                f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
+            )
+
+    rain_block = ""
+    if rain_elems:
+        rain_block = (
+            '    <g transform="rotate(13 600 306)">\n'
+            + "\n".join(rain_elems)
+            + "\n    </g>"
+        )
+
+    # Coffee phin steam puffs centered above each scene's phin cup
+    steam_block = f'''    <g>
+      <rect class="steam-a" x="{sx - 4}" y="{sy}" width="4" height="4" fill="#f5efe4"/>
+      <rect class="steam-a" x="{sx}" y="{sy - 6}" width="4" height="4" fill="#e8ddd0"/>
+      <rect class="steam-b" x="{sx + 2}" y="{sy - 4}" width="4" height="4" fill="#f5efe4"/>
+      <rect class="steam-b" x="{sx - 2}" y="{sy - 10}" width="4" height="4" fill="#e8ddd0"/>
+      <rect class="steam-c" x="{sx - 1}" y="{sy - 8}" width="4" height="4" fill="#f5efe4"/>
+    </g>'''
+
+    # Left HUD: 2x2 pixel chips kept strictly left (x=42..474)
+    chips = [
+        (42, 272, "[VLM]", "Vision-Language", "#e06c3a"),
+        (264, 272, "[LLM]", "Multi-Agent RAG", "#f4b860"),
+        (42, 316, "[EDG]", "Jetson Edge AI", "#7fa676"),
+        (264, 316, "[WEB]", "Full-Stack Apps", "#d6cab8"),
+    ]
+    chip_elems = []
+    for cx, cy, tag, label, tcol in chips:
+        chip_elems.append(
+            f'''    <g>
+      <rect x="{cx + 2}" y="{cy + 2}" width="208" height="34" fill="#0d0a09" opacity="0.72"/>
+      <rect x="{cx}" y="{cy}" width="208" height="34" fill="#171312" opacity="0.90"/>
+      <rect x="{cx}" y="{cy}" width="208" height="2" fill="#4a3c34"/>
+      <rect x="{cx}" y="{cy + 32}" width="208" height="2" fill="#4a3c34"/>
+      <rect x="{cx}" y="{cy}" width="2" height="34" fill="#4a3c34"/>
+      <rect x="{cx + 206}" y="{cy}" width="2" height="34" fill="#4a3c34"/>
+      <rect x="{cx + 2}" y="{cy + 2}" width="4" height="30" fill="{tcol}"/>
+      <text x="{cx + 16}" y="{cy + 21}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="{tcol}">{tag}</text>
+      <text x="{cx + 60}" y="{cy + 21}" font-family="{SANS_FONT}" font-size="12.5" font-weight="600" fill="#f5efe4">{label}</text>
+    </g>'''
+        )
+
+    title_pixels = draw_pixel_text("PHAN CAO HUY", 42, 92, 6, "#faf3e8", "#120d0b")
+    live_line = html.escape(f"SAIGON · {weather_val} · {time_str}")
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="100%" shape-rendering="crispEdges" role="img" aria-label="Phan Cao Huy — Saigon Rooftop Hi-Bit Panorama">
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="4" y="4" width="1192" height="604"/>
+    </clipPath>
+    <linearGradient id="left-scrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14100e" stop-opacity="{meta['scrim_op_start']}"/>
+      <stop offset="32%" stop-color="#14100e" stop-opacity="{meta['scrim_op_mid']}"/>
+      <stop offset="48%" stop-color="#14100e" stop-opacity="{meta['scrim_op_tail']}"/>
+      <stop offset="62%" stop-color="#14100e" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .dot-pulse {{ animation: stepPulse 1.4s steps(1) infinite; }}
+      .cursor-blink {{ animation: stepPulse 1.1s steps(1) infinite; }}
+      .beacon-blink {{ animation: stepBeacon 1.8s steps(1) infinite; }}
+      .steam-a {{ animation: steamUp 3.2s steps(6) infinite; }}
+      .steam-b {{ animation: steamUp 3.2s steps(6) 1.0s infinite; }}
+      .steam-c {{ animation: steamUp 3.2s steps(6) 2.1s infinite; }}
+      .r1 {{ animation: rainA 1.1s linear infinite; }}
+      .r2 {{ animation: rainB 1.3s linear infinite; }}
+      .r3 {{ animation: rainC 0.95s linear infinite; }}
+      @keyframes stepPulse {{
+        0%, 54% {{ opacity: 1; }}
+        55%, 100% {{ opacity: 0.25; }}
+      }}
+      @keyframes stepBeacon {{
+        0%, 30% {{ opacity: 1; }}
+        31%, 100% {{ opacity: 0.1; }}
+      }}
+      @keyframes steamUp {{
+        0% {{ transform: translateY(0px); opacity: 0; }}
+        25% {{ opacity: 0.65; }}
+        75% {{ opacity: 0.35; }}
+        100% {{ transform: translateY(-28px); opacity: 0; }}
+      }}
+      @keyframes rainA {{
+        0% {{ transform: translateY(-60px); }}
+        100% {{ transform: translateY(420px); }}
+      }}
+      @keyframes rainB {{
+        0% {{ transform: translateY(-100px); }}
+        100% {{ transform: translateY(390px); }}
+      }}
+      @keyframes rainC {{
+        0% {{ transform: translateY(-40px); }}
+        100% {{ transform: translateY(440px); }}
+      }}
+    </style>
+  </defs>
+
+{pixel_frame(2, 2, 1196, 608, 4, 2, bg_outer, border, bevel)}
+
+  <!-- Crisp Hi-Bit Pixel Scene + Subtle Animated Atmosphere -->
+  <g clip-path="url(#hero-clip)">
+    <image href="data:image/png;base64,{scene_b64}" x="4" y="4" width="1192" height="604" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+{rain_block}
+{steam_block}
+    <rect class="beacon-blink" x="{bx}" y="{by}" width="3" height="3" fill="#ff5a36"/>
+    <rect x="4" y="4" width="1192" height="604" fill="url(#left-scrim)"/>
+  </g>
+
+  <!-- Live Saigon Status Pill -->
+  <g>
+    <rect x="44" y="38" width="500" height="30" fill="#120d0b" opacity="0.72"/>
+    <rect x="42" y="36" width="500" height="30" fill="#171312" opacity="0.92"/>
+    <rect x="42" y="36" width="500" height="2" fill="#e06c3a"/>
+    <rect x="42" y="64" width="500" height="2" fill="#4a3c34"/>
+    <rect x="42" y="36" width="2" height="30" fill="#4a3c34"/>
+    <rect x="540" y="36" width="2" height="30" fill="#4a3c34"/>
+    <rect class="dot-pulse" x="54" y="47" width="8" height="8" fill="{badge_col}"/>
+    <text x="70" y="55" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.2" fill="#f5efe4">{live_line}</text>
+    <rect x="426" y="41" width="106" height="20" fill="{badge_col}" opacity="0.18"/>
+    <text x="479" y="55" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="{badge_col}">{badge_label}</text>
+  </g>
+
+  <!-- 5x7 Pixel Title: PHAN CAO HUY -->
+{title_pixels}
+  <rect x="42" y="144" width="124" height="4" fill="#e06c3a"/>
+  <rect x="172" y="144" width="42" height="4" fill="#f4b860"/>
+
+  <!-- Role & Everyday Developer Tagline -->
+  <text x="44" y="182" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#120d0b">AI Engineer · LLMs, Computer Vision &amp; Edge AI</text>
+  <text x="42" y="180" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#f4b860">AI Engineer · LLMs, Computer Vision &amp; Edge AI</text>
+
+  <text x="43" y="216" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#120d0b">Turning AI research into software people actually run —</text>
+  <text x="42" y="215" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#f5efe4">Turning AI research into software people actually run —</text>
+
+  <text x="43" y="240" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#120d0b">from multimodal models &amp; web apps to edge hardware.</text>
+  <text x="42" y="239" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#e6dccf">from multimodal models &amp; web apps to edge hardware.</text>
+
+  <!-- 2x2 Domain Chips -->
+{chr(10).join(chip_elems)}
+
+  <!-- Indie Title-Screen Explore Ribbon (Bottom-Left) -->
+  <g>
+    <rect x="44" y="546" width="234" height="32" fill="#120d0b" opacity="0.72"/>
+    <rect x="42" y="544" width="234" height="32" fill="#171312" opacity="0.92"/>
+    <rect x="42" y="544" width="234" height="2" fill="#e06c3a"/>
+    <rect x="42" y="574" width="234" height="2" fill="#4a3c34"/>
+    <rect x="42" y="544" width="2" height="32" fill="#4a3c34"/>
+    <rect x="274" y="544" width="2" height="32" fill="#4a3c34"/>
+    <rect x="52" y="555" width="8" height="10" fill="#e06c3a"/>
+    <text x="68" y="564" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#f5efe4">PORTFOLIO · CH-PHAN.TECH</text>
+    <rect class="cursor-blink" x="256" y="554" width="8" height="12" fill="#f4b860"/>
+  </g>
+</svg>
+'''
 
 
 def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: str, repo_val: str, repo_sub: str) -> str:
@@ -313,15 +596,26 @@ def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: st
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="dist")
+    parser.add_argument("--force-scene", choices=["auto", "morning", "sunset", "night"], default="auto")
+    parser.add_argument("--force-rain", action="store_true")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     weather_val, weather_code = fetch_weather()
-    time_sub = get_ict_status()
+    time_sub, time_str, _mood, ict_hour = get_ict_status()
+    scene, is_rain = choose_scene(ict_hour, weather_code, args.force_scene, args.force_rain)
     repo_val, repo_sub = fetch_latest_repo()
 
+    (out_dir / "hero-dark.svg").write_text(
+        render_hero_svg("dark", scene, is_rain, weather_val, time_str),
+        encoding="utf-8",
+    )
+    (out_dir / "hero-light.svg").write_text(
+        render_hero_svg("light", scene, is_rain, weather_val, time_str),
+        encoding="utf-8",
+    )
     (out_dir / "now-dark.svg").write_text(
         render_now_svg("dark", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
@@ -330,7 +624,10 @@ def main():
         render_now_svg("light", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
     )
-    print(f"Updated Pixel Life & Now SVGs in {out_dir}: weather='{weather_val}' (code={weather_code}), time='{time_sub}', repo='{repo_val}'")
+    print(
+        f"Updated Hero & Now SVGs in {out_dir}: scene='{scene}' (rain={is_rain}), "
+        f"weather='{weather_val}' (code={weather_code}), time='{time_sub}', repo='{repo_val}'"
+    )
 
 
 if __name__ == "__main__":

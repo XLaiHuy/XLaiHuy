@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="100%" shape-rendering="crispEdges" role="img" aria-label="SAIGON COMMIT CITY">
+  <!-- Espresso Pixel Title Pill -->
+  <rect x="2" y="2" width="238" height="30" fill="#171312"/>
+  <rect x="2" y="2" width="238" height="2" fill="#4a3c34"/>
+  <rect x="2" y="30" width="238" height="2" fill="#4a3c34"/>
+  <rect x="2" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="238" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="4" y="4" width="4" height="26" fill="#f4b860"/>
+
+  <rect x="24" y="7" width="2" height="2" fill="#f4b860"/>
+  <rect x="22" y="9" width="6" height="2" fill="#f4b860"/>
+  <rect x="22" y="11" width="2" height="2" fill="#f4b860"/>
+  <rect x="24" y="11" width="2" height="2" fill="#f7d894"/>
+  <rect x="26" y="11" width="2" height="2" fill="#f4b860"/>
+  <rect x="16" y="13" width="4" height="2" fill="#7fa676"/>
+  <rect x="22" y="13" width="2" height="2" fill="#f4b860"/>
+  <rect x="24" y="13" width="2" height="2" fill="#f7d894"/>
+  <rect x="26" y="13" width="2" height="2" fill="#f4b860"/>
+  <rect x="16" y="15" width="2" height="2" fill="#7fa676"/>
+  <rect x="18" y="15" width="2" height="2" fill="#f7d894"/>
+  <rect x="20" y="15" width="2" height="2" fill="#7fa676"/>
+  <rect x="22" y="15" width="2" height="2" fill="#f4b860"/>
+  <rect x="24" y="15" width="2" height="2" fill="#f7d894"/>
+  <rect x="26" y="15" width="2" height="2" fill="#f4b860"/>
+  <rect x="28" y="15" width="4" height="2" fill="#7fa676"/>
+  <rect x="16" y="17" width="6" height="2" fill="#7fa676"/>
+  <rect x="22" y="17" width="2" height="2" fill="#f7d894"/>
+  <rect x="24" y="17" width="2" height="2" fill="#7fa676"/>
+  <rect x="26" y="17" width="2" height="2" fill="#f7d894"/>
+  <rect x="28" y="17" width="4" height="2" fill="#7fa676"/>
+  <rect x="16" y="19" width="2" height="2" fill="#7fa676"/>
+  <rect x="18" y="19" width="2" height="2" fill="#f7d894"/>
+  <rect x="20" y="19" width="2" height="2" fill="#7fa676"/>
+  <rect x="22" y="19" width="2" height="2" fill="#f4b860"/>
+  <rect x="24" y="19" width="2" height="2" fill="#f7d894"/>
+  <rect x="26" y="19" width="2" height="2" fill="#f4b860"/>
+  <rect x="28" y="19" width="4" height="2" fill="#7fa676"/>
+  <rect x="16" y="21" width="6" height="2" fill="#7fa676"/>
+  <rect x="22" y="21" width="2" height="2" fill="#f7d894"/>
+  <rect x="24" y="21" width="2" height="2" fill="#7fa676"/>
+  <rect x="26" y="21" width="2" height="2" fill="#f7d894"/>
+  <rect x="28" y="21" width="4" height="2" fill="#7fa676"/>
+  <rect x="14" y="23" width="20" height="2" fill="#e06c3a"/>
+  <text x="44" y="21" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.9" fill="#f5efe4">SAIGON COMMIT CITY</text>
+
+  <!-- Stepped Pixel Horizontal Rule -->
+  <rect x="248" y="15" width="48" height="4" fill="#f4b860"/>
+  <rect x="300" y="16" width="888" height="2" fill="#5c4d42" opacity="0.65"/>
+  <rect x="1192" y="14" width="6" height="6" fill="#f4b860"/>
+</svg>

@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "scripts/update_now.py"
+      - "assets/scenes/**"
       - ".github/workflows/update-now.yml"
 
 jobs:
