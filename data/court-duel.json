@@ -1,10 +1,22 @@
 {
-  "basketball_pts": 0,
+  "basketball_pts": 3,
   "volleyball_pts": 0,
-  "total_plays": 0,
-  "made_plays": 0,
-  "current_streak": 0,
-  "best_streak": 0,
-  "last_play": null,
-  "players": {}
+  "total_plays": 1,
+  "made_plays": 1,
+  "current_streak": 1,
+  "best_streak": 1,
+  "last_play": {
+    "player": "XLaiHuy",
+    "move": "Downtown 3PT",
+    "team": "basketball",
+    "made": true,
+    "pts": 3,
+    "line": "Splash from way behind the arc!"
+  },
+  "players": {
+    "XLaiHuy": {
+      "pts": 3,
+      "plays": 1
+    }
+  }
 }
