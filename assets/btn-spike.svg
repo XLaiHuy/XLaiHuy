@@ -1,12 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 38" width="216" height="38" role="img" aria-label="Cross-Court Spike (+3)">
-  <rect x="0.75" y="0.75" width="214.5" height="36.5" rx="5" fill="#5f7d58" stroke="#8fad86" stroke-width="1.15"/>
-  <g transform="translate(22, 19)" fill="none" stroke="#ffffff" stroke-width="1.5">
-    <circle cx="0" cy="0" r="8"/>
-    <path d="M -7,-2.8 Q 0,-5.2 7,-2"/>
-    <path d="M -7,2.8 Q 0,0 6.6,3.8"/>
-    <path d="M -1.4,-8 Q 2,0 -1.8,7.5"/>
-  </g>
-  <text x="38" y="23.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">Cross-Court Spike</text>
-  <rect x="174" y="8" width="34" height="22" rx="3.5" fill="rgba(20,18,16,0.32)"/>
-  <text x="191.0" y="22.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f7f4ee">+3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 42" width="222" height="42" shape-rendering="crispEdges" role="img" aria-label="Cross-Court Spike (+3)">
+  <polygon points="4,2 220,2 220,4 222,4 222,40 220,40 220,42 4,42 4,40 2,40 2,4 4,4" fill="#2d4528"/>
+  <rect x="4" y="2" width="216" height="2" fill="#2d4528"/>
+  <rect x="4" y="40" width="216" height="2" fill="#2d4528"/>
+  <rect x="2" y="4" width="2" height="36" fill="#2d4528"/>
+  <rect x="220" y="4" width="2" height="36" fill="#2d4528"/>
+  <rect x="4" y="4" width="2" height="2" fill="#2d4528"/>
+  <rect x="220" y="4" width="2" height="2" fill="#2d4528"/>
+  <rect x="4" y="40" width="2" height="2" fill="#2d4528"/>
+  <rect x="220" y="40" width="2" height="2" fill="#2d4528"/>
+  <polygon points="2,0 218,0 218,2 220,2 220,36 218,36 218,38 2,38 2,36 0,36 0,2 2,2" fill="#628a59"/>
+  <rect x="2" y="0" width="216" height="2" fill="#c2deb9"/>
+  <rect x="2" y="36" width="216" height="2" fill="#c2deb9"/>
+  <rect x="0" y="2" width="2" height="34" fill="#c2deb9"/>
+  <rect x="218" y="2" width="2" height="34" fill="#c2deb9"/>
+  <rect x="2" y="2" width="2" height="2" fill="#c2deb9"/>
+  <rect x="218" y="2" width="2" height="2" fill="#c2deb9"/>
+  <rect x="2" y="36" width="2" height="2" fill="#c2deb9"/>
+  <rect x="218" y="36" width="2" height="2" fill="#c2deb9"/>
+  <rect x="2" y="2" width="216" height="2" fill="#7fa676" opacity="0.55"/>
+  <rect x="18" y="8" width="10" height="2" fill="#243820"/>
+  <rect x="16" y="10" width="4" height="2" fill="#243820"/>
+  <rect x="20" y="10" width="6" height="2" fill="#f5efe4"/>
+  <rect x="26" y="10" width="4" height="2" fill="#243820"/>
+  <rect x="14" y="12" width="4" height="2" fill="#243820"/>
+  <rect x="18" y="12" width="2" height="2" fill="#f5efe4"/>
+  <rect x="20" y="12" width="6" height="2" fill="#a6c79e"/>
+  <rect x="26" y="12" width="2" height="2" fill="#f5efe4"/>
+  <rect x="28" y="12" width="4" height="2" fill="#243820"/>
+  <rect x="14" y="14" width="2" height="2" fill="#243820"/>
+  <rect x="16" y="14" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="14" width="2" height="2" fill="#a6c79e"/>
+  <rect x="20" y="14" width="6" height="2" fill="#f5efe4"/>
+  <rect x="26" y="14" width="2" height="2" fill="#a6c79e"/>
+  <rect x="28" y="14" width="2" height="2" fill="#f5efe4"/>
+  <rect x="30" y="14" width="2" height="2" fill="#243820"/>
+  <rect x="12" y="16" width="4" height="2" fill="#243820"/>
+  <rect x="16" y="16" width="4" height="2" fill="#a6c79e"/>
+  <rect x="20" y="16" width="2" height="2" fill="#f5efe4"/>
+  <rect x="22" y="16" width="2" height="2" fill="#a6c79e"/>
+  <rect x="24" y="16" width="2" height="2" fill="#f5efe4"/>
+  <rect x="26" y="16" width="4" height="2" fill="#a6c79e"/>
+  <rect x="30" y="16" width="4" height="2" fill="#243820"/>
+  <rect x="12" y="18" width="2" height="2" fill="#243820"/>
+  <rect x="14" y="18" width="4" height="2" fill="#f5efe4"/>
+  <rect x="18" y="18" width="2" height="2" fill="#a6c79e"/>
+  <rect x="20" y="18" width="2" height="2" fill="#f5efe4"/>
+  <rect x="22" y="18" width="4" height="2" fill="#a6c79e"/>
+  <rect x="26" y="18" width="6" height="2" fill="#f5efe4"/>
+  <rect x="32" y="18" width="2" height="2" fill="#243820"/>
+  <rect x="12" y="20" width="4" height="2" fill="#243820"/>
+  <rect x="16" y="20" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="20" width="4" height="2" fill="#a6c79e"/>
+  <rect x="22" y="20" width="2" height="2" fill="#f5efe4"/>
+  <rect x="24" y="20" width="4" height="2" fill="#a6c79e"/>
+  <rect x="28" y="20" width="2" height="2" fill="#f5efe4"/>
+  <rect x="30" y="20" width="4" height="2" fill="#243820"/>
+  <rect x="14" y="22" width="2" height="2" fill="#243820"/>
+  <rect x="16" y="22" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="22" width="2" height="2" fill="#a6c79e"/>
+  <rect x="20" y="22" width="6" height="2" fill="#f5efe4"/>
+  <rect x="26" y="22" width="2" height="2" fill="#a6c79e"/>
+  <rect x="28" y="22" width="2" height="2" fill="#f5efe4"/>
+  <rect x="30" y="22" width="2" height="2" fill="#243820"/>
+  <rect x="14" y="24" width="4" height="2" fill="#243820"/>
+  <rect x="18" y="24" width="4" height="2" fill="#a6c79e"/>
+  <rect x="22" y="24" width="2" height="2" fill="#f5efe4"/>
+  <rect x="24" y="24" width="4" height="2" fill="#a6c79e"/>
+  <rect x="28" y="24" width="4" height="2" fill="#243820"/>
+  <rect x="16" y="26" width="4" height="2" fill="#243820"/>
+  <rect x="20" y="26" width="6" height="2" fill="#f5efe4"/>
+  <rect x="26" y="26" width="4" height="2" fill="#243820"/>
+  <rect x="18" y="28" width="10" height="2" fill="#243820"/>
+  <text x="41" y="23.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">Cross-Court Spike</text>
+  <rect x="178" y="8" width="34" height="22" fill="#171312" opacity="0.38"/>
+  <text x="195.0" y="22.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f5efe4">+3</text>
 </svg>

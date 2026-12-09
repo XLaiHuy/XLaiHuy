@@ -6,8 +6,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
 
 WMO_LABELS = {
     0: "Clear",
@@ -32,6 +32,137 @@ WMO_LABELS = {
     99: "Thunderstorm",
 }
 
+SUN_10 = [
+    "....AA....",
+    ".A..AA..A.",
+    "..AAAAAA..",
+    ".AAYYYYAA.",
+    "AAYYYYYYAA",
+    "AAYYYYYYAA",
+    ".AAYYYYAA.",
+    "..AAAAAA..",
+    ".A..AA..A.",
+    "....AA....",
+]
+
+CLOUD_10 = [
+    "..........",
+    "...CCCC...",
+    "..CCCCCC..",
+    ".CCCCCCCC.",
+    "CCCCCCCCCC",
+    "CCCCCCCCCC",
+    ".CCCCCCCC.",
+    "..........",
+    "..........",
+    "..........",
+]
+
+RAIN_10 = [
+    "...CCCC...",
+    "..CCCCCC..",
+    ".CCCCCCCC.",
+    "CCCCCCCCCC",
+    "CCCCCCCCCC",
+    ".CCCCCCCC.",
+    "..S..S..S.",
+    ".S..S..S..",
+    "..S..S..S.",
+    "..........",
+]
+
+STORM_10 = [
+    "...CCCC...",
+    "..CCCCCC..",
+    "CCCCCCCCCC",
+    "CCCCCCCCCC",
+    ".CCCCCCCC.",
+    "....AA....",
+    "...AA.....",
+    "..AAAA....",
+    "....AA....",
+    "...A......",
+]
+
+LAPTOP_10 = [
+    "..........",
+    ".MMMMMMMM.",
+    ".MSSSSSSM.",
+    ".MSGGGGSM.",
+    ".MSAAAASM.",
+    ".MMMMMMMM.",
+    "MMMMMMMMMM",
+    "DDDDDDDDDD",
+    "..........",
+    "..........",
+]
+
+SPARK_10 = [
+    "....AA....",
+    "....AA....",
+    "..A.YY.A..",
+    "...AYYA...",
+    "AAYYYYYYAA",
+    "AAYYYYYYAA",
+    "...AYYA...",
+    "..A.YY.A..",
+    "....AA....",
+    "....AA....",
+]
+
+BALL_10 = [
+    "...OOOO...",
+    "..OOTTOO..",
+    ".OOTKKTOO.",
+    "OOTKTKTKOO",
+    "OKKKKKKKKO",
+    "OKKKKKKKKO",
+    "OOTKTKTKOO",
+    ".OOTKKTOO.",
+    "..OOTTOO..",
+    "...OOOO...",
+]
+
+
+def merge_row_rects(rows: list[str], ox: int, oy: int, px: int, color_map: dict[str, str], indent: str = "    ") -> list[str]:
+    rects = []
+    for r_idx, row in enumerate(rows):
+        c = 0
+        n = len(row)
+        while c < n:
+            ch = row[c]
+            if ch in color_map:
+                start = c
+                while c < n and row[c] == ch:
+                    c += 1
+                rects.append(
+                    f'{indent}<rect x="{ox + start * px}" y="{oy + r_idx * px}" width="{(c - start) * px}" height="{px}" fill="{color_map[ch]}"/>'
+                )
+            else:
+                c += 1
+    return rects
+
+
+def pixel_frame(x: int, y: int, w: int, h: int, step: int, bw: int, bg: str, border: str, bevel_hi: str) -> str:
+    pts = (
+        f"{x + step},{y} {x + w - step},{y} {x + w - step},{y + step} {x + w},{y + step} "
+        f"{x + w},{y + h - step} {x + w - step},{y + h - step} {x + w - step},{y + h} "
+        f"{x + step},{y + h} {x + step},{y + h - step} {x},{y + h - step} {x},{y + step} {x + step},{y + step}"
+    )
+    elems = [
+        f'  <polygon points="{pts}" fill="{bg}"/>',
+        f'  <rect x="{x + step}" y="{y}" width="{w - 2 * step}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + step}" y="{y + h - bw}" width="{w - 2 * step}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x}" y="{y + step}" width="{bw}" height="{h - 2 * step}" fill="{border}"/>',
+        f'  <rect x="{x + w - bw}" y="{y + step}" width="{bw}" height="{h - 2 * step}" fill="{border}"/>',
+        f'  <rect x="{x + bw}" y="{y + bw}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + w - step}" y="{y + bw}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + bw}" y="{y + h - step}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + w - step}" y="{y + h - step}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + step}" y="{y + bw}" width="{w - 2 * step}" height="{bw}" fill="{bevel_hi}" opacity="0.5"/>',
+    ]
+    return "\n".join(elems)
+
 
 def fetch_weather():
     url = (
@@ -47,9 +178,19 @@ def fetch_weather():
         temp = round(float(cur["temperature_2m"]))
         code = int(cur["weather_code"])
         label = WMO_LABELS.get(code, "Warm & Humid")
-        return f"{temp}°C · {label}"
+        return f"{temp}°C · {label}", code
     except Exception:
-        return "Saigon · UTC+7"
+        return "Saigon · UTC+7", 2
+
+
+def pick_weather_sprite(code: int) -> list[str]:
+    if code in (0, 1):
+        return SUN_10
+    if code in (95, 96, 99):
+        return STORM_10
+    if code in (51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82):
+        return RAIN_10
+    return CLOUD_10
 
 
 def get_ict_status():
@@ -94,58 +235,77 @@ def fetch_latest_repo():
     return "Side Projects", "Python & TypeScript"
 
 
-def render_now_svg(theme: str, weather_val: str, time_sub: str, repo_val: str, repo_sub: str) -> str:
+def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: str, repo_val: str, repo_sub: str) -> str:
     is_dark = theme == "dark"
     if is_dark:
-        bg_main = "#141210"
-        line_col = "#2f2923"
-        line_soft = "#26211c"
-        ink_main = "#f2ede4"
-        ink_muted = "#a69d90"
-        accent = "#d96b38"
+        bg = "#171312"
+        header_bg = "#221b18"
+        border = "#4a3c34"
+        bevel = "#332924"
+        ink = "#f5efe4"
+        muted = "#b0a496"
+        accent = "#e06c3a"
+        amber = "#e8b054"
+        sage = "#7fa676"
+        cloud_col = "#d6cab8"
     else:
-        bg_main = "#f7f4ee"
-        line_col = "#dad2c5"
-        line_soft = "#e5ded2"
-        ink_main = "#181614"
-        ink_muted = "#5c544b"
-        accent = "#c25222"
+        bg = "#f5efe4"
+        header_bg = "#ece3d3"
+        border = "#5c4d42"
+        bevel = "#ffffff"
+        ink = "#1e1815"
+        muted = "#63584f"
+        accent = "#c85424"
+        amber = "#c78826"
+        sage = "#4f7348"
+        cloud_col = "#8c7f72"
+
+    weather_sprite = pick_weather_sprite(weather_code)
+    sprite_cmap = {
+        "A": amber,
+        "Y": "#f7d894" if is_dark else "#e8b054",
+        "C": cloud_col,
+        "S": sage,
+        "M": muted,
+        "D": border,
+        "G": sage,
+        "O": "#5c2712",
+        "T": accent,
+        "K": "#241610",
+    }
 
     cols = [
-        ("01", "SAIGON NOW", html.escape(weather_val), html.escape(time_sub)),
-        ("02", "TINKERING WITH", html.escape(repo_val), html.escape(repo_sub)),
-        ("03", "DIRECTION", "Papers → Products", "LLMs, Vision &amp; Edge AI"),
-        ("04", "OFF KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Late-night coffee"),
+        ("01", "SAIGON NOW", html.escape(weather_val), html.escape(time_sub), weather_sprite),
+        ("02", "TINKERING", html.escape(repo_val), html.escape(repo_sub), LAPTOP_10),
+        ("03", "DIRECTION", "Papers → Products", "LLMs, Vision &amp; Edge AI", SPARK_10),
+        ("04", "OFF KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Coffee", BALL_10),
     ]
 
     col_elems = []
-    for idx, (num, label, value, sub) in enumerate(cols):
-        tx = idx * 300 + 26
+    for idx, (num, label, value, sub, sprite) in enumerate(cols):
+        cx = idx * 300
+        tx = cx + 22
+        col_elems.extend(merge_row_rects(sprite, tx, 15, 2, sprite_cmap, "    "))
         col_elems.append(
-            f'    <text x="{tx}" y="30" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9">'
+            f'    <text x="{tx + 28}" y="29" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">'
             f'<tspan fill="{accent}">{num}</tspan>'
-            f'<tspan dx="6" fill="{ink_muted}">/ {label}</tspan>'
+            f'<tspan dx="6" fill="{muted}">/ {label}</tspan>'
             f'</text>\n'
-            f'    <text x="{tx}" y="64" font-family="{SANS_FONT}" font-size="21" font-weight="700" letter-spacing="-0.3" fill="{ink_main}">{value}</text>\n'
-            f'    <text x="{tx}" y="90" font-family="{SANS_FONT}" font-size="12" font-weight="500" fill="{ink_muted}">{sub}</text>'
+            f'    <text x="{tx}" y="68" font-family="{SANS_FONT}" font-size="20.5" font-weight="700" letter-spacing="-0.3" fill="{ink}">{value}</text>\n'
+            f'    <text x="{tx}" y="94" font-family="{MONO_FONT}" font-size="11" font-weight="500" fill="{muted}">{sub}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 112" width="100%" role="img" aria-label="Life and Now Editorial Ledger">
-  <defs>
-    <clipPath id="now-clip">
-      <rect x="1" y="1" width="1198" height="110" rx="6"/>
-    </clipPath>
-  </defs>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 118" width="100%" shape-rendering="crispEdges" role="img" aria-label="Life and Now Pixel Ledger">
+{pixel_frame(2, 2, 1196, 114, 4, 2, bg, border, bevel)}
+  <rect x="4" y="4" width="1192" height="36" fill="{header_bg}"/>
+  <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
 
-  <g clip-path="url(#now-clip)">
-    <rect x="1" y="1" width="1198" height="110" fill="{bg_main}"/>
-    <line x1="300" y1="14" x2="300" y2="98" stroke="{line_soft}" stroke-width="1"/>
-    <line x1="600" y1="14" x2="600" y2="98" stroke="{line_soft}" stroke-width="1"/>
-    <line x1="900" y1="14" x2="900" y2="98" stroke="{line_soft}" stroke-width="1"/>
+  <!-- 2px Pixel Column Dividers -->
+  <rect x="299" y="4" width="2" height="110" fill="{border}"/>
+  <rect x="599" y="4" width="2" height="110" fill="{border}"/>
+  <rect x="899" y="4" width="2" height="110" fill="{border}"/>
+
 {chr(10).join(col_elems)}
-  </g>
-
-  <rect x="1" y="1" width="1198" height="110" rx="6" fill="none" stroke="{line_col}" stroke-width="1.25"/>
 </svg>
 '''
 
@@ -158,19 +318,19 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    weather_val = fetch_weather()
+    weather_val, weather_code = fetch_weather()
     time_sub = get_ict_status()
     repo_val, repo_sub = fetch_latest_repo()
 
     (out_dir / "now-dark.svg").write_text(
-        render_now_svg("dark", weather_val, time_sub, repo_val, repo_sub),
+        render_now_svg("dark", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
     )
     (out_dir / "now-light.svg").write_text(
-        render_now_svg("light", weather_val, time_sub, repo_val, repo_sub),
+        render_now_svg("light", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
     )
-    print(f"Updated Life & Now SVGs in {out_dir}: weather='{weather_val}', time='{time_sub}', repo='{repo_val}'")
+    print(f"Updated Pixel Life & Now SVGs in {out_dir}: weather='{weather_val}' (code={weather_code}), time='{time_sub}', repo='{repo_val}'")
 
 
 if __name__ == "__main__":

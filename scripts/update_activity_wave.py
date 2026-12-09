@@ -7,7 +7,6 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 GRAPHQL_QUERY = """
@@ -29,6 +28,27 @@ query($login: String!) {
 """
 
 
+def pixel_frame(x: int, y: int, w: int, h: int, step: int, bw: int, bg: str, border: str, bevel_hi: str) -> str:
+    pts = (
+        f"{x + step},{y} {x + w - step},{y} {x + w - step},{y + step} {x + w},{y + step} "
+        f"{x + w},{y + h - step} {x + w - step},{y + h - step} {x + w - step},{y + h} "
+        f"{x + step},{y + h} {x + step},{y + h - step} {x},{y + h - step} {x},{y + step} {x + step},{y + step}"
+    )
+    elems = [
+        f'  <polygon points="{pts}" fill="{bg}"/>',
+        f'  <rect x="{x + step}" y="{y}" width="{w - 2 * step}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + step}" y="{y + h - bw}" width="{w - 2 * step}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x}" y="{y + step}" width="{bw}" height="{h - 2 * step}" fill="{border}"/>',
+        f'  <rect x="{x + w - bw}" y="{y + step}" width="{bw}" height="{h - 2 * step}" fill="{border}"/>',
+        f'  <rect x="{x + bw}" y="{y + bw}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + w - step}" y="{y + bw}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + bw}" y="{y + h - step}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + w - step}" y="{y + h - step}" width="{step - bw if step > bw else bw}" height="{bw}" fill="{border}"/>',
+        f'  <rect x="{x + step}" y="{y + bw}" width="{w - 2 * step}" height="{bw}" fill="{bevel_hi}" opacity="0.5"/>',
+    ]
+    return "\n".join(elems)
+
+
 def fetch_calendar_weeks(login: str = "XLaiHuy"):
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
@@ -42,7 +62,7 @@ def fetch_calendar_weeks(login: str = "XLaiHuy"):
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/vnd.github+json",
-            "User-Agent": "XLaiHuy-Activity-Wave",
+            "User-Agent": "XLaiHuy-Activity-Skyline",
         },
         method="POST",
     )
@@ -54,205 +74,141 @@ def fetch_calendar_weeks(login: str = "XLaiHuy"):
 
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"][-16:]
-    series = [
+    return [
         {
             "week": w["firstDay"],
             "sum": sum(int(d["contributionCount"]) for d in w["contributionDays"]),
         }
         for w in weeks
     ]
-    return series
-
-
-def monotone_cubic_path(points, plot_top: float, plot_bottom: float) -> str:
-    n = len(points)
-    if n == 0:
-        return ""
-    if n == 1:
-        return f"M {points[0][0]:.1f},{points[0][1]:.1f}"
-
-    xs = [p[0] for p in points]
-    ys = [p[1] for p in points]
-
-    deltas = [(ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) for i in range(n - 1)]
-    m = [0.0] * n
-    m[0] = deltas[0]
-    m[-1] = deltas[-1]
-    for i in range(1, n - 1):
-        if deltas[i - 1] * deltas[i] <= 0:
-            m[i] = 0.0
-        else:
-            m[i] = 0.5 * (deltas[i - 1] + deltas[i])
-
-    for i in range(n - 1):
-        d = deltas[i]
-        if abs(d) < 1e-9:
-            m[i] = 0.0
-            m[i + 1] = 0.0
-        else:
-            a = m[i] / d
-            b = m[i + 1] / d
-            sq = a * a + b * b
-            if sq > 9.0:
-                tau = 3.0 / math.sqrt(sq)
-                m[i] = tau * a * d
-                m[i + 1] = tau * b * d
-
-    def clamp_y(val: float) -> float:
-        return max(plot_top, min(plot_bottom, val))
-
-    parts = [f"M {xs[0]:.1f},{ys[0]:.1f}"]
-    for i in range(n - 1):
-        dx = (xs[i + 1] - xs[i]) / 3.0
-        cx1 = xs[i] + dx
-        cy1 = clamp_y(ys[i] + m[i] * dx)
-        cx2 = xs[i + 1] - dx
-        cy2 = clamp_y(ys[i + 1] - m[i + 1] * dx)
-        parts.append(f"C {cx1:.1f},{cy1:.1f} {cx2:.1f},{cy2:.1f} {xs[i + 1]:.1f},{ys[i + 1]:.1f}")
-    return " ".join(parts)
 
 
 def render_wave_svg(theme: str, series: list) -> str:
     is_dark = theme == "dark"
     if is_dark:
-        bg_main = "#141210"
-        bg_strip = "#1b1815"
-        line_col = "#2f2923"
-        grid_line = "rgba(166,157,144,0.14)"
-        axis_text = "#a69d90"
-        wave_a, wave_b = "#d96b38", "#e5885c"
-        area_top = ("#d96b38", "0.24")
-        dot_fill, dot_ring = "#141210", "#d96b38"
-        beacon_color = "#7c9874"
-        pulse_color = "#f2ede4"
+        bg = "#171312"
+        header_bg = "#221b18"
+        border = "#4a3c34"
+        bevel = "#332924"
+        axis_text = "#b0a496"
+        grid_line = "#2c241f"
+        empty_brick = "#29211d"
+        tier_cols = [
+            ("#993f1a", "#c85424"),  # base terracotta
+            ("#e06c3a", "#f29366"),  # mid bright terracotta
+            ("#e8b054", "#f7d894"),  # peak lamp amber
+        ]
+        cursor_col = "#7fa676"
     else:
-        bg_main = "#f7f4ee"
-        bg_strip = "#ffffff"
-        line_col = "#dad2c5"
-        grid_line = "rgba(92,84,75,0.16)"
-        axis_text = "#5c544b"
-        wave_a, wave_b = "#c25222", "#d96b38"
-        area_top = ("#c25222", "0.18")
-        dot_fill, dot_ring = "#f7f4ee", "#c25222"
-        beacon_color = "#4f6b48"
-        pulse_color = "#e5885c"
-
-    plot_left, plot_right = 54.0, 1152.0
-    plot_top, plot_bottom = 66.0, 166.0
-    plot_w = plot_right - plot_left
-    plot_h = plot_bottom - plot_top
+        bg = "#f5efe4"
+        header_bg = "#ece3d3"
+        border = "#5c4d42"
+        bevel = "#ffffff"
+        axis_text = "#63584f"
+        grid_line = "#ded4c3"
+        empty_brick = "#dfd5c5"
+        tier_cols = [
+            ("#a8441c", "#c85424"),
+            ("#c85424", "#e06c3a"),
+            ("#d4932a", "#e8b054"),
+        ]
+        cursor_col = "#4f7348"
 
     total_16w = sum(item["sum"] for item in series)
     raw_max = max((item["sum"] for item in series), default=0)
     y_max = max(4, int(math.ceil(max(raw_max, 4) / 2.0) * 2))
     y_mid = y_max // 2
 
-    n = len(series)
-    points = []
-    for i, item in enumerate(series):
-        x = plot_left + (i / max(1, n - 1)) * plot_w
-        y = plot_bottom - (item["sum"] / y_max) * plot_h
-        points.append((round(x, 1), round(y, 1)))
+    plot_left = 72
+    plot_right = 1152
+    y_bottom = 168
+    brick_h = 7
+    brick_gap = 3
+    brick_pitch = brick_h + brick_gap  # 10px per brick
+    max_bricks = 10
+    plot_top = y_bottom - max_bricks * brick_pitch  # 68
+    y_mid_px = y_bottom - (max_bricks // 2) * brick_pitch  # 118
 
-    wave_d = monotone_cubic_path(points, plot_top, plot_bottom)
-    area_d = f"{wave_d} L {points[-1][0]:.1f},{plot_bottom:.1f} L {points[0][0]:.1f},{plot_bottom:.1f} Z"
+    col_w = 48
+    col_gap = 20
+    pitch_x = col_w + col_gap  # 68px; 16*68 - 20 = 1068 -> 72..1140
 
-    # Horizontal grid lines & y-axis labels
-    y_mid_px = round(plot_bottom - 0.5 * plot_h, 1)
     grid_elems = [
-        f'    <line x1="{plot_left}" y1="{plot_top}" x2="{plot_right}" y2="{plot_top}" stroke="{grid_line}" stroke-width="1" stroke-dasharray="4 5"/>',
-        f'    <line x1="{plot_left}" y1="{y_mid_px}" x2="{plot_right}" y2="{y_mid_px}" stroke="{grid_line}" stroke-width="1" stroke-dasharray="4 5"/>',
-        f'    <line x1="{plot_left}" y1="{plot_bottom}" x2="{plot_right}" y2="{plot_bottom}" stroke="{grid_line}" stroke-width="1"/>',
-        f'    <text x="42" y="{plot_top + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{axis_text}">{y_max}</text>',
-        f'    <text x="42" y="{y_mid_px + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{axis_text}">{y_mid}</text>',
-        f'    <text x="42" y="{plot_bottom + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10" fill="{axis_text}">0</text>',
+        f'  <rect x="{plot_left - 8}" y="{plot_top}" width="{plot_right - plot_left + 8}" height="1" fill="{grid_line}"/>',
+        f'  <rect x="{plot_left - 8}" y="{y_mid_px}" width="{plot_right - plot_left + 8}" height="1" fill="{grid_line}"/>',
+        f'  <rect x="{plot_left - 8}" y="{y_bottom}" width="{plot_right - plot_left + 8}" height="2" fill="{border}"/>',
+        f'  <text x="52" y="{plot_top + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">{y_max}</text>',
+        f'  <text x="52" y="{y_mid_px + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">{y_mid}</text>',
+        f'  <text x="52" y="{y_bottom + 4}" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">0</text>',
     ]
 
-    # X-axis clean month labels
+    brick_elems = []
     month_elems = []
     last_month = None
-    last_x = -999.0
+    last_x = -999
+    n = len(series)
+
     for i, item in enumerate(series):
+        cx = plot_left + i * pitch_x
+        cnt = item["sum"]
+
+        if cnt <= 0:
+            brick_elems.append(f'  <rect x="{cx}" y="{y_bottom - 4}" width="{col_w}" height="4" fill="{empty_brick}"/>')
+            top_y = y_bottom - 4
+        else:
+            nb = max(1, min(max_bricks, round((cnt / y_max) * max_bricks)))
+            for b in range(nb):
+                by = y_bottom - (b + 1) * brick_pitch + brick_gap
+                if b <= 2:
+                    fill, hi = tier_cols[0]
+                elif b <= 6:
+                    fill, hi = tier_cols[1]
+                else:
+                    fill, hi = tier_cols[2]
+                brick_elems.append(f'  <rect x="{cx}" y="{by}" width="{col_w}" height="{brick_h}" fill="{fill}"/>')
+                brick_elems.append(f'  <rect x="{cx}" y="{by}" width="{col_w}" height="2" fill="{hi}"/>')
+            top_y = y_bottom - nb * brick_pitch + brick_gap
+
+        if i == n - 1:
+            cursor_y = max(plot_top - 10, top_y - 9)
+            brick_elems.append(f'  <rect class="cursor-blink" x="{cx + 12}" y="{cursor_y}" width="{col_w - 24}" height="4" fill="{cursor_col}"/>')
+
         dt = datetime.strptime(item["week"], "%Y-%m-%d")
-        m_label = dt.strftime("%b")
-        x = points[i][0]
-        if m_label != last_month and (x - last_x) >= 68:
-            anchor = "start" if i == 0 else ("end" if i == n - 1 else "middle")
+        m_label = dt.strftime("%b").upper()
+        if m_label != last_month and (cx - last_x) >= 68:
             month_elems.append(
-                f'    <text x="{x}" y="188" text-anchor="{anchor}" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" fill="{axis_text}">{html.escape(m_label)}</text>'
+                f'  <text x="{cx}" y="192" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{axis_text}">{html.escape(m_label)}</text>'
             )
             last_month = m_label
-            last_x = x
+            last_x = cx
 
-    # Data dots (non-zero weeks + pulsing beacon on latest week)
-    dot_elems = []
-    for i, (x, y) in enumerate(points):
-        cnt = series[i]["sum"]
-        if i == n - 1:
-            dot_elems.append(f'    <circle class="beacon-ring" cx="{x}" cy="{y}" r="10" fill="{beacon_color}" opacity="0.28"/>')
-            dot_elems.append(f'    <circle cx="{x}" cy="{y}" r="4.5" fill="{dot_fill}" stroke="{dot_ring}" stroke-width="2.2"/>')
-        elif cnt > 0:
-            dot_elems.append(f'    <circle cx="{x}" cy="{y}" r="3.2" fill="{dot_fill}" stroke="{dot_ring}" stroke-width="1.6"/>')
+    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · PIXEL SKYLINE")
 
-    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · WEEKLY PULSE")
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%" role="img" aria-label="16-Week Contribution Activity Wave">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" shape-rendering="crispEdges" role="img" aria-label="16-Week Contribution Pixel Skyline">
   <defs>
-    <clipPath id="wave-clip">
-      <rect x="1" y="1" width="1198" height="208" rx="6"/>
-    </clipPath>
-    <linearGradient id="wave-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{wave_a}"/>
-      <stop offset="100%" stop-color="{wave_b}"/>
-    </linearGradient>
-    <linearGradient id="wave-area" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{area_top[0]}" stop-opacity="{area_top[1]}"/>
-      <stop offset="100%" stop-color="{area_top[0]}" stop-opacity="0"/>
-    </linearGradient>
     <style>
-      .beacon-ring {{
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: beaconPulse 2.6s ease-out infinite;
-      }}
-      .wave-light {{
-        animation: wavePulseFlow 3.2s linear infinite;
-      }}
-      @keyframes beaconPulse {{
-        0% {{ transform: scale(0.75); opacity: 0.65; }}
-        75% {{ transform: scale(1.65); opacity: 0; }}
-        100% {{ transform: scale(1.65); opacity: 0; }}
-      }}
-      @keyframes wavePulseFlow {{
-        from {{ stroke-dashoffset: 316; }}
-        to {{ stroke-dashoffset: 0; }}
+      .cursor-blink {{ animation: stepCursor 1.2s steps(1) infinite; }}
+      @keyframes stepCursor {{
+        0%, 49.9% {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
       }}
     </style>
   </defs>
 
-  <g clip-path="url(#wave-clip)">
-    <rect x="1" y="1" width="1198" height="208" fill="{bg_main}"/>
-    <rect x="1" y="1" width="1198" height="37" fill="{bg_strip}"/>
-    <line x1="1" y1="38" x2="1199" y2="38" stroke="{line_col}" stroke-width="1"/>
+{pixel_frame(2, 2, 1196, 212, 4, 2, bg, border, bevel)}
+  <rect x="4" y="4" width="1192" height="36" fill="{header_bg}"/>
+  <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
 
-    <!-- Header -->
-    <text x="32" y="24" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{axis_text}">ACTIVITY WAVE  /  LAST 16 WEEKS</text>
-    <text x="1168" y="24" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="{axis_text}">{badge_text}</text>
+  <!-- Header -->
+  <text x="28" y="26" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{axis_text}">ACTIVITY SKYLINE // LAST 16 WEEKS</text>
+  <text x="1172" y="26" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.8" fill="{axis_text}">{badge_text}</text>
 
-    <!-- Grid & Axis -->
+  <!-- Grid & Axis -->
 {chr(10).join(grid_elems)}
 {chr(10).join(month_elems)}
 
-    <!-- Clamped Smooth Area & Terracotta Ink Waveform -->
-    <path d="{area_d}" fill="url(#wave-area)"/>
-    <path d="{wave_d}" fill="none" stroke="url(#wave-stroke)" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="{wave_d}" class="wave-light" fill="none" stroke="{pulse_color}" stroke-width="2.6" stroke-dasharray="56 260" stroke-linecap="round" opacity="0.88"/>
-
-    <!-- Week Nodes -->
-{chr(10).join(dot_elems)}
-  </g>
-
-  <rect x="1" y="1" width="1198" height="208" rx="6" fill="none" stroke="{line_col}" stroke-width="1.25"/>
+  <!-- 16-Week Pixel Brick Columns -->
+{chr(10).join(brick_elems)}
 </svg>
 '''
 
@@ -273,7 +229,7 @@ def main():
 
     (out_dir / "activity-wave-dark.svg").write_text(render_wave_svg("dark", series), encoding="utf-8")
     (out_dir / "activity-wave-light.svg").write_text(render_wave_svg("light", series), encoding="utf-8")
-    print(f"Generated Activity Wave SVGs in {out_dir} ({len(series)} weeks, {sum(s['sum'] for s in series)} total)")
+    print(f"Generated Pixel Skyline SVGs in {out_dir} ({len(series)} weeks, {sum(s['sum'] for s in series)} total)")
 
 
 if __name__ == "__main__":
