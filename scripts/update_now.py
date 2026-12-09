@@ -283,7 +283,7 @@ def choose_scene(ict_hour: int, weather_code: int, force_scene: str, force_rain:
     if force_scene != "auto":
         return force_scene, is_rain
     if is_rain or ict_hour >= 19 or ict_hour < 5:
-        return "night", True if ict_hour >= 19 or ict_hour < 5 or is_rain else False
+        return "night", is_rain
     if 16 <= ict_hour <= 18:
         return "sunset", is_rain
     return "morning", is_rain
@@ -300,12 +300,19 @@ def fetch_latest_repo():
         with urllib.request.urlopen(req, timeout=10) as resp:
             repos = json.loads(resp.read().decode("utf-8"))
         for r in repos:
-            if r.get("fork"):
+            if r.get("fork") or r.get("archived"):
                 continue
             name = (r.get("name") or "").strip()
             if not name or name.lower() == "xlaihuy":
                 continue
-            display_overrides = {"porfolio": "Portfolio"}
+            display_overrides = {
+                "porfolio": "Portfolio",
+                "-gips-dora": "GIPS-DoRA",
+                "gips-dora": "GIPS-DoRA",
+                "efficientnet-hybrid-fer": "EffNet-FER",
+                "smart-llm-optimizer": "Smart LLM Opt.",
+                "multi-agent-rag": "Multi-Agent RAG",
+            }
             name = display_overrides.get(name.lower(), name)
             if len(name) > 17:
                 name = name[:16] + "…"
@@ -343,9 +350,9 @@ def render_hero_svg(
     bx = meta["spire_x"]
     by = meta["spire_y"]
 
-    # Falling pixel rain streaks ONLY for rainy/night state
+    # Falling pixel rain streaks ONLY when raining
     rain_elems = []
-    if is_rain or scene == "night":
+    if is_rain:
         drops = [
             (46, -40, 14, 0.28, "r1"),
             (118, 80, 18, 0.34, "r2"),
@@ -401,8 +408,8 @@ def render_hero_svg(
       <rect x="{cx}" y="{cy}" width="2" height="34" fill="#4a3c34"/>
       <rect x="{cx + 206}" y="{cy}" width="2" height="34" fill="#4a3c34"/>
       <rect x="{cx + 2}" y="{cy + 2}" width="4" height="30" fill="{tcol}"/>
-      <text x="{cx + 16}" y="{cy + 21}" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="{tcol}">{tag}</text>
-      <text x="{cx + 60}" y="{cy + 21}" font-family="{SANS_FONT}" font-size="12.5" font-weight="600" fill="#f5efe4">{label}</text>
+      <text x="{cx + 16}" y="{cy + 21}" font-family="{MONO_FONT}" font-size="12" font-weight="700" fill="{tcol}">{tag}</text>
+      <text x="{cx + 62}" y="{cy + 21}" font-family="{SANS_FONT}" font-size="13" font-weight="600" fill="#f5efe4">{label}</text>
     </g>'''
         )
 
@@ -461,9 +468,9 @@ def render_hero_svg(
 
 {pixel_frame(2, 2, 1196, 608, 4, 2, bg_outer, border, bevel)}
 
-  <!-- Crisp Hi-Bit Pixel Scene + Subtle Animated Atmosphere -->
+  <!-- Crisp Hi-Bit Pixel Scene (exact 3x scale 1200x612) + Subtle Animated Atmosphere -->
   <g clip-path="url(#hero-clip)">
-    <image href="data:image/png;base64,{scene_b64}" x="4" y="4" width="1192" height="604" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <image href="data:image/png;base64,{scene_b64}" x="0" y="0" width="1200" height="612" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
 {rain_block}
 {steam_block}
     <rect class="beacon-blink" x="{bx}" y="{by}" width="3" height="3" fill="#ff5a36"/>
@@ -570,12 +577,12 @@ def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: st
         tx = cx + 22
         col_elems.extend(merge_row_rects(sprite, tx, 15, 2, sprite_cmap, "    "))
         col_elems.append(
-            f'    <text x="{tx + 28}" y="29" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8">'
+            f'    <text x="{tx + 28}" y="29" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.6">'
             f'<tspan fill="{accent}">{num}</tspan>'
             f'<tspan dx="6" fill="{muted}">/ {label}</tspan>'
             f'</text>\n'
-            f'    <text x="{tx}" y="68" font-family="{SANS_FONT}" font-size="20.5" font-weight="700" letter-spacing="-0.3" fill="{ink}">{value}</text>\n'
-            f'    <text x="{tx}" y="94" font-family="{MONO_FONT}" font-size="11" font-weight="500" fill="{muted}">{sub}</text>'
+            f'    <text x="{tx}" y="69" font-family="{SANS_FONT}" font-size="21.5" font-weight="700" letter-spacing="-0.3" fill="{ink}">{value}</text>\n'
+            f'    <text x="{tx}" y="95" font-family="{MONO_FONT}" font-size="11.5" font-weight="500" fill="{muted}">{sub}</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 118" width="100%" shape-rendering="crispEdges" role="img" aria-label="Life and Now Pixel Ledger">
@@ -611,18 +618,22 @@ def main():
     (out_dir / "hero-dark.svg").write_text(
         render_hero_svg("dark", scene, is_rain, weather_val, time_str),
         encoding="utf-8",
+        newline="\n",
     )
     (out_dir / "hero-light.svg").write_text(
         render_hero_svg("light", scene, is_rain, weather_val, time_str),
         encoding="utf-8",
+        newline="\n",
     )
     (out_dir / "now-dark.svg").write_text(
         render_now_svg("dark", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
+        newline="\n",
     )
     (out_dir / "now-light.svg").write_text(
         render_now_svg("light", weather_val, weather_code, time_sub, repo_val, repo_sub),
         encoding="utf-8",
+        newline="\n",
     )
     print(
         f"Updated Hero & Now SVGs in {out_dir}: scene='{scene}' (rain={is_rain}), "

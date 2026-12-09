@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="100%" shape-rendering="crispEdges" role="img" aria-label="RESEARCH &amp; EXPERIMENTS">
-  <!-- Espresso Pixel Title Pill -->
-  <rect x="2" y="2" width="286" height="30" fill="#171312"/>
-  <rect x="2" y="2" width="286" height="2" fill="#4a3c34"/>
-  <rect x="2" y="30" width="286" height="2" fill="#4a3c34"/>
+  <rect x="2" y="2" width="306" height="30" fill="#171312"/>
+  <rect x="2" y="2" width="306" height="2" fill="#4a3c34"/>
+  <rect x="2" y="30" width="306" height="2" fill="#4a3c34"/>
   <rect x="2" y="2" width="2" height="30" fill="#4a3c34"/>
-  <rect x="286" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="306" y="2" width="2" height="30" fill="#4a3c34"/>
   <rect x="4" y="4" width="4" height="26" fill="#e06c3a"/>
 
   <rect x="20" y="7" width="8" height="2" fill="#e06c3a"/>
@@ -28,10 +27,10 @@
   <rect x="16" y="21" width="16" height="2" fill="#f4b860"/>
   <rect x="32" y="21" width="2" height="2" fill="#e06c3a"/>
   <rect x="16" y="23" width="16" height="2" fill="#e06c3a"/>
-  <text x="44" y="21" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.9" fill="#f5efe4">RESEARCH &amp; EXPERIMENTS</text>
+  <text x="44" y="21.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="0.8" fill="#f5efe4">RESEARCH &amp; EXPERIMENTS</text>
 
   <!-- Stepped Pixel Horizontal Rule -->
-  <rect x="296" y="15" width="48" height="4" fill="#e06c3a"/>
-  <rect x="348" y="16" width="840" height="2" fill="#5c4d42" opacity="0.65"/>
+  <rect x="316" y="15" width="48" height="4" fill="#e06c3a"/>
+  <rect x="368" y="16" width="820" height="2" fill="#5c4d42" opacity="0.65"/>
   <rect x="1192" y="14" width="6" height="6" fill="#e06c3a"/>
 </svg>

@@ -4,6 +4,7 @@ import json
 import math
 import os
 import random
+import time
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -99,8 +100,19 @@ def fetch_calendar_weeks(login: str = "XLaiHuy"):
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    last_err = None
+    data = None
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt == 0:
+                time.sleep(2)
+    if data is None:
+        raise RuntimeError(f"GitHub GraphQL fetch failed after retry: {last_err}")
 
     if "errors" in data:
         raise RuntimeError(f"GraphQL error: {data['errors']}")
@@ -290,7 +302,7 @@ def render_wave_svg(theme: str, series: list) -> str:
         m_label = dt.strftime("%b").upper()
         if m_label != last_month and (cx - last_mx) >= 70:
             month_elems.append(
-                f'    <text x="{cx + col_w // 2}" y="309" text-anchor="middle" font-family="{MONO_FONT}" font-size="10" font-weight="700" fill="{axis_text}">{html.escape(m_label)}</text>'
+                f'    <text x="{cx + col_w // 2}" y="311" text-anchor="middle" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{axis_text}">{html.escape(m_label)}</text>'
             )
             last_month = m_label
             last_mx = cx
@@ -320,7 +332,7 @@ def render_wave_svg(theme: str, series: list) -> str:
         '    <rect x="4" y="272" width="1192" height="26" fill="#110d12"/>',
     ]
 
-    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · LIVE RIVER SKYLINE")
+    badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · PEAK {raw_max}/WK · LIVE SKYLINE")
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" shape-rendering="crispEdges" role="img" aria-label="Saigon Commit City — 16-Week Live Skyline">
   <defs>
@@ -371,8 +383,8 @@ def render_wave_svg(theme: str, series: list) -> str:
   <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
 
   <!-- Header -->
-  <text x="28" y="26" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{header_ink}">SAIGON COMMIT CITY // LAST 16 WEEKS</text>
-  <text x="1172" y="26" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.8" fill="{axis_text}">{badge_text}</text>
+  <text x="28" y="26" font-family="{MONO_FONT}" font-size="12" font-weight="700" letter-spacing="0.9" fill="{header_ink}">SAIGON COMMIT CITY // LAST 16 WEEKS</text>
+  <text x="1172" y="26" text-anchor="end" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="{axis_text}">{badge_text}</text>
 
   <!-- Saigon Night River Diorama -->
   <g clip-path="url(#city-clip)">
@@ -408,8 +420,8 @@ def main():
     else:
         series = fetch_calendar_weeks("XLaiHuy")
 
-    (out_dir / "activity-wave-dark.svg").write_text(render_wave_svg("dark", series), encoding="utf-8")
-    (out_dir / "activity-wave-light.svg").write_text(render_wave_svg("light", series), encoding="utf-8")
+    (out_dir / "activity-wave-dark.svg").write_text(render_wave_svg("dark", series), encoding="utf-8", newline="\n")
+    (out_dir / "activity-wave-light.svg").write_text(render_wave_svg("light", series), encoding="utf-8", newline="\n")
     print(f"Generated Saigon Commit City SVGs in {out_dir} ({len(series)} weeks, {sum(s['sum'] for s in series)} total)")
 
 

@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="100%" shape-rendering="crispEdges" role="img" aria-label="CORE STACK">
-  <!-- Espresso Pixel Title Pill -->
-  <rect x="2" y="2" width="174" height="30" fill="#171312"/>
-  <rect x="2" y="2" width="174" height="2" fill="#4a3c34"/>
-  <rect x="2" y="30" width="174" height="2" fill="#4a3c34"/>
+  <rect x="2" y="2" width="184" height="30" fill="#171312"/>
+  <rect x="2" y="2" width="184" height="2" fill="#4a3c34"/>
+  <rect x="2" y="30" width="184" height="2" fill="#4a3c34"/>
   <rect x="2" y="2" width="2" height="30" fill="#4a3c34"/>
-  <rect x="174" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="184" y="2" width="2" height="30" fill="#4a3c34"/>
   <rect x="4" y="4" width="4" height="26" fill="#7fa676"/>
 
   <rect x="18" y="7" width="12" height="2" fill="#e06c3a"/>
@@ -13,10 +12,10 @@
   <rect x="16" y="15" width="16" height="2" fill="#f4b860"/>
   <rect x="18" y="19" width="12" height="2" fill="#7fa676"/>
   <rect x="16" y="21" width="16" height="2" fill="#7fa676"/>
-  <text x="44" y="21" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.9" fill="#f5efe4">CORE STACK</text>
+  <text x="44" y="21.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="0.8" fill="#f5efe4">CORE STACK</text>
 
   <!-- Stepped Pixel Horizontal Rule -->
-  <rect x="184" y="15" width="48" height="4" fill="#7fa676"/>
-  <rect x="236" y="16" width="952" height="2" fill="#5c4d42" opacity="0.65"/>
+  <rect x="194" y="15" width="48" height="4" fill="#7fa676"/>
+  <rect x="246" y="16" width="942" height="2" fill="#5c4d42" opacity="0.65"/>
   <rect x="1192" y="14" width="6" height="6" fill="#7fa676"/>
 </svg>

@@ -291,9 +291,9 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
 
 {pixel_frame(2, 2, 1196, 616, 4, 2, bg, border, bevel)}
 
-  <!-- Saigon Rooftop Night Court Backdrop -->
+  <!-- Saigon Rooftop Night Court Backdrop (exact 3x scale 1200x570) -->
   <g clip-path="url(#court-clip)">
-    <image href="data:image/png;base64,{court_b64}" x="4" y="4" width="1192" height="562" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <image href="data:image/png;base64,{court_b64}" x="0" y="0" width="1200" height="570" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
     <rect class="lamp-glow" x="192" y="54" width="44" height="18" fill="#f7d894"/>
     <rect class="lamp-glow" x="962" y="54" width="44" height="18" fill="#f7d894"/>
 
@@ -321,23 +321,23 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     <rect x="272" y="170" width="4" height="4" fill="#756254"/>
     <rect x="924" y="170" width="4" height="4" fill="#756254"/>
 
-    <text x="286" y="37" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#d6cab8">COURT DUEL // SAIGON ROOFTOP ARENA</text>
-    <text x="914" y="37" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.7" fill="#b0a496">{streak_badge}</text>
+    <text x="286" y="37" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#d6cab8">COURT DUEL // SAIGON ROOFTOP ARENA</text>
+    <text x="914" y="37" text-anchor="end" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#b0a496">{streak_badge}</text>
 
     <!-- Left: Basketball -->
 {bball_svg}
-    <text x="332" y="80" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#d6cab8">BASKETBALL</text>
+    <text x="332" y="80" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="#d6cab8">BASKETBALL</text>
 {b_digits_svg}
-    <text x="{332 + b_w + 8}" y="133" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="#b0a496">PTS</text>
+    <text x="{332 + b_w + 8}" y="133" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="#b0a496">PTS</text>
 
     <!-- Center: VS & Pixel LED Ratio Bar -->
-    <text x="600" y="84" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#b0a496">BASKETBALL  VS  VOLLEYBALL</text>
+    <text x="600" y="84" text-anchor="middle" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="#b0a496">BASKETBALL  VS  VOLLEYBALL</text>
 {chr(10).join(led_elems)}
-    <text x="600" y="148" text-anchor="middle" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="#f5efe4">{html.escape(lead_text)}</text>
+    <text x="600" y="148" text-anchor="middle" font-family="{MONO_FONT}" font-size="12" font-weight="700" fill="#f5efe4">{html.escape(lead_text)}</text>
 
     <!-- Right: Volleyball -->
-    <text x="868" y="80" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#d6cab8">VOLLEYBALL</text>
-    <text x="{868 - v_w - 8}" y="133" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="#b0a496">PTS</text>
+    <text x="868" y="80" text-anchor="end" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="#d6cab8">VOLLEYBALL</text>
+    <text x="{868 - v_w - 8}" y="133" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="#b0a496">PTS</text>
 {v_digits_svg}
 {vball_svg}
   </g>
@@ -347,11 +347,11 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
   <rect x="4" y="568" width="1192" height="48" fill="{strip_bg}"/>
   <rect x="708" y="568" width="2" height="48" fill="{border}"/>
 
-  <text x="26" y="596" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{b_col}">LAST PLAY:</text>
-  <text x="112" y="596" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{ink}">{last_text}</text>
+  <text x="26" y="596" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="{b_col}">LAST PLAY:</text>
+  <text x="118" y="596" font-family="{SANS_FONT}" font-size="13" font-weight="500" fill="{ink}">{last_text}</text>
 
-  <text x="732" y="596" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{v_col}">TOP SCORERS:</text>
-  <text x="836" y="596" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{muted}">{top_text}</text>
+  <text x="732" y="596" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" fill="{v_col}">TOP SCORERS:</text>
+  <text x="842" y="596" font-family="{SANS_FONT}" font-size="13" font-weight="500" fill="{muted}">{top_text}</text>
 </svg>
 '''
 
@@ -367,13 +367,13 @@ def update_readme_cache_buster(total_plays: int):
         txt,
     )
     if updated != txt:
-        readme_path.write_text(updated, encoding="utf-8")
+        readme_path.write_text(updated, encoding="utf-8", newline="\n")
 
 
 def write_svgs(state: dict):
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    (ASSETS_DIR / "court-duel-dark.svg").write_text(render_scoreboard_svg("dark", state), encoding="utf-8")
-    (ASSETS_DIR / "court-duel-light.svg").write_text(render_scoreboard_svg("light", state), encoding="utf-8")
+    (ASSETS_DIR / "court-duel-dark.svg").write_text(render_scoreboard_svg("dark", state), encoding="utf-8", newline="\n")
+    (ASSETS_DIR / "court-duel-light.svg").write_text(render_scoreboard_svg("light", state), encoding="utf-8", newline="\n")
     update_readme_cache_buster(int(state.get("total_plays", 0)))
 
 
@@ -443,7 +443,7 @@ def main():
         "line": line,
     }
 
-    DATA_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    DATA_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8", newline="\n")
     write_svgs(state)
 
     icon = "🏀" if move["team"] == "basketball" else "🏐"

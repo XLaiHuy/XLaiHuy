@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="100%" shape-rendering="crispEdges" role="img" aria-label="THINGS I'VE BUILT">
+  <rect x="2" y="2" width="248" height="30" fill="#ece3d3"/>
+  <rect x="2" y="2" width="248" height="2" fill="#5c4d42"/>
+  <rect x="2" y="30" width="248" height="2" fill="#5c4d42"/>
+  <rect x="2" y="2" width="2" height="30" fill="#5c4d42"/>
+  <rect x="248" y="2" width="2" height="30" fill="#5c4d42"/>
+  <rect x="4" y="4" width="4" height="26" fill="#c78826"/>
+
+  <rect x="18" y="9" width="12" height="2" fill="#63584f"/>
+  <rect x="16" y="11" width="16" height="2" fill="#63584f"/>
+  <rect x="16" y="13" width="4" height="2" fill="#63584f"/>
+  <rect x="20" y="13" width="8" height="2" fill="#c78826"/>
+  <rect x="28" y="13" width="4" height="2" fill="#63584f"/>
+  <rect x="16" y="15" width="4" height="2" fill="#63584f"/>
+  <rect x="20" y="15" width="8" height="2" fill="#4f7348"/>
+  <rect x="28" y="15" width="4" height="2" fill="#63584f"/>
+  <rect x="16" y="17" width="16" height="2" fill="#63584f"/>
+  <rect x="14" y="19" width="20" height="2" fill="#63584f"/>
+  <rect x="14" y="21" width="20" height="2" fill="#5c4d42"/>
+  <text x="44" y="21.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="0.8" fill="#1e1815">THINGS I'VE BUILT</text>
+
+  <!-- Stepped Pixel Horizontal Rule -->
+  <rect x="258" y="15" width="48" height="4" fill="#c78826"/>
+  <rect x="310" y="16" width="878" height="2" fill="#8c7f72" opacity="0.65"/>
+  <rect x="1192" y="14" width="6" height="6" fill="#c78826"/>
+</svg>
