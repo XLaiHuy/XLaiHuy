@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://ch-phan.tech" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.webp" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.webp" />
-      <img src="./assets/hero-dark.webp" alt="Phan Cao Huy — AI Engineer & Software Builder" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+      <img src="./assets/hero-dark.svg" alt="Phan Cao Huy — AI Engineer & Software Builder" width="100%" />
     </picture>
   </a>
 </p>

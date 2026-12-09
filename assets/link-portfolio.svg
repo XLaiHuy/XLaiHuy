@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 30" width="126" height="30" role="img" aria-label="ch-phan.tech">
-  <defs>
-    <linearGradient id="pill-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a70b8"/>
-      <stop offset="100%" stop-color="#0a5a96"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="124.5" height="28.5" rx="8" fill="url(#pill-bg)" stroke="#38bdf8" stroke-width="1.15"/>
+  <rect x="0.75" y="0.75" width="124.5" height="28.5" rx="4" fill="#c25222" stroke="#d96b38" stroke-width="1.1"/>
   <g transform="translate(17, 15)" fill="none" stroke="#ffffff" stroke-width="1.35">
-    <circle cx="0" cy="0" r="6.2"/>
-    <ellipse cx="0" cy="0" rx="2.7" ry="6.2"/>
-    <line x1="-6.2" y1="0" x2="6.2" y2="0"/>
+    <circle cx="0" cy="0" r="6"/>
+    <ellipse cx="0" cy="0" rx="2.6" ry="6"/>
+    <line x1="-6" y1="0" x2="6" y2="0"/>
   </g>
   <text x="30" y="19" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">ch-phan.tech</text>
 </svg>

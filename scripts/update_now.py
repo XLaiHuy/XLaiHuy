@@ -97,38 +97,55 @@ def fetch_latest_repo():
 def render_now_svg(theme: str, weather_val: str, time_sub: str, repo_val: str, repo_sub: str) -> str:
     is_dark = theme == "dark"
     if is_dark:
-        card_fill, card_stroke = "#0d0e3b", "#23266a"
-        val_color, sub_color = "#eef2fb", "#a4aecb"
-        accents = ["#38bdf8", "#818cf8", "#0ea5e9", "#3e9bdc"]
-        eyebrow_colors = ["#7dd3fc", "#a5b4fc", "#7dd3fc", "#7cbdea"]
+        bg_main = "#141210"
+        line_col = "#2f2923"
+        line_soft = "#26211c"
+        ink_main = "#f2ede4"
+        ink_muted = "#a69d90"
+        accent = "#d96b38"
     else:
-        card_fill, card_stroke = "#ffffff", "#d1dfee"
-        val_color, sub_color = "#0b0c2b", "#475375"
-        accents = ["#0a70b8", "#6366f1", "#0284c7", "#1a82c8"]
-        eyebrow_colors = ["#0a5a96", "#4338ca", "#0369a1", "#0d4a7a"]
+        bg_main = "#f7f4ee"
+        line_col = "#dad2c5"
+        line_soft = "#e5ded2"
+        ink_main = "#181614"
+        ink_muted = "#5c544b"
+        accent = "#c25222"
 
-    cards = [
-        ("SAIGON NOW", html.escape(weather_val), html.escape(time_sub)),
-        ("TINKERING WITH", html.escape(repo_val), html.escape(repo_sub)),
-        ("DIRECTION", "Papers → Products", "LLMs, Vision &amp; Edge AI"),
-        ("OFF THE KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Late-night coffee"),
+    cols = [
+        ("01", "SAIGON NOW", html.escape(weather_val), html.escape(time_sub)),
+        ("02", "TINKERING WITH", html.escape(repo_val), html.escape(repo_sub)),
+        ("03", "DIRECTION", "Papers → Products", "LLMs, Vision &amp; Edge AI"),
+        ("04", "OFF KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Late-night coffee"),
     ]
 
-    xs = [0, 306, 612, 918]
-    card_elems = []
-    for idx, (eyebrow, value, sub) in enumerate(cards):
-        x = xs[idx]
-        tx = x + 22
-        card_elems.append(
-            f'  <rect x="{x}" y="4" width="282" height="108" rx="14" fill="{card_fill}" stroke="{card_stroke}" stroke-width="1.25"/>\n'
-            f'  <rect x="{tx}" y="4" width="52" height="3" rx="1.5" fill="{accents[idx]}"/>\n'
-            f'  <text x="{tx}" y="32" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="{eyebrow_colors[idx]}">{eyebrow}</text>\n'
-            f'  <text x="{tx}" y="66" font-family="{SANS_FONT}" font-size="22" font-weight="800" letter-spacing="-0.3" fill="{val_color}">{value}</text>\n'
-            f'  <text x="{tx}" y="92" font-family="{SANS_FONT}" font-size="12" font-weight="500" fill="{sub_color}">{sub}</text>'
+    col_elems = []
+    for idx, (num, label, value, sub) in enumerate(cols):
+        tx = idx * 300 + 26
+        col_elems.append(
+            f'    <text x="{tx}" y="30" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9">'
+            f'<tspan fill="{accent}">{num}</tspan>'
+            f'<tspan dx="6" fill="{ink_muted}">/ {label}</tspan>'
+            f'</text>\n'
+            f'    <text x="{tx}" y="64" font-family="{SANS_FONT}" font-size="21" font-weight="700" letter-spacing="-0.3" fill="{ink_main}">{value}</text>\n'
+            f'    <text x="{tx}" y="90" font-family="{SANS_FONT}" font-size="12" font-weight="500" fill="{ink_muted}">{sub}</text>'
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 116" width="100%" role="img" aria-label="Life and Now Status Cards">
-{chr(10).join(card_elems)}
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 112" width="100%" role="img" aria-label="Life and Now Editorial Ledger">
+  <defs>
+    <clipPath id="now-clip">
+      <rect x="1" y="1" width="1198" height="110" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#now-clip)">
+    <rect x="1" y="1" width="1198" height="110" fill="{bg_main}"/>
+    <line x1="300" y1="14" x2="300" y2="98" stroke="{line_soft}" stroke-width="1"/>
+    <line x1="600" y1="14" x2="600" y2="98" stroke="{line_soft}" stroke-width="1"/>
+    <line x1="900" y1="14" x2="900" y2="98" stroke="{line_soft}" stroke-width="1"/>
+{chr(10).join(col_elems)}
+  </g>
+
+  <rect x="1" y="1" width="1198" height="110" rx="6" fill="none" stroke="{line_col}" stroke-width="1.25"/>
 </svg>
 '''
 

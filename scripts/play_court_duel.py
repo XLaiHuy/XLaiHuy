@@ -11,6 +11,7 @@ DATA_PATH = ROOT / "data" / "court-duel.json"
 ASSETS_DIR = ROOT / "assets"
 
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+SERIF_FONT = "Georgia, 'Times New Roman', Times, serif"
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 MOVES = {
@@ -89,27 +90,21 @@ def truncate(text: str, max_len: int) -> str:
 def render_scoreboard_svg(theme: str, state: dict) -> str:
     is_dark = theme == "dark"
     if is_dark:
-        bg_stops = ("#05051f", "#080830")
-        card_stroke = "#23266a"
-        grid_color = "rgba(56,189,248,0.065)"
-        hairline_a, hairline_b = "#38bdf8", "#818cf8"
-        eyebrow_color = "#7dd3fc"
-        pill_fill, pill_stroke, pill_text = "#142258", "rgba(56,189,248,0.34)", "#bae6fd"
-        bball_color, vball_color = "#38bdf8", "#818cf8"
-        label_color, muted_color = "#eef2fb", "#a4aecb"
-        bar_bg = "#14154d"
-        strip_fill, strip_stroke = "#0d0e3b", "#23266a"
+        bg_main = "#141210"
+        bg_strip = "#1b1815"
+        line_col = "#2f2923"
+        line_soft = "#26211c"
+        bball_color, vball_color = "#d96b38", "#7c9874"
+        label_color, muted_color = "#f2ede4", "#a69d90"
+        bar_bg = "#241f1a"
     else:
-        bg_stops = ("#eef4fb", "#e6eff9")
-        card_stroke = "#c7daf0"
-        grid_color = "rgba(10,112,184,0.06)"
-        hairline_a, hairline_b = "#0a70b8", "#6366f1"
-        eyebrow_color = "#0a5a96"
-        pill_fill, pill_stroke, pill_text = "#dff0fc", "#b3d9f4", "#0a5a96"
-        bball_color, vball_color = "#0a70b8", "#4f46e5"
-        label_color, muted_color = "#0b0c2b", "#475375"
-        bar_bg = "#d8e6f5"
-        strip_fill, strip_stroke = "#ffffff", "#d1dfee"
+        bg_main = "#f7f4ee"
+        bg_strip = "#ffffff"
+        line_col = "#dad2c5"
+        line_soft = "#e5ded2"
+        bball_color, vball_color = "#c25222", "#4f6b48"
+        label_color, muted_color = "#181614", "#5c544b"
+        bar_bg = "#e5ded2"
 
     b_pts = int(state.get("basketball_pts", 0))
     v_pts = int(state.get("volleyball_pts", 0))
@@ -120,10 +115,10 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     total_pts = b_pts + v_pts
     if total_plays == 0:
         b_ratio = 0.5
-        lead_text = "Tied 0 – 0 · Tip-off awaits!"
+        lead_text = "Tied 0 – 0 · Tip-off awaits"
     elif total_pts == 0:
         b_ratio = 0.5
-        lead_text = "Still 0 – 0 · Next make breaks the ice!"
+        lead_text = "Still 0 – 0 · Next bucket breaks the ice"
     else:
         b_ratio = max(0.08, min(0.92, b_pts / total_pts))
         if b_pts > v_pts:
@@ -131,18 +126,18 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
         elif v_pts > b_pts:
             lead_text = f"Volleyball leads by {v_pts - b_pts} pts ({round(100 * v_pts / total_pts)}%)"
         else:
-            lead_text = f"All tied at {b_pts} – {v_pts}!"
+            lead_text = f"All tied at {b_pts} – {v_pts}"
 
-    bar_x, bar_y, bar_w, bar_h = 340, 96, 520, 14
+    bar_x, bar_y, bar_w, bar_h = 340, 96, 520, 10
     split_w = round(bar_w * b_ratio, 1)
 
     last_play = state.get("last_play")
     if last_play:
         outcome = f"+{last_play['pts']}" if last_play.get("made") else "MISS"
         raw_last = f"@{last_play['player']} — {last_play['move']} ({outcome}) · {last_play['line']}"
-        last_text = html.escape(truncate(raw_last, 64))
+        last_text = html.escape(truncate(raw_last, 62))
     else:
-        last_text = "No plays yet — click a move below to tip off!"
+        last_text = "No plays yet — pick a move below to tip off."
 
     players = state.get("players") or {}
     ranked = sorted(
@@ -151,85 +146,76 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     )[:3]
     if ranked:
         top_str = " · ".join(f"#{i + 1} @{name} ({pts})" for i, (name, pts, _) in enumerate(ranked))
-        top_text = html.escape(truncate(top_str, 46))
+        top_text = html.escape(truncate(top_str, 44))
     else:
-        top_text = "Waiting for first bucket!"
+        top_text = "Waiting for first bucket"
 
     streak_badge = html.escape(f"STREAK {cur_streak} · BEST {best_streak} · {total_plays} PLAYS")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="Court Duel Live Community Scoreboard">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" role="img" aria-label="Court Duel Community Scoreboard">
   <defs>
     <clipPath id="board-clip">
-      <rect x="1" y="1" width="1198" height="218" rx="16"/>
+      <rect x="1" y="1" width="1198" height="214" rx="6"/>
     </clipPath>
     <clipPath id="bar-clip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/>
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3"/>
     </clipPath>
-    <linearGradient id="board-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{bg_stops[0]}"/>
-      <stop offset="100%" stop-color="{bg_stops[1]}"/>
-    </linearGradient>
-    <linearGradient id="board-hairline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{hairline_a}" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="{hairline_b}" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="{hairline_b}" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="board-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.05" fill="{grid_color}"/>
-    </pattern>
   </defs>
 
   <g clip-path="url(#board-clip)">
-    <rect x="1" y="1" width="1198" height="218" rx="16" fill="url(#board-bg)"/>
-    <rect x="1" y="1" width="1198" height="218" fill="url(#board-dots)"/>
-    <rect x="28" y="1" width="420" height="2.5" fill="url(#board-hairline)"/>
+    <rect x="1" y="1" width="1198" height="214" fill="{bg_main}"/>
+    <rect x="1" y="1" width="1198" height="37" fill="{bg_strip}"/>
+    <rect x="1" y="166" width="1198" height="49" fill="{bg_strip}"/>
+
+    <!-- Structural 1px Editorial Hairlines -->
+    <line x1="1" y1="38" x2="1199" y2="38" stroke="{line_col}" stroke-width="1"/>
+    <line x1="1" y1="166" x2="1199" y2="166" stroke="{line_col}" stroke-width="1"/>
+    <line x1="710" y1="166" x2="710" y2="215" stroke="{line_soft}" stroke-width="1"/>
 
     <!-- Header Row -->
-    <text x="32" y="34" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="{eyebrow_color}">COURT DUEL · LIVE COMMUNITY SCOREBOARD</text>
-    <rect x="858" y="16" width="310" height="26" rx="13" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
-    <text x="1013" y="33" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="{pill_text}">{streak_badge}</text>
+    <text x="32" y="24" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{muted_color}">COURT DUEL  /  COMMUNITY SCOREBOARD</text>
+    <text x="1168" y="24" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="{muted_color}">{streak_badge}</text>
 
     <!-- Basketball Team (Left) -->
-    <g transform="translate(56, 98)">
-      <circle cx="0" cy="0" r="19" fill="none" stroke="{bball_color}" stroke-width="2"/>
-      <line x1="-19" y1="0" x2="19" y2="0" stroke="{bball_color}" stroke-width="1.4"/>
-      <line x1="0" y1="-19" x2="0" y2="19" stroke="{bball_color}" stroke-width="1.4"/>
-      <path d="M -13,-13 Q -3,0 -13,13" fill="none" stroke="{bball_color}" stroke-width="1.3"/>
-      <path d="M 13,-13 Q 3,0 13,13" fill="none" stroke="{bball_color}" stroke-width="1.3"/>
+    <g transform="translate(56, 100)">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="{bball_color}" stroke-width="1.8"/>
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="{bball_color}" stroke-width="1.3"/>
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="{bball_color}" stroke-width="1.3"/>
+      <path d="M -12.5,-12.5 Q -3,0 -12.5,12.5" fill="none" stroke="{bball_color}" stroke-width="1.25"/>
+      <path d="M 12.5,-12.5 Q 3,0 12.5,12.5" fill="none" stroke="{bball_color}" stroke-width="1.25"/>
     </g>
-    <text x="90" y="88" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{muted_color}">TEAM BASKETBALL</text>
-    <text x="90" y="124"><tspan font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{bball_color}">{b_pts}</tspan><tspan dx="8" font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{muted_color}">PTS</tspan></text>
+    <text x="90" y="88" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="{muted_color}">TEAM BASKETBALL</text>
+    <text x="90" y="126"><tspan font-family="{SERIF_FONT}" font-size="38" font-weight="700" fill="{bball_color}">{b_pts}</tspan><tspan dx="8" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{muted_color}">PTS</tspan></text>
 
-    <!-- Center Tug-of-War Progress Bar -->
-    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="{bar_bg}"/>
+    <!-- Center Tug-of-War Ratio Bar -->
+    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="3" fill="{bar_bg}"/>
     <g clip-path="url(#bar-clip)">
       <rect x="{bar_x}" y="{bar_y}" width="{split_w}" height="{bar_h}" fill="{bball_color}"/>
       <rect x="{bar_x + split_w}" y="{bar_y}" width="{round(bar_w - split_w, 1)}" height="{bar_h}" fill="{vball_color}"/>
-      <rect x="{bar_x + split_w - 1.5}" y="{bar_y - 2}" width="3" height="{bar_h + 4}" fill="{label_color}" opacity="0.85"/>
+      <rect x="{bar_x + split_w - 1}" y="{bar_y}" width="2" height="{bar_h}" fill="{bg_main}"/>
     </g>
-    <text x="600" y="82" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="{muted_color}">BASKETBALL  VS  VOLLEYBALL</text>
+    <text x="600" y="82" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="{muted_color}">BASKETBALL  VS  VOLLEYBALL</text>
     <text x="600" y="132" text-anchor="middle" font-family="{SANS_FONT}" font-size="12.5" font-weight="600" fill="{label_color}">{html.escape(lead_text)}</text>
 
     <!-- Volleyball Team (Right) -->
-    <text x="1110" y="88" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="1.0" fill="{muted_color}">TEAM VOLLEYBALL</text>
-    <text x="1110" y="124" text-anchor="end"><tspan font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{muted_color}">PTS</tspan><tspan dx="8" font-family="{SANS_FONT}" font-size="36" font-weight="800" fill="{vball_color}">{v_pts}</tspan></text>
-    <g transform="translate(1144, 98)">
-      <circle cx="0" cy="0" r="19" fill="none" stroke="{vball_color}" stroke-width="2"/>
-      <path d="M -17,-7 Q 0,-12 17,-4" fill="none" stroke="{vball_color}" stroke-width="1.35"/>
-      <path d="M -17,7 Q 0,0 16,9" fill="none" stroke="{vball_color}" stroke-width="1.35"/>
-      <path d="M -3,-19 Q 5,0 -5,18" fill="none" stroke="{vball_color}" stroke-width="1.35"/>
+    <text x="1110" y="88" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="{muted_color}">TEAM VOLLEYBALL</text>
+    <text x="1110" y="126" text-anchor="end"><tspan font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{muted_color}">PTS</tspan><tspan dx="8" font-family="{SERIF_FONT}" font-size="38" font-weight="700" fill="{vball_color}">{v_pts}</tspan></text>
+    <g transform="translate(1144, 100)">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="{vball_color}" stroke-width="1.8"/>
+      <path d="M -16,-6.5 Q 0,-11.5 16,-3.8" fill="none" stroke="{vball_color}" stroke-width="1.3"/>
+      <path d="M -16,6.5 Q 0,0 15,8.5" fill="none" stroke="{vball_color}" stroke-width="1.3"/>
+      <path d="M -2.8,-18 Q 4.8,0 -4.8,17" fill="none" stroke="{vball_color}" stroke-width="1.3"/>
     </g>
 
-    <!-- Bottom Status Strip -->
-    <rect x="28" y="158" width="1144" height="42" rx="10" fill="{strip_fill}" stroke="{strip_stroke}" stroke-width="1"/>
-    <text x="44" y="183" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{eyebrow_color}">LAST PLAY:</text>
-    <text x="128" y="183" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{label_color}">{last_text}</text>
+    <!-- Bottom Ledger Row -->
+    <text x="32" y="195" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{bball_color}">LAST PLAY</text>
+    <text x="114" y="195" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{label_color}">{last_text}</text>
 
-    <text x="720" y="183" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{eyebrow_color}">TOP SCORERS:</text>
-    <text x="820" y="183" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{muted_color}">{top_text}</text>
+    <text x="734" y="195" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" fill="{vball_color}">TOP SCORERS</text>
+    <text x="836" y="195" font-family="{SANS_FONT}" font-size="12.5" font-weight="500" fill="{muted_color}">{top_text}</text>
   </g>
 
-  <rect x="1" y="1" width="1198" height="218" rx="16" fill="none" stroke="{card_stroke}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="214" rx="6" fill="none" stroke="{line_col}" stroke-width="1.25"/>
 </svg>
 '''
 

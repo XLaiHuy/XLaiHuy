@@ -1,74 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" role="img" aria-label="Court Duel Live Community Scoreboard">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" role="img" aria-label="Court Duel Community Scoreboard">
   <defs>
     <clipPath id="board-clip">
-      <rect x="1" y="1" width="1198" height="218" rx="16"/>
+      <rect x="1" y="1" width="1198" height="214" rx="6"/>
     </clipPath>
     <clipPath id="bar-clip">
-      <rect x="340" y="96" width="520" height="14" rx="7"/>
+      <rect x="340" y="96" width="520" height="10" rx="3"/>
     </clipPath>
-    <linearGradient id="board-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05051f"/>
-      <stop offset="100%" stop-color="#080830"/>
-    </linearGradient>
-    <linearGradient id="board-hairline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="board-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.05" fill="rgba(56,189,248,0.065)"/>
-    </pattern>
   </defs>
 
   <g clip-path="url(#board-clip)">
-    <rect x="1" y="1" width="1198" height="218" rx="16" fill="url(#board-bg)"/>
-    <rect x="1" y="1" width="1198" height="218" fill="url(#board-dots)"/>
-    <rect x="28" y="1" width="420" height="2.5" fill="url(#board-hairline)"/>
+    <rect x="1" y="1" width="1198" height="214" fill="#141210"/>
+    <rect x="1" y="1" width="1198" height="37" fill="#1b1815"/>
+    <rect x="1" y="166" width="1198" height="49" fill="#1b1815"/>
+
+    <!-- Structural 1px Editorial Hairlines -->
+    <line x1="1" y1="38" x2="1199" y2="38" stroke="#2f2923" stroke-width="1"/>
+    <line x1="1" y1="166" x2="1199" y2="166" stroke="#2f2923" stroke-width="1"/>
+    <line x1="710" y1="166" x2="710" y2="215" stroke="#26211c" stroke-width="1"/>
 
     <!-- Header Row -->
-    <text x="32" y="34" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="#7dd3fc">COURT DUEL · LIVE COMMUNITY SCOREBOARD</text>
-    <rect x="858" y="16" width="310" height="26" rx="13" fill="#142258" stroke="rgba(56,189,248,0.34)" stroke-width="1"/>
-    <text x="1013" y="33" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#bae6fd">STREAK 0 · BEST 0 · 0 PLAYS</text>
+    <text x="32" y="24" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#a69d90">COURT DUEL  /  COMMUNITY SCOREBOARD</text>
+    <text x="1168" y="24" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#a69d90">STREAK 0 · BEST 0 · 0 PLAYS</text>
 
     <!-- Basketball Team (Left) -->
-    <g transform="translate(56, 98)">
-      <circle cx="0" cy="0" r="19" fill="none" stroke="#38bdf8" stroke-width="2"/>
-      <line x1="-19" y1="0" x2="19" y2="0" stroke="#38bdf8" stroke-width="1.4"/>
-      <line x1="0" y1="-19" x2="0" y2="19" stroke="#38bdf8" stroke-width="1.4"/>
-      <path d="M -13,-13 Q -3,0 -13,13" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
-      <path d="M 13,-13 Q 3,0 13,13" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
+    <g transform="translate(56, 100)">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#d96b38" stroke-width="1.8"/>
+      <line x1="-18" y1="0" x2="18" y2="0" stroke="#d96b38" stroke-width="1.3"/>
+      <line x1="0" y1="-18" x2="0" y2="18" stroke="#d96b38" stroke-width="1.3"/>
+      <path d="M -12.5,-12.5 Q -3,0 -12.5,12.5" fill="none" stroke="#d96b38" stroke-width="1.25"/>
+      <path d="M 12.5,-12.5 Q 3,0 12.5,12.5" fill="none" stroke="#d96b38" stroke-width="1.25"/>
     </g>
-    <text x="90" y="88" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.0" fill="#a4aecb">TEAM BASKETBALL</text>
-    <text x="90" y="124"><tspan font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#38bdf8">0</tspan><tspan dx="8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#a4aecb">PTS</tspan></text>
+    <text x="90" y="88" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="#a69d90">TEAM BASKETBALL</text>
+    <text x="90" y="126"><tspan font-family="Georgia, 'Times New Roman', Times, serif" font-size="38" font-weight="700" fill="#d96b38">0</tspan><tspan dx="8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#a69d90">PTS</tspan></text>
 
-    <!-- Center Tug-of-War Progress Bar -->
-    <rect x="340" y="96" width="520" height="14" rx="7" fill="#14154d"/>
+    <!-- Center Tug-of-War Ratio Bar -->
+    <rect x="340" y="96" width="520" height="10" rx="3" fill="#241f1a"/>
     <g clip-path="url(#bar-clip)">
-      <rect x="340" y="96" width="260.0" height="14" fill="#38bdf8"/>
-      <rect x="600.0" y="96" width="260.0" height="14" fill="#818cf8"/>
-      <rect x="598.5" y="94" width="3" height="18" fill="#eef2fb" opacity="0.85"/>
+      <rect x="340" y="96" width="260.0" height="10" fill="#d96b38"/>
+      <rect x="600.0" y="96" width="260.0" height="10" fill="#7c9874"/>
+      <rect x="599.0" y="96" width="2" height="10" fill="#141210"/>
     </g>
-    <text x="600" y="82" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#a4aecb">BASKETBALL  VS  VOLLEYBALL</text>
-    <text x="600" y="132" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#eef2fb">Tied 0 – 0 · Tip-off awaits!</text>
+    <text x="600" y="82" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="#a69d90">BASKETBALL  VS  VOLLEYBALL</text>
+    <text x="600" y="132" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f2ede4">Tied 0 – 0 · Tip-off awaits</text>
 
     <!-- Volleyball Team (Right) -->
-    <text x="1110" y="88" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.0" fill="#a4aecb">TEAM VOLLEYBALL</text>
-    <text x="1110" y="124" text-anchor="end"><tspan font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#a4aecb">PTS</tspan><tspan dx="8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#818cf8">0</tspan></text>
-    <g transform="translate(1144, 98)">
-      <circle cx="0" cy="0" r="19" fill="none" stroke="#818cf8" stroke-width="2"/>
-      <path d="M -17,-7 Q 0,-12 17,-4" fill="none" stroke="#818cf8" stroke-width="1.35"/>
-      <path d="M -17,7 Q 0,0 16,9" fill="none" stroke="#818cf8" stroke-width="1.35"/>
-      <path d="M -3,-19 Q 5,0 -5,18" fill="none" stroke="#818cf8" stroke-width="1.35"/>
+    <text x="1110" y="88" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.0" fill="#a69d90">TEAM VOLLEYBALL</text>
+    <text x="1110" y="126" text-anchor="end"><tspan font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#a69d90">PTS</tspan><tspan dx="8" font-family="Georgia, 'Times New Roman', Times, serif" font-size="38" font-weight="700" fill="#7c9874">0</tspan></text>
+    <g transform="translate(1144, 100)">
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#7c9874" stroke-width="1.8"/>
+      <path d="M -16,-6.5 Q 0,-11.5 16,-3.8" fill="none" stroke="#7c9874" stroke-width="1.3"/>
+      <path d="M -16,6.5 Q 0,0 15,8.5" fill="none" stroke="#7c9874" stroke-width="1.3"/>
+      <path d="M -2.8,-18 Q 4.8,0 -4.8,17" fill="none" stroke="#7c9874" stroke-width="1.3"/>
     </g>
 
-    <!-- Bottom Status Strip -->
-    <rect x="28" y="158" width="1144" height="42" rx="10" fill="#0d0e3b" stroke="#23266a" stroke-width="1"/>
-    <text x="44" y="183" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7dd3fc">LAST PLAY:</text>
-    <text x="128" y="183" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#eef2fb">No plays yet — click a move below to tip off!</text>
+    <!-- Bottom Ledger Row -->
+    <text x="32" y="195" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#d96b38">LAST PLAY</text>
+    <text x="114" y="195" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#f2ede4">No plays yet — pick a move below to tip off.</text>
 
-    <text x="720" y="183" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#7dd3fc">TOP SCORERS:</text>
-    <text x="820" y="183" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#a4aecb">Waiting for first bucket!</text>
+    <text x="734" y="195" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7c9874">TOP SCORERS</text>
+    <text x="836" y="195" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#a69d90">Waiting for first bucket</text>
   </g>
 
-  <rect x="1" y="1" width="1198" height="218" rx="16" fill="none" stroke="#23266a" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="214" rx="6" fill="none" stroke="#2f2923" stroke-width="1.25"/>
 </svg>

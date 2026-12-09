@@ -1,19 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 40" width="216" height="40" role="img" aria-label="Cross-Court Spike (+3)">
-  <defs>
-    <linearGradient id="btn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#4f46e5"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="214.5" height="38.5" rx="10" fill="url(#btn-bg)" stroke="#a5b4fc" stroke-width="1.2"/>
-  <line x1="12" y1="1.6" x2="204" y2="1.6" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linecap="round"/>
-  <g transform="translate(22, 20)" fill="none" stroke="#ffffff" stroke-width="1.55">
-    <circle cx="0" cy="0" r="8.5"/>
-    <path d="M -7.5,-3 Q 0,-5.5 7.5,-2"/>
-    <path d="M -7.5,3 Q 0,0 7,4"/>
-    <path d="M -1.5,-8.5 Q 2,0 -2,8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 38" width="216" height="38" role="img" aria-label="Cross-Court Spike (+3)">
+  <rect x="0.75" y="0.75" width="214.5" height="36.5" rx="5" fill="#5f7d58" stroke="#8fad86" stroke-width="1.15"/>
+  <g transform="translate(22, 19)" fill="none" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="0" cy="0" r="8"/>
+    <path d="M -7,-2.8 Q 0,-5.2 7,-2"/>
+    <path d="M -7,2.8 Q 0,0 6.6,3.8"/>
+    <path d="M -1.4,-8 Q 2,0 -1.8,7.5"/>
   </g>
-  <text x="39" y="24.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Cross-Court Spike</text>
-  <rect x="174" y="9" width="34" height="22" rx="6" fill="rgba(5,5,31,0.28)"/>
-  <text x="191.0" y="24" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#e0f2fe">+3</text>
+  <text x="38" y="23.5" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#ffffff">Cross-Court Spike</text>
+  <rect x="174" y="8" width="34" height="22" rx="3.5" fill="rgba(20,18,16,0.32)"/>
+  <text x="191.0" y="22.8" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f7f4ee">+3</text>
 </svg>

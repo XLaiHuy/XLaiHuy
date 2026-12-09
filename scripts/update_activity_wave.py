@@ -115,38 +115,30 @@ def monotone_cubic_path(points, plot_top: float, plot_bottom: float) -> str:
 def render_wave_svg(theme: str, series: list) -> str:
     is_dark = theme == "dark"
     if is_dark:
-        bg_stops = ("#05051f", "#080830")
-        card_stroke = "#23266a"
-        grid_dots = "rgba(56,189,248,0.065)"
-        hairline_a, hairline_b = "#38bdf8", "#818cf8"
-        eyebrow_color = "#7dd3fc"
-        pill_fill, pill_stroke, pill_text = "#142258", "rgba(56,189,248,0.34)", "#bae6fd"
-        grid_line = "rgba(164,174,203,0.16)"
-        axis_text = "#7c88ab"
-        wave_a, wave_b = "#38bdf8", "#818cf8"
-        area_top, area_mid = ("#38bdf8", "0.34"), ("#6366f1", "0.10")
-        glow_stroke = "rgba(56,189,248,0.16)"
-        dot_fill, dot_ring = "#eef2fb", "#38bdf8"
-        beacon_color = "#38bdf8"
-        pulse_color = "#e0f2fe"
+        bg_main = "#141210"
+        bg_strip = "#1b1815"
+        line_col = "#2f2923"
+        grid_line = "rgba(166,157,144,0.14)"
+        axis_text = "#a69d90"
+        wave_a, wave_b = "#d96b38", "#e5885c"
+        area_top = ("#d96b38", "0.24")
+        dot_fill, dot_ring = "#141210", "#d96b38"
+        beacon_color = "#7c9874"
+        pulse_color = "#f2ede4"
     else:
-        bg_stops = ("#eef4fb", "#e6eff9")
-        card_stroke = "#c7daf0"
-        grid_dots = "rgba(10,112,184,0.06)"
-        hairline_a, hairline_b = "#0a70b8", "#6366f1"
-        eyebrow_color = "#0a5a96"
-        pill_fill, pill_stroke, pill_text = "#dff0fc", "#b3d9f4", "#0a5a96"
-        grid_line = "rgba(71,83,117,0.16)"
-        axis_text = "#5b6789"
-        wave_a, wave_b = "#0a70b8", "#4f46e5"
-        area_top, area_mid = ("#0a70b8", "0.24"), ("#6366f1", "0.07")
-        glow_stroke = "rgba(10,112,184,0.14)"
-        dot_fill, dot_ring = "#ffffff", "#0a70b8"
-        beacon_color = "#0a70b8"
-        pulse_color = "#38bdf8"
+        bg_main = "#f7f4ee"
+        bg_strip = "#ffffff"
+        line_col = "#dad2c5"
+        grid_line = "rgba(92,84,75,0.16)"
+        axis_text = "#5c544b"
+        wave_a, wave_b = "#c25222", "#d96b38"
+        area_top = ("#c25222", "0.18")
+        dot_fill, dot_ring = "#f7f4ee", "#c25222"
+        beacon_color = "#4f6b48"
+        pulse_color = "#e5885c"
 
     plot_left, plot_right = 54.0, 1152.0
-    plot_top, plot_bottom = 64.0, 166.0
+    plot_top, plot_bottom = 66.0, 166.0
     plot_w = plot_right - plot_left
     plot_h = plot_bottom - plot_top
 
@@ -207,28 +199,15 @@ def render_wave_svg(theme: str, series: list) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%" role="img" aria-label="16-Week Contribution Activity Wave">
   <defs>
     <clipPath id="wave-clip">
-      <rect x="1" y="1" width="1198" height="208" rx="16"/>
+      <rect x="1" y="1" width="1198" height="208" rx="6"/>
     </clipPath>
-    <linearGradient id="wave-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{bg_stops[0]}"/>
-      <stop offset="100%" stop-color="{bg_stops[1]}"/>
-    </linearGradient>
-    <linearGradient id="wave-hairline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{hairline_a}" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="{hairline_b}" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="{hairline_b}" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="wave-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.05" fill="{grid_dots}"/>
-    </pattern>
     <linearGradient id="wave-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{wave_a}"/>
       <stop offset="100%" stop-color="{wave_b}"/>
     </linearGradient>
     <linearGradient id="wave-area" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{area_top[0]}" stop-opacity="{area_top[1]}"/>
-      <stop offset="58%" stop-color="{area_mid[0]}" stop-opacity="{area_mid[1]}"/>
-      <stop offset="100%" stop-color="{area_mid[0]}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{area_top[0]}" stop-opacity="0"/>
     </linearGradient>
     <style>
       .beacon-ring {{
@@ -252,30 +231,28 @@ def render_wave_svg(theme: str, series: list) -> str:
   </defs>
 
   <g clip-path="url(#wave-clip)">
-    <rect x="1" y="1" width="1198" height="208" rx="16" fill="url(#wave-bg)"/>
-    <rect x="1" y="1" width="1198" height="208" fill="url(#wave-dots)"/>
-    <rect x="28" y="1" width="420" height="2.5" fill="url(#wave-hairline)"/>
+    <rect x="1" y="1" width="1198" height="208" fill="{bg_main}"/>
+    <rect x="1" y="1" width="1198" height="37" fill="{bg_strip}"/>
+    <line x1="1" y1="38" x2="1199" y2="38" stroke="{line_col}" stroke-width="1"/>
 
     <!-- Header -->
-    <text x="32" y="34" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="{eyebrow_color}">ACTIVITY WAVE · LAST 16 WEEKS</text>
-    <rect x="858" y="16" width="310" height="26" rx="13" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="1"/>
-    <text x="1013" y="33" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="{pill_text}">{badge_text}</text>
+    <text x="32" y="24" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{axis_text}">ACTIVITY WAVE  /  LAST 16 WEEKS</text>
+    <text x="1168" y="24" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="{axis_text}">{badge_text}</text>
 
     <!-- Grid & Axis -->
 {chr(10).join(grid_elems)}
 {chr(10).join(month_elems)}
 
-    <!-- Clamped Smooth Area & Waveform -->
+    <!-- Clamped Smooth Area & Terracotta Ink Waveform -->
     <path d="{area_d}" fill="url(#wave-area)"/>
-    <path d="{wave_d}" fill="none" stroke="{glow_stroke}" stroke-width="6" stroke-linecap="round"/>
-    <path d="{wave_d}" fill="none" stroke="url(#wave-stroke)" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="{wave_d}" class="wave-light" fill="none" stroke="{pulse_color}" stroke-width="3" stroke-dasharray="56 260" stroke-linecap="round" opacity="0.9"/>
+    <path d="{wave_d}" fill="none" stroke="url(#wave-stroke)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="{wave_d}" class="wave-light" fill="none" stroke="{pulse_color}" stroke-width="2.6" stroke-dasharray="56 260" stroke-linecap="round" opacity="0.88"/>
 
     <!-- Week Nodes -->
 {chr(10).join(dot_elems)}
   </g>
 
-  <rect x="1" y="1" width="1198" height="208" rx="16" fill="none" stroke="{card_stroke}" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="208" rx="6" fill="none" stroke="{line_col}" stroke-width="1.25"/>
 </svg>
 '''
 
