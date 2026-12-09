@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/court-duel.json assets/court-duel-dark.svg assets/court-duel-light.svg
+          git add data/court-duel.json assets/court-duel-dark.svg assets/court-duel-light.svg README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(court-duel): update scoreboard [skip ci]"
             git push

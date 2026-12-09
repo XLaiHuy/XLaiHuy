@@ -67,9 +67,9 @@ Off the keyboard, you'll probably find me on a **volleyball** or **basketball** 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/court-duel-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/court-duel-light.svg" />
-    <img src="./assets/court-duel-dark.svg" alt="Court Duel Live Community Scoreboard" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/main/assets/court-duel-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/main/assets/court-duel-light.svg?v=1" />
+    <img src="https://raw.githubusercontent.com/XLaiHuy/XLaiHuy/main/assets/court-duel-dark.svg?v=1" alt="Court Duel Live Community Scoreboard" width="100%" />
   </picture>
 </p>
 

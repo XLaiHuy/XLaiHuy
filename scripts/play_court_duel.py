@@ -150,7 +150,8 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
     else:
         top_text = "Waiting for first bucket"
 
-    streak_badge = html.escape(f"STREAK {cur_streak} · BEST {best_streak} · {total_plays} PLAYS")
+    play_word = "PLAY" if total_plays == 1 else "PLAYS"
+    streak_badge = html.escape(f"STREAK {cur_streak} · BEST {best_streak} · {total_plays} {play_word}")
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" role="img" aria-label="Court Duel Community Scoreboard">
   <defs>
@@ -220,10 +221,25 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
 '''
 
 
+def update_readme_cache_buster(total_plays: int):
+    readme_path = ROOT / "README.md"
+    if not readme_path.exists():
+        return
+    txt = readme_path.read_text(encoding="utf-8")
+    updated = re.sub(
+        r"(court-duel-(?:dark|light)\.svg)(\?v=\d+)?",
+        rf"\1?v={total_plays}",
+        txt,
+    )
+    if updated != txt:
+        readme_path.write_text(updated, encoding="utf-8")
+
+
 def write_svgs(state: dict):
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     (ASSETS_DIR / "court-duel-dark.svg").write_text(render_scoreboard_svg("dark", state), encoding="utf-8")
     (ASSETS_DIR / "court-duel-light.svg").write_text(render_scoreboard_svg("light", state), encoding="utf-8")
+    update_readme_cache_buster(int(state.get("total_plays", 0)))
 
 
 def main():
