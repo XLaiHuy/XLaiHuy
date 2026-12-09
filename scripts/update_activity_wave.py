@@ -128,6 +128,7 @@ def render_wave_svg(theme: str, series: list) -> str:
         glow_stroke = "rgba(56,189,248,0.16)"
         dot_fill, dot_ring = "#eef2fb", "#38bdf8"
         beacon_color = "#38bdf8"
+        pulse_color = "#e0f2fe"
     else:
         bg_stops = ("#eef4fb", "#e6eff9")
         card_stroke = "#c7daf0"
@@ -142,6 +143,7 @@ def render_wave_svg(theme: str, series: list) -> str:
         glow_stroke = "rgba(10,112,184,0.14)"
         dot_fill, dot_ring = "#ffffff", "#0a70b8"
         beacon_color = "#0a70b8"
+        pulse_color = "#38bdf8"
 
     plot_left, plot_right = 54.0, 1152.0
     plot_top, plot_bottom = 64.0, 166.0
@@ -234,10 +236,17 @@ def render_wave_svg(theme: str, series: list) -> str:
         transform-origin: center;
         animation: beaconPulse 2.6s ease-out infinite;
       }}
+      .wave-light {{
+        animation: wavePulseFlow 3.2s linear infinite;
+      }}
       @keyframes beaconPulse {{
         0% {{ transform: scale(0.75); opacity: 0.65; }}
         75% {{ transform: scale(1.65); opacity: 0; }}
         100% {{ transform: scale(1.65); opacity: 0; }}
+      }}
+      @keyframes wavePulseFlow {{
+        from {{ stroke-dashoffset: 316; }}
+        to {{ stroke-dashoffset: 0; }}
       }}
     </style>
   </defs>
@@ -260,6 +269,7 @@ def render_wave_svg(theme: str, series: list) -> str:
     <path d="{area_d}" fill="url(#wave-area)"/>
     <path d="{wave_d}" fill="none" stroke="{glow_stroke}" stroke-width="6" stroke-linecap="round"/>
     <path d="{wave_d}" fill="none" stroke="url(#wave-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="{wave_d}" class="wave-light" fill="none" stroke="{pulse_color}" stroke-width="3" stroke-dasharray="56 260" stroke-linecap="round" opacity="0.9"/>
 
     <!-- Week Nodes -->
 {chr(10).join(dot_elems)}
