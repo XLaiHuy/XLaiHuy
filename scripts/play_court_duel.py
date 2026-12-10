@@ -271,8 +271,8 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
       <rect x="4" y="4" width="1192" height="562"/>
     </clipPath>
     <style>
-      .arc-bball {{ stroke-dasharray: 7 7; animation: dashFlow 2.6s linear infinite; }}
-      .arc-vball {{ stroke-dasharray: 7 7; animation: dashFlowReverse 2.8s linear infinite; }}
+      .arc-bball {{ stroke-dasharray: 7 7; animation: dashFlow 2.6s steps(12) infinite; }}
+      .arc-vball {{ stroke-dasharray: 7 7; animation: dashFlowReverse 2.8s steps(12) infinite; }}
       .lamp-glow {{ animation: lampPulse 2.4s steps(2) infinite; }}
       @keyframes dashFlow {{
         from {{ stroke-dashoffset: 56; }}

@@ -347,10 +347,10 @@ def render_wave_svg(theme: str, series: list) -> str:
       .tw3 {{ animation: twinkle 2.8s steps(1) 1.5s infinite; }}
       .sh1 {{ animation: rippleA 2.6s steps(2) infinite; }}
       .sh2 {{ animation: rippleB 3.0s steps(2) 0.9s infinite; }}
-      .car-r1 {{ animation: glideRight 11s linear infinite; }}
-      .car-r2 {{ animation: glideRight 15s linear 4.5s infinite; }}
-      .car-l1 {{ animation: glideLeft 13s linear infinite; }}
-      .car-l2 {{ animation: glideLeft 17s linear 6s infinite; }}
+      .car-r1 {{ animation: glideRight 11s steps(36) infinite; }}
+      .car-r2 {{ animation: glideRight 15s steps(36) 4.5s infinite; }}
+      .car-l1 {{ animation: glideLeft 13s steps(36) infinite; }}
+      .car-l2 {{ animation: glideLeft 17s steps(36) 6s infinite; }}
       @keyframes stepBlink {{
         0%, 52% {{ opacity: 1; }}
         53%, 100% {{ opacity: 0.15; }}

@@ -14,6 +14,9 @@ PORFOLIO_IMG_DIR = ROOT.parent / "Porfolio" / "src" / "assets" / "images" / "pro
 GIPS_ARCH_PATH = (
     Path(r"C:\Users\HUY\.gemini\antigravity\brain\1bdaa223-5c13-4dc0-a4f8-d70e32c1396f\scratch\gips-dora-arch.png")
 )
+GIPS_FIG1_PATH = (
+    Path(r"C:\Users\HUY\.gemini\antigravity\brain\1bdaa223-5c13-4dc0-a4f8-d70e32c1396f\scratch\gips-dora-fig1.png")
+)
 
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
@@ -78,7 +81,7 @@ def encode_preview_jpeg(src: Path, target_w: int, target_h: int, mode: str = "co
             out_im = out_im.filter(ImageFilter.UnsharpMask(radius=0.6, percent=65, threshold=2))
 
         buf = io.BytesIO()
-        out_im.save(buf, format="JPEG", quality=87, subsampling=0, optimize=True)
+        out_im.save(buf, format="JPEG", quality=83, subsampling=0, optimize=True)
         return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
@@ -94,6 +97,10 @@ PROJECTS = [
         "tags": ["PyTorch", "GIPS Basis", "XLM-R + CRF"],
         "image": GIPS_ARCH_PATH,
         "fit": "contain",
+        "image2": GIPS_FIG1_PATH,
+        "fit2": "contain",
+        "is_live": False,
+        "delay": "0s",
     },
     {
         "slug": "acd-clip",
@@ -106,6 +113,10 @@ PROJECTS = [
         "tags": ["OpenCLIP", "Conv-LoRA", "Zero-Shot"],
         "image": PORFOLIO_IMG_DIR / "acdclip-cover.webp",
         "fit": "cover",
+        "image2": PORFOLIO_IMG_DIR / "acdclip-arch.webp",
+        "fit2": "contain",
+        "is_live": False,
+        "delay": "-1.5s",
     },
     {
         "slug": "fincopilot",
@@ -118,6 +129,10 @@ PROJECTS = [
         "tags": ["Next.js 15", "NestJS 11", "Decimal.js"],
         "image": PORFOLIO_IMG_DIR / "fincopilot-cover.webp",
         "fit": "cover",
+        "image2": PORFOLIO_IMG_DIR / "fincopilot-radar.webp",
+        "fit2": "contain",
+        "is_live": True,
+        "delay": "-3.0s",
     },
     {
         "slug": "smart-llm",
@@ -130,6 +145,10 @@ PROJECTS = [
         "tags": ["FastAPI", "Next.js", "6-Query ML"],
         "image": PORFOLIO_IMG_DIR / "smartllm-cover.webp",
         "fit": "cover",
+        "image2": PORFOLIO_IMG_DIR / "smartllm-pareto.webp",
+        "fit2": "contain",
+        "is_live": False,
+        "delay": "-4.5s",
     },
     {
         "slug": "signemo",
@@ -142,6 +161,10 @@ PROJECTS = [
         "tags": ["WebGPU", "WASM", "MediaPipe"],
         "image": PORFOLIO_IMG_DIR / "signemo-cover.webp",
         "fit": "cover",
+        "image2": PORFOLIO_IMG_DIR / "signemo-conversation.webp",
+        "fit2": "contain",
+        "is_live": True,
+        "delay": "-6.0s",
     },
     {
         "slug": "airsense",
@@ -154,11 +177,15 @@ PROJECTS = [
         "tags": ["MapLibre", "FastAPI", "PostGIS"],
         "image": PORFOLIO_IMG_DIR / "airsense-cover.webp",
         "fit": "cover",
+        "image2": PORFOLIO_IMG_DIR / "airsense-secondary.webp",
+        "fit2": "contain",
+        "is_live": True,
+        "delay": "-7.5s",
     },
 ]
 
 
-def render_project_card(proj: dict, theme: str, img_b64: str) -> str:
+def render_project_card(proj: dict, theme: str, img1_b64: str, img2_b64: str) -> str:
     is_dark = theme == "dark"
     bg = "#171312" if is_dark else "#f5efe4"
     header_bg = "#221b18" if is_dark else "#ece3d3"
@@ -174,6 +201,14 @@ def render_project_card(proj: dict, theme: str, img_b64: str) -> str:
     status = html.escape(proj["status"])
     title = html.escape(proj["title"])
     desc = html.escape(proj["desc"])
+    delay = proj["delay"]
+    dot_cls = ' class="live-dot"' if proj["is_live"] else ""
+    live_css = (
+        "\n      .live-dot { animation: liveBlink 1.3s steps(1) infinite; }"
+        "\n      @keyframes liveBlink { 0%, 54% { opacity: 1; } 55%, 100% { opacity: 0.2; } }"
+        if proj["is_live"]
+        else ""
+    )
 
     tag_elems = []
     tx = 16
@@ -190,23 +225,36 @@ def render_project_card(proj: dict, theme: str, img_b64: str) -> str:
         tx += tw + 8
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400" width="100%" shape-rendering="crispEdges" role="img" aria-label="{title} Project Card">
+  <defs>
+    <style>
+      .slide2 {{ opacity: 0; animation: cardSwap 9s steps(1) {delay} infinite; }}
+      .dot1 {{ opacity: 1; animation: dotOne 9s steps(1) {delay} infinite; }}
+      .dot2 {{ opacity: 0.3; animation: dotTwo 9s steps(1) {delay} infinite; }}
+      @keyframes cardSwap {{ 0%, 49% {{ opacity: 0; }} 50%, 100% {{ opacity: 1; }} }}
+      @keyframes dotOne {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.3; }} }}
+      @keyframes dotTwo {{ 0%, 49% {{ opacity: 0.3; }} 50%, 100% {{ opacity: 1; }} }}{live_css}
+    </style>
+  </defs>
 {pixel_frame(2, 2, 576, 396, 4, 2, bg, border, bevel)}
   <rect x="4" y="4" width="572" height="32" fill="{header_bg}"/>
   <rect x="4" y="36" width="572" height="2" fill="{border}"/>
   <rect x="6" y="6" width="6" height="28" fill="{accent}"/>
 
   <text x="22" y="24" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="{accent}">[{cat}]</text>
-  <rect x="552" y="16" width="8" height="8" fill="{accent}"/>
+  <rect{dot_cls} x="552" y="16" width="8" height="8" fill="{accent}"/>
   <text x="544" y="24" text-anchor="end" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.5" fill="{muted}">{status}</text>
 
-  <!-- Crisp 1:1 544x244 Preview Viewport -->
+  <!-- Crisp 1:1 544x244 Dual-Slide Preview Viewport -->
   <rect x="16" y="46" width="548" height="248" fill="{border}"/>
-  <image href="data:image/jpeg;base64,{img_b64}" x="18" y="48" width="544" height="244" preserveAspectRatio="xMidYMid slice"/>
+  <image href="data:image/jpeg;base64,{img1_b64}" x="18" y="48" width="544" height="244" preserveAspectRatio="xMidYMid slice"/>
+  <image class="slide2" href="data:image/jpeg;base64,{img2_b64}" x="18" y="48" width="544" height="244" preserveAspectRatio="xMidYMid slice"/>
 
-  <!-- Card Title, Subtitle & Pixel Stack Tags -->
+  <!-- Card Title, Subtitle, Pixel Stack Tags & 2-Slide Dots -->
   <text x="16" y="320" font-family="{SANS_FONT}" font-size="19.5" font-weight="700" fill="{ink}">{title}</text>
   <text x="16" y="343" font-family="{SANS_FONT}" font-size="13" font-weight="500" fill="{muted}">{desc}</text>
 {chr(10).join(tag_elems)}
+  <rect class="dot1" x="546" y="367" width="7" height="7" fill="{accent}"/>
+  <rect class="dot2" x="557" y="367" width="7" height="7" fill="{accent}"/>
 </svg>
 '''
 
@@ -348,7 +396,9 @@ def render_stack_rpg_svg(theme: str) -> str:
         slot_elems.append(f'  <rect x="{sx + 2}" y="{sy + 2}" width="{sw - 4}" height="34" fill="{slot_hdr}"/>')
         slot_elems.append(f'  <rect x="{sx + 2}" y="{sy + 36}" width="{sw - 4}" height="2" fill="{border}"/>')
         slot_elems.append(f'  <rect x="{sx + 4}" y="{sy + 4}" width="6" height="30" fill="{scol}"/>')
-        slot_elems.extend(merge_row_rects(slot["sprite"], sx + 18, sy + 9, 2, cmap, "  "))
+        slot_elems.append(f'  <g class="slot-ico slot-ico-{idx}">')
+        slot_elems.extend(merge_row_rects(slot["sprite"], sx + 18, sy + 9, 2, cmap, "    "))
+        slot_elems.append("  </g>")
         slot_elems.append(
             f'  <text x="{sx + 46}" y="{sy + 24}" font-family="{MONO_FONT}" font-size="12" font-weight="700" letter-spacing="0.7">'
             f'<tspan fill="{scol}">{slot["num"]}</tspan>'
@@ -357,6 +407,8 @@ def render_stack_rpg_svg(theme: str) -> str:
         )
         slot_elems.append(f'  <rect x="{sx + sw - 54}" y="{sy + 14}" width="38" height="10" fill="{scol}" opacity="0.22"/>')
         slot_elems.append(f'  <rect x="{sx + sw - 54}" y="{sy + 14}" width="28" height="10" fill="{scol}"/>')
+        slot_elems.append(f'  <rect class="xp-a" x="{sx + sw - 26}" y="{sy + 14}" width="5" height="10" fill="{scol}"/>')
+        slot_elems.append(f'  <rect class="xp-b" x="{sx + sw - 21}" y="{sy + 14}" width="5" height="10" fill="{scol}"/>')
 
         for r_i, item_row in enumerate(slot["rows"]):
             px = sx + 18
@@ -375,10 +427,24 @@ def render_stack_rpg_svg(theme: str) -> str:
                 px += int(round(iw)) + 10
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" width="100%" shape-rendering="crispEdges" role="img" aria-label="Core Stack RPG Equipment Loadout">
+  <defs>
+    <style>
+      .stack-dot {{ animation: stackPulse 1.4s steps(1) infinite; }}
+      .slot-ico-0 {{ animation: slotBob 2.6s steps(2) 0s infinite; }}
+      .slot-ico-1 {{ animation: slotBob 2.6s steps(2) 0.6s infinite; }}
+      .slot-ico-2 {{ animation: slotBob 2.6s steps(2) 1.2s infinite; }}
+      .slot-ico-3 {{ animation: slotBob 2.6s steps(2) 1.8s infinite; }}
+      .xp-a {{ animation: xpTick 2.4s steps(4) infinite; }}
+      .xp-b {{ animation: xpTick 2.4s steps(4) 0.6s infinite; }}
+      @keyframes stackPulse {{ 0%, 54% {{ opacity: 1; }} 55%, 100% {{ opacity: 0.25; }} }}
+      @keyframes slotBob {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-1px); }} }}
+      @keyframes xpTick {{ 0%, 40% {{ opacity: 0.95; }} 41%, 100% {{ opacity: 0.18; }} }}
+    </style>
+  </defs>
 {pixel_frame(2, 2, 1196, 378, 4, 2, bg, border, bevel)}
   <rect x="4" y="4" width="1192" height="38" fill="{header_bg}"/>
   <rect x="4" y="42" width="1192" height="2" fill="{border}"/>
-  <rect x="16" y="16" width="10" height="10" fill="{c_terra}"/>
+  <rect class="stack-dot" x="16" y="16" width="10" height="10" fill="{c_terra}"/>
   <text x="36" y="27" font-family="{MONO_FONT}" font-size="12" font-weight="700" letter-spacing="0.9" fill="{ink}">EQUIPMENT // CORE STACK</text>
   <text x="1182" y="27" text-anchor="end" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="{muted}">CLASS: AI ENGINEER · SAIGON</text>
 {chr(10).join(slot_elems)}
@@ -510,13 +576,163 @@ def render_cafe_button(label: str, sub: str, bg: str, hi: str, sh: str, icon: li
 '''
 
 
+def render_footer_svg(theme: str) -> str:
+    is_dark = theme == "dark"
+    sky_bg = "#131722" if is_dark else "#f4dec0"
+    sky_band = "#1b2232" if is_dark else "#f7c78a"
+    horizon_glow = "#2c2427" if is_dark else "#e89c62"
+    border = "#4a3c34" if is_dark else "#5c4d42"
+    bevel = "#332924" if is_dark else "#ffffff"
+    sea_deep = "#14273d" if is_dark else "#234a6b"
+    sea_mid = "#1e3c59" if is_dark else "#32648c"
+    sea_crest = "#6f9fc4" if is_dark else "#bfe0f2"
+    sea_crest2 = "#3b668a" if is_dark else "#6da3c7"
+    island_col = "#1a202c" if is_dark else "#8c694a"
+    ink = "#faf3e8" if is_dark else "#1e1815"
+    muted = "#b0a496" if is_dark else "#5c4d42"
+    accent = "#e06c3a" if is_dark else "#c85424"
+    amber = "#f4b860" if is_dark else "#b57618"
+
+    celestial = (
+        f'<rect x="1116" y="16" width="14" height="14" fill="#f7e2a8"/>'
+        f'<rect x="1122" y="18" width="10" height="10" fill="{sky_bg}"/>'
+        if is_dark
+        else '<rect x="1086" y="54" width="32" height="22" fill="#f0894a"/>'
+             '<rect x="1092" y="48" width="20" height="28" fill="#f6b562"/>'
+    )
+    stars = ""
+    if is_dark:
+        star_pts = [
+            (284, 18, "star-a"), (360, 28, "star-b"), (448, 16, "star-a"),
+            (536, 30, "star-b"), (694, 18, "star-a"), (790, 26, "star-b"),
+            (896, 16, "star-a"), (984, 30, "star-b"), (1052, 20, "star-a"),
+        ]
+        stars = "\n  ".join(
+            f'<rect class="f-{cls}" x="{sx}" y="{sy}" width="3" height="3" fill="#f7e8c8"/>'
+            for sx, sy, cls in star_pts
+        )
+
+    wave_segs_a = " ".join(
+        f'<rect x="{wx}" y="78" width="22" height="4" fill="{sea_crest}"/>'
+        for wx in range(14, 1180, 48)
+    )
+    wave_segs_b = " ".join(
+        f'<rect x="{wx}" y="94" width="26" height="4" fill="{sea_crest2}"/>'
+        for wx in range(32, 1180, 52)
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 126" width="100%" shape-rendering="crispEdges" role="img" aria-label="One Piece Grand Line Pixel Ocean Footer">
+  <defs>
+    <clipPath id="footer-clip">
+      <rect x="4" y="4" width="1192" height="118"/>
+    </clipPath>
+    <style>
+      .f-star-a {{ animation: fTwinkle 2.4s steps(2) infinite; }}
+      .f-star-b {{ animation: fTwinkle 3.2s steps(2) 1.0s infinite; }}
+      .wave-a {{ animation: waveSlideA 3.6s steps(4) infinite; }}
+      .wave-b {{ animation: waveSlideB 4.4s steps(4) infinite; }}
+      .ship-bob {{ animation: shipBob 2.8s steps(4) infinite; }}
+      .gull-a {{ animation: gullGlide 22s steps(18) infinite; }}
+      .gull-b {{ animation: gullGlide 28s steps(18) 9s infinite; }}
+      @keyframes fTwinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.95; }} }}
+      @keyframes waveSlideA {{
+        0%, 100% {{ transform: translate(0px, 0px); }}
+        50% {{ transform: translate(-6px, 1px); }}
+      }}
+      @keyframes waveSlideB {{
+        0%, 100% {{ transform: translate(0px, 0px); }}
+        50% {{ transform: translate(6px, -1px); }}
+      }}
+      @keyframes shipBob {{
+        0%, 100% {{ transform: translateY(0px); }}
+        25% {{ transform: translateY(-2px); }}
+        50% {{ transform: translateY(0px); }}
+        75% {{ transform: translateY(2px); }}
+      }}
+      @keyframes gullGlide {{
+        0% {{ transform: translateX(-80px); opacity: 0; }}
+        10%, 90% {{ opacity: 0.85; }}
+        100% {{ transform: translateX(460px); opacity: 0; }}
+      }}
+    </style>
+  </defs>
+{pixel_frame(2, 2, 1196, 122, 4, 2, sky_bg, border, bevel)}
+  <g clip-path="url(#footer-clip)">
+    <rect x="4" y="4" width="1192" height="74" fill="{sky_bg}"/>
+    <rect x="4" y="44" width="1192" height="20" fill="{sky_band}"/>
+    <rect x="4" y="64" width="1192" height="14" fill="{horizon_glow}"/>
+    {celestial}
+    {stars}
+
+    <!-- Distant Islands -->
+    <polygon points="940,78 968,54 994,64 1020,50 1052,78" fill="{island_col}"/>
+    <polygon points="220,78 242,60 264,78" fill="{island_col}"/>
+
+    <!-- Gliding Pixel Seagulls -->
+    <g class="gull-a">
+      <rect x="430" y="24" width="5" height="2" fill="{ink}"/>
+      <rect x="435" y="26" width="4" height="2" fill="{ink}"/>
+      <rect x="439" y="24" width="5" height="2" fill="{ink}"/>
+    </g>
+    <g class="gull-b">
+      <rect x="520" y="34" width="4" height="2" fill="{ink}"/>
+      <rect x="524" y="36" width="4" height="2" fill="{ink}"/>
+      <rect x="528" y="34" width="4" height="2" fill="{ink}"/>
+    </g>
+
+    <!-- Ocean Water -->
+    <rect x="4" y="78" width="1192" height="44" fill="{sea_deep}"/>
+    <rect x="4" y="78" width="1192" height="16" fill="{sea_mid}"/>
+
+    <!-- Pixel Pirate Ship (Thousand Sunny Homage) -->
+    <g class="ship-bob">
+      <!-- Masts & Pennant -->
+      <rect x="614" y="20" width="4" height="46" fill="#4a2e1b"/>
+      <rect x="594" y="30" width="3" height="36" fill="#4a2e1b"/>
+      <rect x="618" y="20" width="10" height="5" fill="{accent}"/>
+      <!-- Mainsail + Straw Hat Jolly Roger -->
+      <rect x="602" y="28" width="28" height="28" fill="#f7efe2"/>
+      <rect x="602" y="28" width="28" height="2" fill="#d8cbb8"/>
+      <rect x="610" y="35" width="12" height="4" fill="#e8b054"/>
+      <rect x="607" y="39" width="18" height="3" fill="{accent}"/>
+      <rect x="611" y="42" width="10" height="8" fill="#1e1815"/>
+      <rect x="613" y="44" width="2" height="2" fill="#f7efe2"/>
+      <rect x="617" y="44" width="2" height="2" fill="#f7efe2"/>
+      <!-- Fore Jib Sail -->
+      <rect x="586" y="36" width="12" height="20" fill="#efe3cf"/>
+      <!-- Hull & Cabin -->
+      <rect x="626" y="56" width="16" height="10" fill="#b86b3a"/>
+      <rect x="630" y="58" width="5" height="4" fill="#f7d894"/>
+      <rect x="576" y="64" width="68" height="10" fill="#8f4c27"/>
+      <rect x="582" y="74" width="56" height="6" fill="#5e3018"/>
+      <rect x="570" y="62" width="8" height="4" fill="#f4b860"/>
+      <rect x="574" y="66" width="70" height="2" fill="#f4b860"/>
+    </g>
+
+    <!-- Animated Wave Crests -->
+    <g class="wave-a">{wave_segs_a}</g>
+    <g class="wave-b">{wave_segs_b}</g>
+
+    <!-- Sign-Off & Coordinates -->
+    <rect x="16" y="16" width="8" height="38" fill="{accent}"/>
+    <text x="34" y="31" font-family="{MONO_FONT}" font-size="13" font-weight="700" letter-spacing="1.0" fill="{ink}">SAIGON · BUILT BY PHAN CAO HUY</text>
+    <text x="34" y="50" font-family="{MONO_FONT}" font-size="11" font-weight="600" letter-spacing="0.6" fill="{muted}">GRAND LINE LOG POSE · ONE PIECE FAN · COFFEE &amp; CODE</text>
+    <rect x="920" y="96" width="262" height="18" fill="{sky_bg}" opacity="0.72"/>
+    <text x="1174" y="109" text-anchor="end" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="{amber}">10.82°N 106.62°E · PIXEL V11</text>
+  </g>
+</svg>
+'''
+
+
 def main() -> None:
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
     for proj in PROJECTS:
         assert proj["image"].exists(), f"Missing image source: {proj['image']}"
-        img_b64 = encode_preview_jpeg(proj["image"], 544, 244, mode=proj["fit"])
+        assert proj["image2"].exists(), f"Missing second slide source: {proj['image2']}"
+        img1_b64 = encode_preview_jpeg(proj["image"], 544, 244, mode=proj["fit"])
+        img2_b64 = encode_preview_jpeg(proj["image2"], 544, 244, mode=proj["fit2"])
         for theme in ("dark", "light"):
-            svg_str = render_project_card(proj, theme, img_b64)
+            svg_str = render_project_card(proj, theme, img1_b64, img2_b64)
             ET.fromstring(svg_str)
             out = CARDS_DIR / f"card-{proj['slug']}-{theme}.svg"
             out.write_text(svg_str, encoding="utf-8", newline="\n")
@@ -528,6 +744,13 @@ def main() -> None:
         out = ASSETS_DIR / f"stack-{theme}.svg"
         out.write_text(stack_svg, encoding="utf-8", newline="\n")
         print(f"[stack] {out.name}: {out.stat().st_size:,} bytes")
+
+    for theme in ("dark", "light"):
+        footer_svg = render_footer_svg(theme)
+        ET.fromstring(footer_svg)
+        out = ASSETS_DIR / f"footer-{theme}.svg"
+        out.write_text(footer_svg, encoding="utf-8", newline="\n")
+        print(f"[footer] {out.name}: {out.stat().st_size:,} bytes")
 
     headers = [
         ("hdr-featured", "FEATURED WORK — RESEARCH & BUILDS", 418, SPRITE_LLM),

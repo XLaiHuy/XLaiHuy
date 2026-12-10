@@ -218,3 +218,12 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
 <p align="center">
   <sub>Grab a drink &amp; optionally write a short note in the issue body → submit → GitHub Actions updates the chalkboard &amp; counter in ~15s.</sub>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+    <img src="./assets/footer-dark.svg" alt="One Piece Grand Line Pixel Ocean Footer" width="100%" />
+  </picture>
+</p>
+

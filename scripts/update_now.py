@@ -58,8 +58,6 @@ SCENE_META = {
         "file": "saigon-morning.jpg",
         "steam_x": 596,
         "steam_y": 420,
-        "cursor_x": 644,
-        "cursor_y": 379,
         "spire_x": 748,
         "spire_y": 11,
         "bitexco_x": 918,
@@ -73,8 +71,6 @@ SCENE_META = {
         "file": "saigon-sunset.jpg",
         "steam_x": 611,
         "steam_y": 417,
-        "cursor_x": 706,
-        "cursor_y": 388,
         "spire_x": 1045,
         "spire_y": 8,
         "bitexco_x": 838,
@@ -88,8 +84,6 @@ SCENE_META = {
         "file": "saigon-night-clear.jpg",
         "steam_x": 1054,
         "steam_y": 462,
-        "cursor_x": 938,
-        "cursor_y": 384,
         "spire_x": 672,
         "spire_y": 98,
         "bitexco_x": 942,
@@ -103,8 +97,6 @@ SCENE_META = {
         "file": "saigon-night.jpg",
         "steam_x": 1031,
         "steam_y": 452,
-        "cursor_x": 886,
-        "cursor_y": 430,
         "spire_x": 664,
         "spire_y": 120,
         "bitexco_x": 936,
@@ -697,7 +689,7 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
     if wind >= 10.0:
         layers.append('''    <g>
       <rect class="leaf-a" x="980" y="310" width="5" height="3" fill="#7fa676"/>
-      <rect class="leaf-b" x="840" y="370" width="4" height="3" fill="#a6c79e"/>''')
+      <rect class="leaf-b" x="860" y="245" width="4" height="3" fill="#a6c79e"/>''')
         if wind >= 18.0:
             layers.append('      <rect class="leaf-a" x="1090" y="250" width="5" height="3" fill="#7fa676"/>')
         layers.append("    </g>")
@@ -757,13 +749,11 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
             f'    <circle class="lamp-warm" cx="{lx}" cy="{ly}" r="68" fill="url(#lamp-halo)" opacity="0.62"/>'
         )
 
-    # Laptop terminal cursor + phin steam + tower beacons
+    # Phin coffee steam + tower beacons
     sx, sy = meta["steam_x"], meta["steam_y"]
-    cx_lap, cy_lap = meta["cursor_x"], meta["cursor_y"]
     sp_x, sp_y = meta["spire_x"], meta["spire_y"]
     bx_x, bx_y = meta["bitexco_x"], meta["bitexco_y"]
-    layers.append(f'''    <rect class="term-cursor" x="{cx_lap}" y="{cy_lap}" width="4" height="6" fill="#9ee38d"/>
-    <g>
+    layers.append(f'''    <g>
       <rect class="steam-a" x="{sx - 5}" y="{sy}" width="4" height="4" fill="#f5efe4"/>
       <rect class="steam-a" x="{sx + 1}" y="{sy - 6}" width="4" height="4" fill="#e8ddd0"/>
       <rect class="steam-b" x="{sx + 3}" y="{sy - 3}" width="4" height="4" fill="#f5efe4"/>
@@ -846,35 +836,35 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
     </linearGradient>
     <style>
       .dot-pulse {{ animation: stepPulse 1.4s steps(1) infinite; }}
-      .cursor-blink, .term-cursor {{ animation: stepPulse 1.1s steps(1) infinite; }}
+      .cursor-blink {{ animation: stepPulse 1.1s steps(1) infinite; }}
       .beacon-blink {{ animation: stepBeacon 1.8s steps(1) infinite; }}
       .steam-a {{ animation: steamUp 3.2s steps(6) infinite; }}
       .steam-b {{ animation: steamUp 3.2s steps(6) 1.0s infinite; }}
       .steam-c {{ animation: steamUp 3.2s steps(6) 2.1s infinite; }}
-      .sun-pulse {{ animation: sunBreath 6s ease-in-out infinite; }}
-      .ray-a {{ animation: rayShimmer 7s ease-in-out infinite; }}
-      .ray-b {{ animation: rayShimmer 8.5s ease-in-out 2s infinite; }}
-      .cloud-a {{ animation: cloudDrift {cloud_dur}s linear infinite; }}
-      .cloud-b {{ animation: cloudDrift {cloud_dur * 1.25:.1f}s linear infinite reverse; }}
-      .cloud-c {{ animation: cloudDrift {cloud_dur * 0.85:.1f}s linear 3s infinite; }}
-      .wind-a {{ animation: windSweep {wind_dur}s linear infinite; }}
-      .wind-b {{ animation: windSweep {wind_dur * 1.35:.2f}s linear 1.4s infinite; }}
-      .leaf-a {{ animation: leafBlow {wind_dur * 1.6:.2f}s linear infinite; }}
-      .leaf-b {{ animation: leafBlow {wind_dur * 1.9:.2f}s linear 1.8s infinite; }}
-      .birds {{ animation: birdGlide 24s linear infinite; }}
-      .lamp-warm {{ animation: lampGlow 4.5s ease-in-out infinite; }}
+      .sun-pulse {{ animation: sunBreath 6s steps(2) infinite; }}
+      .ray-a {{ animation: rayShimmer 6s steps(3) infinite; }}
+      .ray-b {{ animation: rayShimmer 7.5s steps(3) 2s infinite; }}
+      .cloud-a {{ animation: cloudDrift {cloud_dur}s steps(24) infinite; }}
+      .cloud-b {{ animation: cloudDrift {cloud_dur * 1.25:.1f}s steps(24) infinite reverse; }}
+      .cloud-c {{ animation: cloudDrift {cloud_dur * 0.85:.1f}s steps(24) 3s infinite; }}
+      .wind-a {{ animation: windSweep {wind_dur}s steps(14) infinite; }}
+      .wind-b {{ animation: windSweep {wind_dur * 1.35:.2f}s steps(14) 1.4s infinite; }}
+      .leaf-a {{ animation: leafBlow {wind_dur * 1.6:.2f}s steps(18) infinite; }}
+      .leaf-b {{ animation: leafBlow {wind_dur * 1.9:.2f}s steps(18) 1.8s infinite; }}
+      .birds {{ animation: birdGlide 24s steps(24) infinite; }}
+      .lamp-warm {{ animation: lampGlow 4.5s steps(2) infinite; }}
       .star-a {{ animation: twinkleSoft 2.4s steps(2) infinite; }}
       .star-b {{ animation: twinkleSoft 3.1s steps(2) 1.1s infinite; }}
       .star-c {{ animation: twinkleSoft 2.7s steps(2) 0.5s infinite; }}
-      .shoot-star {{ animation: starShoot 11s linear infinite; }}
+      .shoot-star {{ animation: starShoot 11s steps(24) infinite; }}
       .win-a {{ animation: winBlink 3.4s steps(2) infinite; }}
       .win-b {{ animation: winBlink 4.2s steps(2) 1.4s infinite; }}
-      .r1 {{ animation: rainA 1.05s linear infinite; }}
-      .r2 {{ animation: rainB 1.25s linear infinite; }}
-      .r3 {{ animation: rainC 0.90s linear infinite; }}
+      .r1 {{ animation: rainA 1.05s steps(8) infinite; }}
+      .r2 {{ animation: rainB 1.25s steps(8) infinite; }}
+      .r3 {{ animation: rainC 0.90s steps(8) infinite; }}
       .sp-a {{ animation: splashPop 0.9s steps(3) infinite; }}
       .sp-b {{ animation: splashPop 1.1s steps(3) 0.45s infinite; }}
-      .storm-flash {{ opacity: 0; animation: stormFlash 8.5s linear infinite; }}
+      .storm-flash {{ opacity: 0; animation: stormFlash 8.5s steps(2) infinite; }}
       .storm-bolt {{ opacity: 0; animation: stormBolt 8.5s steps(1) infinite; }}
       @keyframes stepPulse {{
         0%, 54% {{ opacity: 1; }}
@@ -1081,11 +1071,14 @@ def render_now_svg(
         ("04", "OFF KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Coffee", BALL_10),
     ]
 
+    sprite_classes = ["now-wx", "now-lap", "now-spark", "now-ball"]
     col_elems = []
     for idx, (num, label, value, sub, sprite) in enumerate(cols):
         cx = idx * 300
         tx = cx + 22
-        col_elems.extend(merge_row_rects(sprite, tx, 15, 2, sprite_cmap, "    "))
+        col_elems.append(f'    <g class="{sprite_classes[idx]}">')
+        col_elems.extend(merge_row_rects(sprite, tx, 15, 2, sprite_cmap, "      "))
+        col_elems.append("    </g>")
         col_elems.append(
             f'    <text x="{tx + 28}" y="29" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.6">'
             f'<tspan fill="{accent}">{num}</tspan>'
@@ -1096,6 +1089,30 @@ def render_now_svg(
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 118" width="100%" shape-rendering="crispEdges" role="img" aria-label="Life and Now Pixel Ledger">
+  <defs>
+    <style>
+      .now-wx {{ animation: nowBob 2.8s steps(2) infinite; }}
+      .now-lap {{ animation: nowBlink 2.2s steps(1) infinite; }}
+      .now-spark {{ animation: nowSpark 2.4s steps(2) infinite; }}
+      .now-ball {{ animation: nowBounce 2.6s steps(2) 0.6s infinite; }}
+      @keyframes nowBob {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-1px); }}
+      }}
+      @keyframes nowBlink {{
+        0%, 62% {{ opacity: 1; }}
+        63%, 100% {{ opacity: 0.62; }}
+      }}
+      @keyframes nowSpark {{
+        0%, 100% {{ opacity: 1; transform: translateY(0px); }}
+        50% {{ opacity: 0.55; transform: translateY(-1px); }}
+      }}
+      @keyframes nowBounce {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-2px); }}
+      }}
+    </style>
+  </defs>
 {pixel_frame(2, 2, 1196, 114, 4, 2, bg, border, bevel)}
   <rect x="4" y="4" width="1192" height="36" fill="{header_bg}"/>
   <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
