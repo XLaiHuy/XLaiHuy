@@ -56,55 +56,75 @@ FONT_5X7 = {
 SCENE_META = {
     "morning": {
         "file": "saigon-morning.jpg",
-        "steam_x": 596,
-        "steam_y": 420,
-        "spire_x": 748,
-        "spire_y": 11,
-        "bitexco_x": 918,
-        "bitexco_y": 62,
+        "steam_x": 1028,
+        "steam_y": 332,
+        "spire_x": 938,
+        "spire_y": 63,
+        "bitexco_x": 1106,
+        "bitexco_y": 124,
         "lamp": None,
         "scrim_op_start": "0.86",
-        "scrim_op_mid": "0.68",
-        "scrim_op_tail": "0.24",
+        "scrim_op_mid": "0.62",
+        "scrim_op_tail": "0.18",
+        "boxes": {
+            "landmark": (902, 60, 74, 158),
+            "jetson": (590, 444, 196, 102),
+            "coffee": (990, 336, 76, 128),
+        },
     },
     "sunset": {
         "file": "saigon-sunset.jpg",
-        "steam_x": 611,
-        "steam_y": 417,
-        "spire_x": 1045,
-        "spire_y": 8,
-        "bitexco_x": 838,
-        "bitexco_y": 68,
+        "steam_x": 1036,
+        "steam_y": 334,
+        "spire_x": 662,
+        "spire_y": 22,
+        "bitexco_x": 948,
+        "bitexco_y": 90,
         "lamp": None,
         "scrim_op_start": "0.84",
-        "scrim_op_mid": "0.64",
-        "scrim_op_tail": "0.20",
+        "scrim_op_mid": "0.60",
+        "scrim_op_tail": "0.16",
+        "boxes": {
+            "landmark": (624, 48, 84, 162),
+            "jetson": (686, 412, 184, 106),
+            "coffee": (1006, 338, 66, 112),
+        },
     },
     "night_clear": {
         "file": "saigon-night-clear.jpg",
-        "steam_x": 1054,
-        "steam_y": 462,
-        "spire_x": 672,
-        "spire_y": 98,
-        "bitexco_x": 942,
-        "bitexco_y": 146,
-        "lamp": (866, 272),
-        "scrim_op_start": "0.74",
-        "scrim_op_mid": "0.48",
+        "steam_x": 668,
+        "steam_y": 348,
+        "spire_x": 854,
+        "spire_y": 44,
+        "bitexco_x": 1082,
+        "bitexco_y": 98,
+        "lamp": (678, 250),
+        "scrim_op_start": "0.78",
+        "scrim_op_mid": "0.52",
         "scrim_op_tail": "0.12",
+        "boxes": {
+            "landmark": (814, 44, 82, 174),
+            "jetson": (774, 410, 192, 104),
+            "coffee": (636, 352, 62, 106),
+        },
     },
     "night_rain": {
         "file": "saigon-night.jpg",
-        "steam_x": 1031,
-        "steam_y": 452,
-        "spire_x": 664,
-        "spire_y": 120,
-        "bitexco_x": 936,
-        "bitexco_y": 152,
-        "lamp": (808, 354),
-        "scrim_op_start": "0.76",
-        "scrim_op_mid": "0.52",
+        "steam_x": 1140,
+        "steam_y": 368,
+        "spire_x": 618,
+        "spire_y": 44,
+        "bitexco_x": 876,
+        "bitexco_y": 116,
+        "lamp": (750, 290),
+        "scrim_op_start": "0.80",
+        "scrim_op_mid": "0.54",
         "scrim_op_tail": "0.14",
+        "boxes": {
+            "landmark": (586, 72, 78, 152),
+            "jetson": (716, 442, 178, 96),
+            "coffee": (1106, 386, 68, 114),
+        },
     },
 }
 
@@ -574,47 +594,32 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
     elif is_night and cloud_tier == "overcast" and not is_rain:
         layers.append('    <rect x="4" y="4" width="1192" height="604" fill="#101520" opacity="0.34"/>')
 
-    # 2. Night Moon, Stars & Shooting Star (ONLY when dry & not overcast)
+    # 2. Night Stars & Shooting Star framed cleanly inside the right glass window (ONLY when dry & not overcast)
     if is_night and (not is_rain) and (not is_fog) and cloud_tier != "overcast":
-        # Crescent moon framed cleanly in open dark midnight sky below eaves (x=520..565, y=82..118)
-        moon_cmap = {"Y": "#fff4d2"}
-        layers.append('    <g opacity="0.94">')
-        layers.append('      <circle cx="534" cy="100" r="36" fill="url(#lamp-halo)" opacity="0.45"/>')
-        layers.extend(merge_row_rects(MOON_CRESCENT_14, 520, 86, 2, moon_cmap, "      "))
-        layers.append("    </g>")
-
         star_pool = [
-            (516, 42, "star-a", "#fff6d8"),
-            (538, 94, "star-b", "#dce8f8"),
-            (618, 46, "star-c", "#f7d894"),
-            (640, 82, "star-a", "#ffffff"),
-            (684, 34, "star-b", "#dce8f8"),
-            (718, 66, "star-c", "#f7d894"),
-            (768, 44, "star-a", "#ffffff"),
-            (812, 86, "star-b", "#fff6d8"),
-            (846, 52, "star-c", "#dce8f8"),
-            (902, 74, "star-a", "#f7d894"),
-            (994, 134, "star-b", "#ffffff"),
-            (1036, 162, "star-c", "#fff6d8"),
-            (1082, 140, "star-a", "#dce8f8"),
-            (1132, 168, "star-b", "#f7d894"),
-            (1158, 128, "star-c", "#ffffff"),
-            (504, 132, "star-b", "#dce8f8"),
-            (552, 146, "star-c", "#f7d894"),
-            (614, 138, "star-a", "#ffffff"),
-            (736, 118, "star-b", "#fff6d8"),
-            (798, 136, "star-c", "#dce8f8"),
-            (876, 112, "star-a", "#f7d894"),
-            (1062, 192, "star-b", "#ffffff"),
+            (748, 38, "star-a", "#fff6d8"),
+            (784, 72, "star-b", "#dce8f8"),
+            (818, 46, "star-c", "#f7d894"),
+            (922, 42, "star-a", "#ffffff"),
+            (958, 86, "star-b", "#fff6d8"),
+            (994, 52, "star-c", "#dce8f8"),
+            (1036, 74, "star-a", "#f7d894"),
+            (1082, 40, "star-b", "#ffffff"),
+            (1132, 68, "star-c", "#fff6d8"),
+            (1158, 118, "star-a", "#dce8f8"),
+            (766, 118, "star-b", "#fff6d8"),
+            (936, 114, "star-c", "#dce8f8"),
         ]
-        n_stars = len(star_pool) if cloud_tier == "clear" else 9
+        n_stars = len(star_pool) if cloud_tier == "clear" else 6
         layers.append("    <g>")
         for sx, sy, cls, scol in star_pool[:n_stars]:
             layers.append(f'      <rect class="{cls}" x="{sx}" y="{sy}" width="3" height="3" fill="{scol}"/>')
         if cloud_tier == "clear":
-            # Periodic diagonal pixel shooting star in upper-right clear sky pocket
+            # GPU-composited shooting star streak inside right window sky
             layers.append(
-                '      <path class="shoot-star" d="M 652 38 L 538 118" fill="none" stroke="#fff7d6" stroke-width="2.5" stroke-dasharray="18 220" stroke-linecap="square"/>'
+                '      <g class="shoot-star">\n'
+                '        <line x1="1080" y1="32" x2="1052" y2="44" stroke="#fff7d6" stroke-width="2" stroke-linecap="round"/>\n'
+                '      </g>'
             )
         layers.append("    </g>")
 
@@ -677,50 +682,57 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
             layers.append("      </g>")
         layers.append("    </g>")
 
-    # 5. Wind-Speed-Driven Anime Wind Streaks & Fluttering Balcony Leaves
+    # 5. Wind-Speed-Driven GPU Wind Streaks & Fluttering Balcony Leaves (zero stroke-dashoffset)
     if wind >= 6.0:
-        wind_stroke = "#dce6f2" if (is_night or is_rain) else "#fffdf8"
-        layers.append(f'    <g fill="none" stroke="{wind_stroke}" stroke-linecap="square">')
-        layers.append('      <path class="wind-a" d="M 1180 210 Q 920 198 640 218" stroke-width="1.8" stroke-dasharray="36 220" opacity="0.34"/>')
-        layers.append('      <path class="wind-b" d="M 1160 286 Q 890 274 560 296" stroke-width="1.5" stroke-dasharray="28 240" opacity="0.28"/>')
+        wind_col = "#dce6f2" if (is_night or is_rain) else "#fffdf8"
+        layers.append('    <g>')
+        layers.append(f'      <rect class="wind-a" x="1140" y="198" width="44" height="2" rx="1" fill="{wind_col}" opacity="0.34"/>')
+        layers.append(f'      <rect class="wind-b" x="1120" y="274" width="34" height="1.5" rx="1" fill="{wind_col}" opacity="0.28"/>')
         if wind >= 14.0:
-            layers.append('      <path class="wind-a" d="M 1180 148 Q 950 138 690 156" stroke-width="1.6" stroke-dasharray="42 200" opacity="0.32"/>')
+            layers.append(f'      <rect class="wind-a" x="1150" y="142" width="50" height="1.8" rx="1" fill="{wind_col}" opacity="0.30"/>')
         layers.append("    </g>")
     if wind >= 10.0:
         layers.append('''    <g>
-      <rect class="leaf-a" x="980" y="310" width="5" height="3" fill="#7fa676"/>
-      <rect class="leaf-b" x="860" y="245" width="4" height="3" fill="#a6c79e"/>''')
+      <rect class="leaf-a" x="1080" y="210" width="5" height="3" fill="#7fa676"/>
+      <rect class="leaf-b" x="960" y="175" width="4" height="3" fill="#a6c79e"/>''')
         if wind >= 18.0:
-            layers.append('      <rect class="leaf-a" x="1090" y="250" width="5" height="3" fill="#7fa676"/>')
+            layers.append('      <rect class="leaf-a" x="1130" y="158" width="5" height="3" fill="#7fa676"/>')
         layers.append("    </g>")
 
-    # 6. Rain Streaks, Railing Splashes & Distant Lightning (WMO storm)
+    # 6. 3-Layer Seamless GPU Parallax Rain (60fps translate3d) & Distant Lightning
     if is_rain:
-        tilt = min(22, max(10, round(10 + wind * 0.4)))
-        drops = [
-            (46, -40, 14, 0.30, "r1"),
-            (108, 80, 18, 0.36, "r2"),
-            (172, 10, 12, 0.26, "r3"),
-            (244, 150, 16, 0.34, "r1"),
-            (318, 40, 14, 0.28, "r2"),
-            (392, 190, 18, 0.32, "r3"),
-            (470, 20, 14, 0.30, "r1"),
-            (548, 120, 16, 0.28, "r2"),
-            (626, 50, 14, 0.26, "r3"),
-            (704, 160, 16, 0.30, "r1"),
-            (782, 30, 12, 0.28, "r2"),
-            (860, 110, 16, 0.26, "r3"),
-            (938, 70, 14, 0.28, "r1"),
-            (1018, 130, 18, 0.30, "r2"),
-            (1096, 35, 14, 0.26, "r3"),
-        ]
-        rain_rects = "\n".join(
-            f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
-            for dx, dy, dh, op, cls in drops
-        )
-        layers.append(f'    <g transform="rotate({tilt} 600 306)">\n{rain_rects}\n    </g>')
-        # Railing & desk edge water splashes
-        splashes = [(422, 488, "sp-a"), (584, 514, "sp-b"), (724, 536, "sp-a"), (916, 518, "sp-b"), (1048, 524, "sp-a")]
+        tilt = min(20, max(10, round(10 + wind * 0.35)))
+        rain_specs = {
+            "rain-far": [
+                (80, 40, 14, 1.4, 0.22), (170, 210, 12, 1.4, 0.20), (260, 110, 15, 1.4, 0.24),
+                (350, 340, 13, 1.4, 0.20), (440, 75, 14, 1.4, 0.22), (530, 270, 12, 1.4, 0.20),
+                (620, 155, 15, 1.4, 0.24), (710, 410, 13, 1.4, 0.22), (800, 95, 14, 1.4, 0.20),
+                (890, 310, 12, 1.4, 0.24), (980, 185, 15, 1.4, 0.22), (1070, 460, 14, 1.4, 0.20),
+                (1150, 125, 13, 1.4, 0.22), (1220, 370, 15, 1.4, 0.20),
+            ],
+            "rain-mid": [
+                (110, 90, 18, 1.8, 0.32), (215, 290, 20, 1.8, 0.34), (320, 50, 17, 1.8, 0.30),
+                (425, 420, 19, 1.8, 0.32), (535, 175, 18, 1.8, 0.34), (640, 360, 20, 1.8, 0.30),
+                (745, 120, 17, 1.8, 0.34), (850, 480, 19, 1.8, 0.32), (955, 230, 18, 1.8, 0.34),
+                (1060, 65, 20, 1.8, 0.30), (1165, 340, 17, 1.8, 0.32), (1245, 200, 19, 1.8, 0.30),
+            ],
+            "rain-near": [
+                (150, 140, 24, 2.2, 0.44), (295, 390, 26, 2.2, 0.46), (455, 190, 22, 2.2, 0.42),
+                (605, 510, 25, 2.2, 0.45), (760, 260, 24, 2.2, 0.46), (915, 80, 26, 2.2, 0.44),
+                (1045, 430, 23, 2.2, 0.46), (1185, 275, 25, 2.2, 0.44),
+            ],
+        }
+        rain_groups = []
+        for cls, items in rain_specs.items():
+            tile = []
+            for dx, dy, dh, dw, op in items:
+                tile.append(f'        <rect x="{dx}" y="{dy}" width="{dw}" height="{dh}" rx="0.8" fill="#dce6f2" opacity="{op}"/>')
+                tile.append(f'        <rect x="{dx}" y="{dy - 620}" width="{dw}" height="{dh}" rx="0.8" fill="#dce6f2" opacity="{op}"/>')
+            rain_groups.append(f'      <g class="{cls}">\n' + "\n".join(tile) + "\n      </g>")
+        layers.append(f'    <g transform="rotate({tilt} 600 306)">\n' + "\n".join(rain_groups) + "\n    </g>")
+
+        # Subtle desk/sill water splashes
+        splashes = [(584, 514, "sp-a"), (724, 536, "sp-b"), (916, 518, "sp-a"), (1048, 524, "sp-b")]
         layers.append("    <g>")
         for spx, spy, cls in splashes:
             layers.append(f'      <rect class="{cls}" x="{spx}" y="{spy}" width="4" height="3" fill="#dce6f2"/>')
@@ -762,6 +774,33 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
     </g>
     <rect class="beacon-blink" x="{sp_x}" y="{sp_y}" width="3" height="3" fill="#ff5a36"/>
     <rect class="beacon-blink" x="{bx_x}" y="{bx_y}" width="3" height="3" fill="#ff5a36"/>''')
+
+    # 8. Tactical Computer Vision HUD Overlay (3 clean corner-bracket boxes + 60fps scanline)
+    boxes = meta.get("boxes", {})
+    hud_specs = [
+        ("landmark", "LANDMARK_81 0.99", "#f4b860"),
+        ("jetson", "JETSON_ORIN 30FPS", "#4ade80"),
+        ("coffee", "PHIN_BREW 0.98", "#67e8f9"),
+    ]
+    hud_elems = ['    <rect class="cv-scan" x="500" y="-12" width="690" height="3" fill="url(#scan-grad)"/>']
+    for key, lbl, col in hud_specs:
+        if key not in boxes:
+            continue
+        bx, by, bw, bh = boxes[key]
+        ck = 10
+        tw = len(lbl) * 6 + 10
+        hud_elems.append(
+            f'    <g opacity="0.88">\n'
+            f'      <path d="M {bx} {by + ck} L {bx} {by} L {bx + ck} {by} '
+            f'M {bx + bw - ck} {by} L {bx + bw} {by} L {bx + bw} {by + ck} '
+            f'M {bx} {by + bh - ck} L {bx} {by + bh} L {bx + ck} {by + bh} '
+            f'M {bx + bw - ck} {by + bh} L {bx + bw} {by + bh} L {bx + bw} {by + bh - ck}" '
+            f'fill="none" stroke="{col}" stroke-width="1.6"/>\n'
+            f'      <rect x="{bx}" y="{max(8, by - 14)}" width="{tw}" height="13" fill="#120d0b" opacity="0.82"/>\n'
+            f'      <text x="{bx + 5}" y="{max(18, by - 4)}" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{col}">{lbl}</text>\n'
+            f'    </g>'
+        )
+    layers.append("\n".join(hud_elems))
 
     return layers
 
@@ -806,11 +845,17 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
     live_line = html.escape(f"SAIGON · {weather_text} · {wind_int}km/h · {time_str}")
     atmosphere_svg = "\n".join(build_sky_atmosphere(sky, meta))
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="100%" shape-rendering="crispEdges" role="img" aria-label="Phan Cao Huy — Saigon Rooftop Hi-Bit Panorama">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="100%" role="img" aria-label="Phan Cao Huy — Saigon AI Engineer's Lab">
   <defs>
     <clipPath id="hero-clip">
       <rect x="4" y="4" width="1192" height="604"/>
     </clipPath>
+    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#67e8f9" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#4ade80" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="sun-bloom" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.95"/>
       <stop offset="35%" stop-color="#ffe098" stop-opacity="0.48"/>
@@ -838,33 +883,34 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
       .dot-pulse {{ animation: stepPulse 1.4s steps(1) infinite; }}
       .cursor-blink {{ animation: stepPulse 1.1s steps(1) infinite; }}
       .beacon-blink {{ animation: stepBeacon 1.8s steps(1) infinite; }}
-      .steam-a {{ animation: steamUp 3.2s steps(6) infinite; }}
-      .steam-b {{ animation: steamUp 3.2s steps(6) 1.0s infinite; }}
-      .steam-c {{ animation: steamUp 3.2s steps(6) 2.1s infinite; }}
-      .sun-pulse {{ animation: sunBreath 6s steps(2) infinite; }}
-      .ray-a {{ animation: rayShimmer 6s steps(3) infinite; }}
-      .ray-b {{ animation: rayShimmer 7.5s steps(3) 2s infinite; }}
-      .cloud-a {{ animation: cloudDrift {cloud_dur}s steps(24) infinite; }}
-      .cloud-b {{ animation: cloudDrift {cloud_dur * 1.25:.1f}s steps(24) infinite reverse; }}
-      .cloud-c {{ animation: cloudDrift {cloud_dur * 0.85:.1f}s steps(24) 3s infinite; }}
-      .wind-a {{ animation: windSweep {wind_dur}s steps(14) infinite; }}
-      .wind-b {{ animation: windSweep {wind_dur * 1.35:.2f}s steps(14) 1.4s infinite; }}
-      .leaf-a {{ animation: leafBlow {wind_dur * 1.6:.2f}s steps(18) infinite; }}
-      .leaf-b {{ animation: leafBlow {wind_dur * 1.9:.2f}s steps(18) 1.8s infinite; }}
-      .birds {{ animation: birdGlide 24s steps(24) infinite; }}
-      .lamp-warm {{ animation: lampGlow 4.5s steps(2) infinite; }}
-      .star-a {{ animation: twinkleSoft 2.4s steps(2) infinite; }}
-      .star-b {{ animation: twinkleSoft 3.1s steps(2) 1.1s infinite; }}
-      .star-c {{ animation: twinkleSoft 2.7s steps(2) 0.5s infinite; }}
-      .shoot-star {{ animation: starShoot 11s steps(24) infinite; }}
-      .win-a {{ animation: winBlink 3.4s steps(2) infinite; }}
-      .win-b {{ animation: winBlink 4.2s steps(2) 1.4s infinite; }}
-      .r1 {{ animation: rainA 1.05s steps(8) infinite; }}
-      .r2 {{ animation: rainB 1.25s steps(8) infinite; }}
-      .r3 {{ animation: rainC 0.90s steps(8) infinite; }}
-      .sp-a {{ animation: splashPop 0.9s steps(3) infinite; }}
-      .sp-b {{ animation: splashPop 1.1s steps(3) 0.45s infinite; }}
-      .storm-flash {{ opacity: 0; animation: stormFlash 8.5s steps(2) infinite; }}
+      .steam-a {{ animation: steamUp 3.2s linear infinite; }}
+      .steam-b {{ animation: steamUp 3.2s linear 1.0s infinite; }}
+      .steam-c {{ animation: steamUp 3.2s linear 2.1s infinite; }}
+      .sun-pulse {{ animation: sunBreath 6s ease-in-out infinite; transform-origin: center; }}
+      .ray-a {{ animation: rayShimmer 6.5s ease-in-out infinite; }}
+      .ray-b {{ animation: rayShimmer 8s ease-in-out 2s infinite; }}
+      .cloud-a {{ animation: cloudDrift {cloud_dur}s ease-in-out infinite; }}
+      .cloud-b {{ animation: cloudDrift {cloud_dur * 1.25:.1f}s ease-in-out infinite reverse; }}
+      .cloud-c {{ animation: cloudDrift {cloud_dur * 0.85:.1f}s ease-in-out 3s infinite; }}
+      .wind-a {{ animation: windSweep {wind_dur}s linear infinite; }}
+      .wind-b {{ animation: windSweep {wind_dur * 1.35:.2f}s linear 1.4s infinite; }}
+      .leaf-a {{ animation: leafBlow {wind_dur * 1.6:.2f}s linear infinite; }}
+      .leaf-b {{ animation: leafBlow {wind_dur * 1.9:.2f}s linear 1.8s infinite; }}
+      .birds {{ animation: birdGlide 24s linear infinite; }}
+      .lamp-warm {{ animation: lampGlow 4.5s ease-in-out infinite; }}
+      .star-a {{ animation: twinkleSoft 2.4s ease-in-out infinite; }}
+      .star-b {{ animation: twinkleSoft 3.1s ease-in-out 1.1s infinite; }}
+      .star-c {{ animation: twinkleSoft 2.7s ease-in-out 0.5s infinite; }}
+      .shoot-star {{ animation: starShoot 10s linear infinite; }}
+      .win-a {{ animation: winBlink 3.4s ease-in-out infinite; }}
+      .win-b {{ animation: winBlink 4.2s ease-in-out 1.4s infinite; }}
+      .rain-far {{ animation: rainTile 1.55s linear infinite; will-change: transform; }}
+      .rain-mid {{ animation: rainTile 1.02s linear infinite; will-change: transform; }}
+      .rain-near {{ animation: rainTile 0.68s linear infinite; will-change: transform; }}
+      .cv-scan {{ animation: scanSweep 7.5s linear infinite; will-change: transform; }}
+      .sp-a {{ animation: splashPop 0.9s ease-out infinite; }}
+      .sp-b {{ animation: splashPop 1.1s ease-out 0.45s infinite; }}
+      .storm-flash {{ opacity: 0; animation: stormFlash 8.5s ease-in-out infinite; }}
       .storm-bolt {{ opacity: 0; animation: stormBolt 8.5s steps(1) infinite; }}
       @keyframes stepPulse {{
         0%, 54% {{ opacity: 1; }}
@@ -875,42 +921,44 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
         31%, 100% {{ opacity: 0.1; }}
       }}
       @keyframes steamUp {{
-        0% {{ transform: translateY(0px); opacity: 0; }}
+        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
         25% {{ opacity: 0.68; }}
         75% {{ opacity: 0.35; }}
-        100% {{ transform: translateY(-28px); opacity: 0; }}
+        100% {{ transform: translate3d(0, -28px, 0); opacity: 0; }}
       }}
       @keyframes sunBreath {{
-        0%, 100% {{ transform: scale(1); }}
-        50% {{ transform: scale(1.03); }}
+        0%, 100% {{ opacity: 0.65; }}
+        50% {{ opacity: 0.92; }}
       }}
       @keyframes rayShimmer {{
         0%, 100% {{ opacity: 0.72; }}
         50% {{ opacity: 1; }}
       }}
       @keyframes cloudDrift {{
-        0% {{ transform: translateX(-28px); }}
-        50% {{ transform: translateX(36px); }}
-        100% {{ transform: translateX(-28px); }}
+        0% {{ transform: translate3d(-28px, 0, 0); }}
+        50% {{ transform: translate3d(36px, 0, 0); }}
+        100% {{ transform: translate3d(-28px, 0, 0); }}
       }}
       @keyframes windSweep {{
-        from {{ stroke-dashoffset: 0; }}
-        to {{ stroke-dashoffset: 260; }}
+        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
+        18% {{ opacity: 0.36; }}
+        82% {{ opacity: 0.28; }}
+        100% {{ transform: translate3d(-440px, 14px, 0); opacity: 0; }}
       }}
       @keyframes leafBlow {{
-        0% {{ transform: translate(0px, 0px); opacity: 0; }}
+        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
         15% {{ opacity: 0.85; }}
         85% {{ opacity: 0.75; }}
-        100% {{ transform: translate(-240px, 46px); opacity: 0; }}
+        100% {{ transform: translate3d(-260px, 46px, 0); opacity: 0; }}
       }}
       @keyframes birdGlide {{
-        0% {{ transform: translate(-40px, 6px); opacity: 0; }}
+        0% {{ transform: translate3d(-40px, 6px, 0); opacity: 0; }}
         12% {{ opacity: 0.85; }}
         88% {{ opacity: 0.75; }}
-        100% {{ transform: translate(190px, -18px); opacity: 0; }}
+        100% {{ transform: translate3d(190px, -18px, 0); opacity: 0; }}
       }}
       @keyframes lampGlow {{
-        0%, 100% {{ opacity: 0.88; }}
+        0%, 100% {{ opacity: 0.86; }}
         50% {{ opacity: 1; }}
       }}
       @keyframes twinkleSoft {{
@@ -918,30 +966,28 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
         50% {{ opacity: 0.98; }}
       }}
       @keyframes starShoot {{
-        0%, 78% {{ stroke-dashoffset: 18; opacity: 0; }}
-        80% {{ opacity: 0.95; }}
-        88% {{ stroke-dashoffset: -140; opacity: 0; }}
+        0%, 78% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
+        81% {{ opacity: 0.95; }}
+        91% {{ transform: translate3d(-230px, 95px, 0); opacity: 0; }}
         100% {{ opacity: 0; }}
       }}
       @keyframes winBlink {{
-        0%, 60% {{ opacity: 0.88; }}
-        61%, 100% {{ opacity: 0.22; }}
+        0%, 100% {{ opacity: 0.88; }}
+        50% {{ opacity: 0.28; }}
       }}
-      @keyframes rainA {{
-        0% {{ transform: translateY(-60px); }}
-        100% {{ transform: translateY(420px); }}
+      @keyframes rainTile {{
+        from {{ transform: translate3d(0, 0, 0); }}
+        to {{ transform: translate3d(0, 620px, 0); }}
       }}
-      @keyframes rainB {{
-        0% {{ transform: translateY(-100px); }}
-        100% {{ transform: translateY(390px); }}
-      }}
-      @keyframes rainC {{
-        0% {{ transform: translateY(-40px); }}
-        100% {{ transform: translateY(440px); }}
+      @keyframes scanSweep {{
+        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
+        10% {{ opacity: 0.85; }}
+        90% {{ opacity: 0.85; }}
+        100% {{ transform: translate3d(0, 610px, 0); opacity: 0; }}
       }}
       @keyframes splashPop {{
-        0%, 100% {{ transform: translateY(0px); opacity: 0.2; }}
-        45% {{ transform: translateY(-5px); opacity: 0.85; }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); opacity: 0.2; }}
+        45% {{ transform: translate3d(0, -5px, 0); opacity: 0.85; }}
       }}
       @keyframes stormFlash {{
         0%, 72%, 78%, 100% {{ opacity: 0; }}
@@ -1091,25 +1137,25 @@ def render_now_svg(
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 118" width="100%" shape-rendering="crispEdges" role="img" aria-label="Life and Now Pixel Ledger">
   <defs>
     <style>
-      .now-wx {{ animation: nowBob 2.8s steps(2) infinite; }}
-      .now-lap {{ animation: nowBlink 2.2s steps(1) infinite; }}
-      .now-spark {{ animation: nowSpark 2.4s steps(2) infinite; }}
-      .now-ball {{ animation: nowBounce 2.6s steps(2) 0.6s infinite; }}
+      .now-wx {{ animation: nowBob 2.8s ease-in-out infinite; }}
+      .now-lap {{ animation: nowBlink 2.2s ease-in-out infinite; }}
+      .now-spark {{ animation: nowSpark 2.4s ease-in-out infinite; }}
+      .now-ball {{ animation: nowBounce 2.6s ease-in-out 0.6s infinite; }}
       @keyframes nowBob {{
-        0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-1px); }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(0, -1.5px, 0); }}
       }}
       @keyframes nowBlink {{
-        0%, 62% {{ opacity: 1; }}
-        63%, 100% {{ opacity: 0.62; }}
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.62; }}
       }}
       @keyframes nowSpark {{
-        0%, 100% {{ opacity: 1; transform: translateY(0px); }}
-        50% {{ opacity: 0.55; transform: translateY(-1px); }}
+        0%, 100% {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+        50% {{ opacity: 0.62; transform: translate3d(0, -1.5px, 0); }}
       }}
       @keyframes nowBounce {{
-        0%, 100% {{ transform: translateY(0px); }}
-        50% {{ transform: translateY(-2px); }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(0, -2px, 0); }}
       }}
     </style>
   </defs>

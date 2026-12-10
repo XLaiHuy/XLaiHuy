@@ -30,6 +30,22 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
 
 <p align="left">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hdr-ai-engine.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hdr-ai-engine-light.svg" />
+    <img src="./assets/hdr-ai-engine.svg" alt="AI Systems Engine — Live Architecture" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ai-pipeline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ai-pipeline-light.svg" />
+    <img src="./assets/ai-pipeline-dark.svg" alt="AI Systems Engine — 60fps Applied LLM, Vision & Edge Pipeline" width="100%" />
+  </picture>
+</p>
+
+<p align="left">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hdr-featured.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hdr-featured-light.svg" />
     <img src="./assets/hdr-featured.svg" alt="Featured Work — Research & Builds" width="100%" />
@@ -192,6 +208,10 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
   <sub>Pick a move → submit the pre-filled issue → GitHub Actions simulates the play, updates the scoreboard, comments &amp; closes it in ~15s.</sub>
 </p>
 
+<details>
+  <summary>▸ <b>Saigon Coffee &amp; Guestbook</b> — Grab a Cà Phê / Trà Đá &amp; Leave a Note</summary>
+  <br />
+
 <p align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hdr-guestbook.svg" />
@@ -218,6 +238,8 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
 <p align="center">
   <sub>Grab a drink &amp; optionally write a short note in the issue body → submit → GitHub Actions updates the chalkboard &amp; counter in ~15s.</sub>
 </p>
+
+</details>
 
 <p align="center">
   <picture>

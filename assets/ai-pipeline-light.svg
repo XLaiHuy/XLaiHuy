@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="100%" role="img" aria-label="AI Systems Engine — Live Architecture Pipeline">
+  <defs>
+    <clipPath id="bus-clip-0"><rect x="294" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="bus-clip-1"><rect x="590" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="bus-clip-2"><rect x="886" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="scope-clip"><rect x="22" y="168" width="380" height="42"/></clipPath>
+    <style>
+      .led-live { animation: ledPulse 1.4s steps(1) infinite; }
+      .pkt-a { animation: pktGlide 1.15s linear infinite; will-change: transform; }
+      .pkt-b { animation: pktGlide 1.55s linear 0.45s infinite; will-change: transform; }
+      .wave-sig1 { animation: waveScope 3.2s linear infinite; will-change: transform; }
+      .wave-sig2 { animation: waveScope 4.6s linear infinite reverse; will-change: transform; }
+      @keyframes ledPulse { 0%, 54% { opacity: 1; } 55%, 100% { opacity: 0.25; } }
+      @keyframes pktGlide {
+        0% { transform: translate3d(0, 0, 0); opacity: 0; }
+        15%, 85% { opacity: 1; }
+        100% { transform: translate3d(26px, 0, 0); opacity: 0; }
+      }
+      @keyframes waveScope {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-160px, 0, 0); }
+      }
+    </style>
+  </defs>
+  <polygon points="6,2 1194,2 1194,6 1198,6 1198,220 1194,220 1194,224 6,224 6,220 2,220 2,6 6,6" fill="#f5efe4"/>
+  <rect x="6" y="2" width="1188" height="2" fill="#5c4d42"/>
+  <rect x="6" y="222" width="1188" height="2" fill="#5c4d42"/>
+  <rect x="2" y="6" width="2" height="214" fill="#5c4d42"/>
+  <rect x="1196" y="6" width="2" height="214" fill="#5c4d42"/>
+  <rect x="4" y="4" width="2" height="2" fill="#5c4d42"/>
+  <rect x="1194" y="4" width="2" height="2" fill="#5c4d42"/>
+  <rect x="4" y="220" width="2" height="2" fill="#5c4d42"/>
+  <rect x="1194" y="220" width="2" height="2" fill="#5c4d42"/>
+  <rect x="6" y="4" width="1188" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="4" y="4" width="1192" height="34" fill="#ece3d3"/>
+  <rect x="4" y="38" width="1192" height="2" fill="#5c4d42"/>
+  <rect class="led-live" x="18" y="16" width="8" height="8" fill="#2d7a47"/>
+  <text x="34" y="25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#1e1815">AI SYSTEMS ENGINE // APPLIED LLM · VISION · EDGE PIPELINE</text>
+  <rect x="976" y="10" width="206" height="22" fill="#2d7a47" opacity="0.14"/>
+  <text x="1079" y="25" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#2d7a47">60FPS · INFERENCE READY</text>
+
+  <rect x="18" y="52" width="276" height="98" fill="#fbf7ef" stroke="#5c4d42" stroke-width="2"/>
+  <rect x="19" y="53" width="274" height="24" fill="#efe7d9"/>
+  <rect x="19" y="53" width="274" height="3" fill="#1d6d82"/>
+  <rect x="19" y="77" width="274" height="1.5" fill="#5c4d42"/>
+  <text x="28" y="69" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5"><tspan fill="#1d6d82">01</tspan><tspan dx="6" fill="#1e1815">INPUT &amp; EDGE</tspan></text>
+  <circle cx="32" cy="93" r="2.5" fill="#1d6d82"/>
+  <text x="42" y="97" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">20-Stream RTSP</text>
+  <circle cx="32" cy="112" r="2.5" fill="#1d6d82"/>
+  <text x="42" y="116" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">Multilingual Docs</text>
+  <circle cx="32" cy="131" r="2.5" fill="#1d6d82"/>
+  <text x="42" y="135" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">Live Audio / Cam</text>
+  <rect x="314" y="52" width="276" height="98" fill="#fbf7ef" stroke="#5c4d42" stroke-width="2"/>
+  <rect x="315" y="53" width="274" height="24" fill="#efe7d9"/>
+  <rect x="315" y="53" width="274" height="3" fill="#b57618"/>
+  <rect x="315" y="77" width="274" height="1.5" fill="#5c4d42"/>
+  <text x="324" y="69" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5"><tspan fill="#b57618">02</tspan><tspan dx="6" fill="#1e1815">PERCEPTION &amp; ROUTER</tspan></text>
+  <circle cx="328" cy="93" r="2.5" fill="#b57618"/>
+  <text x="338" y="97" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">ACD-CLIP++ · YOLOX</text>
+  <circle cx="328" cy="112" r="2.5" fill="#b57618"/>
+  <text x="338" y="116" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">Multi-LLM Pareto</text>
+  <circle cx="328" cy="131" r="2.5" fill="#b57618"/>
+  <text x="338" y="135" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">GIPS-DoRA Basis</text>
+  <rect x="610" y="52" width="276" height="98" fill="#fbf7ef" stroke="#5c4d42" stroke-width="2"/>
+  <rect x="611" y="53" width="274" height="24" fill="#efe7d9"/>
+  <rect x="611" y="53" width="274" height="3" fill="#2d7a47"/>
+  <rect x="611" y="77" width="274" height="1.5" fill="#5c4d42"/>
+  <text x="620" y="69" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5"><tspan fill="#2d7a47">03</tspan><tspan dx="6" fill="#1e1815">AGENT &amp; GROUNDING</tspan></text>
+  <circle cx="624" cy="93" r="2.5" fill="#2d7a47"/>
+  <text x="634" y="97" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">Hybrid Vector+BM25</text>
+  <circle cx="624" cy="112" r="2.5" fill="#2d7a47"/>
+  <text x="634" y="116" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">Verifier Critic</text>
+  <circle cx="624" cy="131" r="2.5" fill="#2d7a47"/>
+  <text x="634" y="135" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">ReAct &amp; MCP Tools</text>
+  <rect x="906" y="52" width="276" height="98" fill="#fbf7ef" stroke="#5c4d42" stroke-width="2"/>
+  <rect x="907" y="53" width="274" height="24" fill="#efe7d9"/>
+  <rect x="907" y="53" width="274" height="3" fill="#c85424"/>
+  <rect x="907" y="77" width="274" height="1.5" fill="#5c4d42"/>
+  <text x="916" y="69" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5"><tspan fill="#c85424">04</tspan><tspan dx="6" fill="#1e1815">SHIPPED RUNTIME</tspan></text>
+  <circle cx="920" cy="93" r="2.5" fill="#c85424"/>
+  <text x="930" y="97" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">4GB Jetson Orin</text>
+  <circle cx="920" cy="112" r="2.5" fill="#c85424"/>
+  <text x="930" y="116" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">WebGPU Edge PWA</text>
+  <circle cx="920" cy="131" r="2.5" fill="#c85424"/>
+  <text x="930" y="135" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#63584f">FastAPI · Next.js</text>
+  <line x1="294" y1="95" x2="314" y2="95" stroke="#5c4d42" stroke-width="2"/>
+  <line x1="294" y1="107" x2="314" y2="107" stroke="#5c4d42" stroke-width="2"/>
+  <rect class="pkt-a" x="288" y="92" width="10" height="6" rx="2" fill="#1d6d82"/>
+  <rect class="pkt-b" x="288" y="104" width="10" height="6" rx="2" fill="#b57618"/>
+  <line x1="590" y1="95" x2="610" y2="95" stroke="#5c4d42" stroke-width="2"/>
+  <line x1="590" y1="107" x2="610" y2="107" stroke="#5c4d42" stroke-width="2"/>
+  <rect class="pkt-a" x="584" y="92" width="10" height="6" rx="2" fill="#b57618"/>
+  <rect class="pkt-b" x="584" y="104" width="10" height="6" rx="2" fill="#2d7a47"/>
+  <line x1="886" y1="95" x2="906" y2="95" stroke="#5c4d42" stroke-width="2"/>
+  <line x1="886" y1="107" x2="906" y2="107" stroke="#5c4d42" stroke-width="2"/>
+  <rect class="pkt-a" x="880" y="92" width="10" height="6" rx="2" fill="#2d7a47"/>
+  <rect class="pkt-b" x="880" y="104" width="10" height="6" rx="2" fill="#c85424"/>
+
+  <!-- Bottom Live Telemetry Scope & Capabilities Strip -->
+  <rect x="18" y="164" width="1164" height="48" fill="#f0e7d8" stroke="#5c4d42" stroke-width="1.5"/>
+  <rect x="22" y="168" width="380" height="40" fill="#f5efe4" stroke="#5c4d42" stroke-width="1"/>
+  <g clip-path="url(#scope-clip)">
+    <g transform="translate(22 170)">
+      <path class="wave-sig1" d="M 0 18 Q 20 4 40 18 T 80 18 T 120 18 T 160 18 T 200 18 T 240 18 T 280 18 T 320 18 T 360 18 T 400 18 T 440 18 T 480 18 T 520 18 T 560 18 T 600 18 T 640 18" fill="none" stroke="#2d7a47" stroke-width="1.8" opacity="0.88"/>
+      <path class="wave-sig2" d="M 0 24 Q 30 34 60 24 T 120 24 T 180 24 T 240 24 T 300 24 T 360 24 T 420 24 T 480 24 T 540 24 T 600 24 T 660 24" fill="none" stroke="#1d6d82" stroke-width="1.4" opacity="0.72"/>
+    </g>
+  </g>
+  <text x="30" y="182" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#2d7a47">THROUGHPUT · LOSS CONVERGENCE</text>
+
+  <rect x="418" y="172" width="242" height="32" fill="#fbf7ef" stroke="#5c4d42" stroke-width="1.5"/>
+  <rect x="418" y="172" width="4" height="32" fill="#2d7a47"/>
+  <text x="432" y="192" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1e1815">EDGE: 4GB JETSON ORIN</text>
+
+  <rect x="674" y="172" width="250" height="32" fill="#fbf7ef" stroke="#5c4d42" stroke-width="1.5"/>
+  <rect x="674" y="172" width="4" height="32" fill="#b57618"/>
+  <text x="688" y="192" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1e1815">LLM: PARETO + SAFE RAG</text>
+
+  <rect x="938" y="172" width="232" height="32" fill="#fbf7ef" stroke="#5c4d42" stroke-width="1.5"/>
+  <rect x="938" y="172" width="4" height="32" fill="#1d6d82"/>
+  <text x="952" y="192" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1e1815">VISION: ZERO-SHOT CLIP</text>
+</svg>

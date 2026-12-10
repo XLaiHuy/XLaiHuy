@@ -1,35 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 126" width="100%" shape-rendering="crispEdges" role="img" aria-label="One Piece Grand Line Pixel Ocean Footer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 126" width="100%" role="img" aria-label="One Piece Grand Line Pixel Ocean Footer">
   <defs>
     <clipPath id="footer-clip">
       <rect x="4" y="4" width="1192" height="118"/>
     </clipPath>
     <style>
-      .f-star-a { animation: fTwinkle 2.4s steps(2) infinite; }
-      .f-star-b { animation: fTwinkle 3.2s steps(2) 1.0s infinite; }
-      .wave-a { animation: waveSlideA 3.6s steps(4) infinite; }
-      .wave-b { animation: waveSlideB 4.4s steps(4) infinite; }
-      .ship-bob { animation: shipBob 2.8s steps(4) infinite; }
-      .gull-a { animation: gullGlide 22s steps(18) infinite; }
-      .gull-b { animation: gullGlide 28s steps(18) 9s infinite; }
+      .f-star-a { animation: fTwinkle 2.4s ease-in-out infinite; }
+      .f-star-b { animation: fTwinkle 3.2s ease-in-out 1.0s infinite; }
+      .wave-a { animation: waveSlideA 3.6s ease-in-out infinite; will-change: transform; }
+      .wave-b { animation: waveSlideB 4.4s ease-in-out infinite; will-change: transform; }
+      .ship-bob { animation: shipBob 2.8s ease-in-out infinite; will-change: transform; }
+      .gull-a { animation: gullGlide 22s linear infinite; will-change: transform; }
+      .gull-b { animation: gullGlide 28s linear 9s infinite; will-change: transform; }
       @keyframes fTwinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
       @keyframes waveSlideA {
-        0%, 100% { transform: translate(0px, 0px); }
-        50% { transform: translate(-6px, 1px); }
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(-8px, 1px, 0); }
       }
       @keyframes waveSlideB {
-        0%, 100% { transform: translate(0px, 0px); }
-        50% { transform: translate(6px, -1px); }
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(8px, -1px, 0); }
       }
       @keyframes shipBob {
-        0%, 100% { transform: translateY(0px); }
-        25% { transform: translateY(-2px); }
-        50% { transform: translateY(0px); }
-        75% { transform: translateY(2px); }
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -3px, 0); }
       }
       @keyframes gullGlide {
-        0% { transform: translateX(-80px); opacity: 0; }
+        0% { transform: translate3d(-80px, 0, 0); opacity: 0; }
         10%, 90% { opacity: 0.85; }
-        100% { transform: translateX(460px); opacity: 0; }
+        100% { transform: translate3d(460px, -6px, 0); opacity: 0; }
       }
     </style>
   </defs>
@@ -43,7 +41,7 @@
   <rect x="4" y="120" width="2" height="2" fill="#4a3c34"/>
   <rect x="1194" y="120" width="2" height="2" fill="#4a3c34"/>
   <rect x="6" y="4" width="1188" height="2" fill="#332924" opacity="0.5"/>
-  <g clip-path="url(#footer-clip)">
+  <g clip-path="url(#footer-clip)" shape-rendering="crispEdges">
     <rect x="4" y="4" width="1192" height="74" fill="#131722"/>
     <rect x="4" y="44" width="1192" height="20" fill="#1b2232"/>
     <rect x="4" y="64" width="1192" height="14" fill="#2c2427"/>

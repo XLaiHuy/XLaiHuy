@@ -334,7 +334,7 @@ def render_wave_svg(theme: str, series: list) -> str:
 
     badge_text = html.escape(f"{total_16w} CONTRIBUTIONS · PEAK {raw_max}/WK · LIVE SKYLINE")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" shape-rendering="crispEdges" role="img" aria-label="Saigon Commit City — 16-Week Live Skyline">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Saigon Commit City — 16-Week Live Skyline">
   <defs>
     <clipPath id="city-clip">
       <rect x="4" y="42" width="1192" height="256"/>
@@ -342,38 +342,38 @@ def render_wave_svg(theme: str, series: list) -> str:
     <style>
       .cursor-blink {{ animation: stepBlink 1.2s steps(1) infinite; }}
       .beacon-blink {{ animation: stepBlink 1.7s steps(1) infinite; }}
-      .tw1 {{ animation: twinkle 2.4s steps(1) infinite; }}
-      .tw2 {{ animation: twinkle 3.1s steps(1) 0.8s infinite; }}
-      .tw3 {{ animation: twinkle 2.8s steps(1) 1.5s infinite; }}
-      .sh1 {{ animation: rippleA 2.6s steps(2) infinite; }}
-      .sh2 {{ animation: rippleB 3.0s steps(2) 0.9s infinite; }}
-      .car-r1 {{ animation: glideRight 11s steps(36) infinite; }}
-      .car-r2 {{ animation: glideRight 15s steps(36) 4.5s infinite; }}
-      .car-l1 {{ animation: glideLeft 13s steps(36) infinite; }}
-      .car-l2 {{ animation: glideLeft 17s steps(36) 6s infinite; }}
+      .tw1 {{ animation: twinkle 2.4s ease-in-out infinite; }}
+      .tw2 {{ animation: twinkle 3.1s ease-in-out 0.8s infinite; }}
+      .tw3 {{ animation: twinkle 2.8s ease-in-out 1.5s infinite; }}
+      .sh1 {{ animation: rippleA 2.8s ease-in-out infinite; will-change: transform; }}
+      .sh2 {{ animation: rippleB 3.2s ease-in-out 0.9s infinite; will-change: transform; }}
+      .car-r1 {{ animation: glideRight 10s linear infinite; will-change: transform; }}
+      .car-r2 {{ animation: glideRight 14s linear 4.5s infinite; will-change: transform; }}
+      .car-l1 {{ animation: glideLeft 12s linear infinite; will-change: transform; }}
+      .car-l2 {{ animation: glideLeft 16s linear 6s infinite; will-change: transform; }}
       @keyframes stepBlink {{
         0%, 52% {{ opacity: 1; }}
         53%, 100% {{ opacity: 0.15; }}
       }}
       @keyframes twinkle {{
-        0%, 64% {{ opacity: 0.9; }}
-        65%, 100% {{ opacity: 0.25; }}
+        0%, 100% {{ opacity: 0.9; }}
+        50% {{ opacity: 0.25; }}
       }}
       @keyframes rippleA {{
-        0%, 100% {{ transform: translateX(0px); }}
-        50% {{ transform: translateX(2px); opacity: 0.72; }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(3px, 0, 0); opacity: 0.72; }}
       }}
       @keyframes rippleB {{
-        0%, 100% {{ transform: translateX(0px); }}
-        50% {{ transform: translateX(-2px); opacity: 0.65; }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(-3px, 0, 0); opacity: 0.65; }}
       }}
       @keyframes glideRight {{
-        0% {{ transform: translateX(-20px); }}
-        100% {{ transform: translateX(1220px); }}
+        0% {{ transform: translate3d(-20px, 0, 0); }}
+        100% {{ transform: translate3d(1220px, 0, 0); }}
       }}
       @keyframes glideLeft {{
-        0% {{ transform: translateX(1220px); }}
-        100% {{ transform: translateX(-20px); }}
+        0% {{ transform: translate3d(1220px, 0, 0); }}
+        100% {{ transform: translate3d(-20px, 0, 0); }}
       }}
     </style>
   </defs>

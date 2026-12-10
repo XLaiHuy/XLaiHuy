@@ -576,6 +576,127 @@ def render_cafe_button(label: str, sub: str, bg: str, hi: str, sh: str, icon: li
 '''
 
 
+def render_ai_pipeline_svg(theme: str) -> str:
+    is_dark = theme == "dark"
+    bg = "#141110" if is_dark else "#f5efe4"
+    header_bg = "#1e1917" if is_dark else "#ece3d3"
+    node_bg = "#1a1513" if is_dark else "#fbf7ef"
+    node_hdr = "#241d1a" if is_dark else "#efe7d9"
+    sub_bg = "#100d0c" if is_dark else "#f0e7d8"
+    border = "#4a3c34" if is_dark else "#5c4d42"
+    bevel = "#332924" if is_dark else "#ffffff"
+    ink = "#f5efe4" if is_dark else "#1e1815"
+    muted = "#b0a496" if is_dark else "#63584f"
+
+    c_em = "#4ade80" if is_dark else "#2d7a47"
+    c_cyan = "#67e8f9" if is_dark else "#1d6d82"
+    c_amber = "#f4b860" if is_dark else "#b57618"
+    c_terra = "#e06c3a" if is_dark else "#c85424"
+
+    stages = [
+        ("01", "INPUT & EDGE", c_cyan, ["20-Stream RTSP", "Multilingual Docs", "Live Audio / Cam"]),
+        ("02", "PERCEPTION & ROUTER", c_amber, ["ACD-CLIP++ · YOLOX", "Multi-LLM Pareto", "GIPS-DoRA Basis"]),
+        ("03", "AGENT & GROUNDING", c_em, ["Hybrid Vector+BM25", "Verifier Critic", "ReAct & MCP Tools"]),
+        ("04", "SHIPPED RUNTIME", c_terra, ["4GB Jetson Orin", "WebGPU Edge PWA", "FastAPI · Next.js"]),
+    ]
+
+    xs = [18, 314, 610, 906]
+    nw, nh = 276, 98
+    node_elems = []
+    for idx, (num, title, col, lines) in enumerate(stages):
+        nx = xs[idx]
+        ny = 52
+        node_elems.append(f'  <rect x="{nx}" y="{ny}" width="{nw}" height="{nh}" fill="{node_bg}" stroke="{border}" stroke-width="2"/>')
+        node_elems.append(f'  <rect x="{nx + 1}" y="{ny + 1}" width="{nw - 2}" height="24" fill="{node_hdr}"/>')
+        node_elems.append(f'  <rect x="{nx + 1}" y="{ny + 1}" width="{nw - 2}" height="3" fill="{col}"/>')
+        node_elems.append(f'  <rect x="{nx + 1}" y="{ny + 25}" width="{nw - 2}" height="1.5" fill="{border}"/>')
+        node_elems.append(
+            f'  <text x="{nx + 10}" y="{ny + 17}" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.5">'
+            f'<tspan fill="{col}">{num}</tspan><tspan dx="6" fill="{ink}">{html.escape(title)}</tspan></text>'
+        )
+        for li, ltxt in enumerate(lines):
+            node_elems.append(
+                f'  <circle cx="{nx + 14}" cy="{ny + 41 + li * 19}" r="2.5" fill="{col}"/>\n'
+                f'  <text x="{nx + 24}" y="{ny + 45 + li * 19}" font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{muted}">{html.escape(ltxt)}</text>'
+            )
+
+    buses = []
+    for b_idx in range(3):
+        bx1 = xs[b_idx] + nw
+        bx2 = xs[b_idx + 1]
+        by = 101
+        col1 = [c_cyan, c_amber, c_em][b_idx]
+        col2 = [c_amber, c_em, c_terra][b_idx]
+        buses.append(f'  <line x1="{bx1}" y1="{by - 6}" x2="{bx2}" y2="{by - 6}" stroke="{border}" stroke-width="2"/>')
+        buses.append(f'  <line x1="{bx1}" y1="{by + 6}" x2="{bx2}" y2="{by + 6}" stroke="{border}" stroke-width="2"/>')
+        buses.append(f'  <rect class="pkt-a" x="{bx1 - 6}" y="{by - 9}" width="10" height="6" rx="2" fill="{col1}"/>')
+        buses.append(f'  <rect class="pkt-b" x="{bx1 - 6}" y="{by + 3}" width="10" height="6" rx="2" fill="{col2}"/>')
+
+    # Double-width seamless periodic oscilloscope curves (translate3d(-240px, 0, 0), zero stroke-dashoffset)
+    wave1 = "M 0 18 Q 20 4 40 18 T 80 18 T 120 18 T 160 18 T 200 18 T 240 18 T 280 18 T 320 18 T 360 18 T 400 18 T 440 18 T 480 18 T 520 18 T 560 18 T 600 18 T 640 18"
+    wave2 = "M 0 24 Q 30 34 60 24 T 120 24 T 180 24 T 240 24 T 300 24 T 360 24 T 420 24 T 480 24 T 540 24 T 600 24 T 660 24"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="100%" role="img" aria-label="AI Systems Engine — Live Architecture Pipeline">
+  <defs>
+    <clipPath id="bus-clip-0"><rect x="294" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="bus-clip-1"><rect x="590" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="bus-clip-2"><rect x="886" y="86" width="20" height="30"/></clipPath>
+    <clipPath id="scope-clip"><rect x="22" y="168" width="380" height="42"/></clipPath>
+    <style>
+      .led-live {{ animation: ledPulse 1.4s steps(1) infinite; }}
+      .pkt-a {{ animation: pktGlide 1.15s linear infinite; will-change: transform; }}
+      .pkt-b {{ animation: pktGlide 1.55s linear 0.45s infinite; will-change: transform; }}
+      .wave-sig1 {{ animation: waveScope 3.2s linear infinite; will-change: transform; }}
+      .wave-sig2 {{ animation: waveScope 4.6s linear infinite reverse; will-change: transform; }}
+      @keyframes ledPulse {{ 0%, 54% {{ opacity: 1; }} 55%, 100% {{ opacity: 0.25; }} }}
+      @keyframes pktGlide {{
+        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
+        15%, 85% {{ opacity: 1; }}
+        100% {{ transform: translate3d(26px, 0, 0); opacity: 0; }}
+      }}
+      @keyframes waveScope {{
+        from {{ transform: translate3d(0, 0, 0); }}
+        to {{ transform: translate3d(-160px, 0, 0); }}
+      }}
+    </style>
+  </defs>
+{pixel_frame(2, 2, 1196, 222, 4, 2, bg, border, bevel)}
+  <rect x="4" y="4" width="1192" height="34" fill="{header_bg}"/>
+  <rect x="4" y="38" width="1192" height="2" fill="{border}"/>
+  <rect class="led-live" x="18" y="16" width="8" height="8" fill="{c_em}"/>
+  <text x="34" y="25" font-family="{MONO_FONT}" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="{ink}">AI SYSTEMS ENGINE // APPLIED LLM · VISION · EDGE PIPELINE</text>
+  <rect x="976" y="10" width="206" height="22" fill="{c_em}" opacity="0.14"/>
+  <text x="1079" y="25" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="{c_em}">60FPS · INFERENCE READY</text>
+
+{chr(10).join(node_elems)}
+{chr(10).join(buses)}
+
+  <!-- Bottom Live Telemetry Scope & Capabilities Strip -->
+  <rect x="18" y="164" width="1164" height="48" fill="{sub_bg}" stroke="{border}" stroke-width="1.5"/>
+  <rect x="22" y="168" width="380" height="40" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <g clip-path="url(#scope-clip)">
+    <g transform="translate(22 170)">
+      <path class="wave-sig1" d="{wave1}" fill="none" stroke="{c_em}" stroke-width="1.8" opacity="0.88"/>
+      <path class="wave-sig2" d="{wave2}" fill="none" stroke="{c_cyan}" stroke-width="1.4" opacity="0.72"/>
+    </g>
+  </g>
+  <text x="30" y="182" font-family="{MONO_FONT}" font-size="9.5" font-weight="700" fill="{c_em}">THROUGHPUT · LOSS CONVERGENCE</text>
+
+  <rect x="418" y="172" width="242" height="32" fill="{node_bg}" stroke="{border}" stroke-width="1.5"/>
+  <rect x="418" y="172" width="4" height="32" fill="{c_em}"/>
+  <text x="432" y="192" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{ink}">EDGE: 4GB JETSON ORIN</text>
+
+  <rect x="674" y="172" width="250" height="32" fill="{node_bg}" stroke="{border}" stroke-width="1.5"/>
+  <rect x="674" y="172" width="4" height="32" fill="{c_amber}"/>
+  <text x="688" y="192" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{ink}">LLM: PARETO + SAFE RAG</text>
+
+  <rect x="938" y="172" width="232" height="32" fill="{node_bg}" stroke="{border}" stroke-width="1.5"/>
+  <rect x="938" y="172" width="4" height="32" fill="{c_cyan}"/>
+  <text x="952" y="192" font-family="{MONO_FONT}" font-size="11" font-weight="700" fill="{ink}">VISION: ZERO-SHOT CLIP</text>
+</svg>
+'''
+
+
 def render_footer_svg(theme: str) -> str:
     is_dark = theme == "dark"
     sky_bg = "#131722" if is_dark else "#f4dec0"
@@ -621,43 +742,41 @@ def render_footer_svg(theme: str) -> str:
         for wx in range(32, 1180, 52)
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 126" width="100%" shape-rendering="crispEdges" role="img" aria-label="One Piece Grand Line Pixel Ocean Footer">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 126" width="100%" role="img" aria-label="One Piece Grand Line Pixel Ocean Footer">
   <defs>
     <clipPath id="footer-clip">
       <rect x="4" y="4" width="1192" height="118"/>
     </clipPath>
     <style>
-      .f-star-a {{ animation: fTwinkle 2.4s steps(2) infinite; }}
-      .f-star-b {{ animation: fTwinkle 3.2s steps(2) 1.0s infinite; }}
-      .wave-a {{ animation: waveSlideA 3.6s steps(4) infinite; }}
-      .wave-b {{ animation: waveSlideB 4.4s steps(4) infinite; }}
-      .ship-bob {{ animation: shipBob 2.8s steps(4) infinite; }}
-      .gull-a {{ animation: gullGlide 22s steps(18) infinite; }}
-      .gull-b {{ animation: gullGlide 28s steps(18) 9s infinite; }}
+      .f-star-a {{ animation: fTwinkle 2.4s ease-in-out infinite; }}
+      .f-star-b {{ animation: fTwinkle 3.2s ease-in-out 1.0s infinite; }}
+      .wave-a {{ animation: waveSlideA 3.6s ease-in-out infinite; will-change: transform; }}
+      .wave-b {{ animation: waveSlideB 4.4s ease-in-out infinite; will-change: transform; }}
+      .ship-bob {{ animation: shipBob 2.8s ease-in-out infinite; will-change: transform; }}
+      .gull-a {{ animation: gullGlide 22s linear infinite; will-change: transform; }}
+      .gull-b {{ animation: gullGlide 28s linear 9s infinite; will-change: transform; }}
       @keyframes fTwinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.95; }} }}
       @keyframes waveSlideA {{
-        0%, 100% {{ transform: translate(0px, 0px); }}
-        50% {{ transform: translate(-6px, 1px); }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(-8px, 1px, 0); }}
       }}
       @keyframes waveSlideB {{
-        0%, 100% {{ transform: translate(0px, 0px); }}
-        50% {{ transform: translate(6px, -1px); }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(8px, -1px, 0); }}
       }}
       @keyframes shipBob {{
-        0%, 100% {{ transform: translateY(0px); }}
-        25% {{ transform: translateY(-2px); }}
-        50% {{ transform: translateY(0px); }}
-        75% {{ transform: translateY(2px); }}
+        0%, 100% {{ transform: translate3d(0, 0, 0); }}
+        50% {{ transform: translate3d(0, -3px, 0); }}
       }}
       @keyframes gullGlide {{
-        0% {{ transform: translateX(-80px); opacity: 0; }}
+        0% {{ transform: translate3d(-80px, 0, 0); opacity: 0; }}
         10%, 90% {{ opacity: 0.85; }}
-        100% {{ transform: translateX(460px); opacity: 0; }}
+        100% {{ transform: translate3d(460px, -6px, 0); opacity: 0; }}
       }}
     </style>
   </defs>
 {pixel_frame(2, 2, 1196, 122, 4, 2, sky_bg, border, bevel)}
-  <g clip-path="url(#footer-clip)">
+  <g clip-path="url(#footer-clip)" shape-rendering="crispEdges">
     <rect x="4" y="4" width="1192" height="74" fill="{sky_bg}"/>
     <rect x="4" y="44" width="1192" height="20" fill="{sky_band}"/>
     <rect x="4" y="64" width="1192" height="14" fill="{horizon_glow}"/>
@@ -739,6 +858,13 @@ def main() -> None:
             print(f"[card] {out.name}: {out.stat().st_size:,} bytes")
 
     for theme in ("dark", "light"):
+        pipe_svg = render_ai_pipeline_svg(theme)
+        ET.fromstring(pipe_svg)
+        out = ASSETS_DIR / f"ai-pipeline-{theme}.svg"
+        out.write_text(pipe_svg, encoding="utf-8", newline="\n")
+        print(f"[pipe] {out.name}: {out.stat().st_size:,} bytes")
+
+    for theme in ("dark", "light"):
         stack_svg = render_stack_rpg_svg(theme)
         ET.fromstring(stack_svg)
         out = ASSETS_DIR / f"stack-{theme}.svg"
@@ -753,6 +879,7 @@ def main() -> None:
         print(f"[footer] {out.name}: {out.stat().st_size:,} bytes")
 
     headers = [
+        ("hdr-ai-engine", "AI SYSTEMS ENGINE — LIVE ARCHITECTURE", 448, SPRITE_LLM),
         ("hdr-featured", "FEATURED WORK — RESEARCH & BUILDS", 418, SPRITE_LLM),
         ("hdr-guestbook", "SAIGON COFFEE & GUESTBOOK", 336, HEADER_COFFEE),
     ]

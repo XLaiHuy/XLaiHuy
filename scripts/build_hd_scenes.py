@@ -6,10 +6,10 @@ SCENES_DIR = ROOT / "assets" / "scenes"
 BRAIN_DIR = Path(r"C:\Users\HUY\.gemini\antigravity\brain\1bdaa223-5c13-4dc0-a4f8-d70e32c1396f")
 
 SCENES = [
-    ("saigon-morning.jpg", BRAIN_DIR / "concept_hero_morning_crisp_pixel_1796828518962.jpg", (960, 490), (0.5, 0.5)),
-    ("saigon-sunset.jpg", BRAIN_DIR / "concept_hero_sunset_1796828136646.jpg", (960, 490), (0.5, 0.5)),
-    ("saigon-night.jpg", BRAIN_DIR / "concept_hero_night_pixel_1796828183863.jpg", (960, 490), (0.5, 0.5)),
-    ("saigon-night-clear.jpg", BRAIN_DIR / "concept_hero_night_clear_1796875953481.jpg", (960, 490), (0.5, 0.5)),
+    ("saigon-morning.jpg", BRAIN_DIR / "concept_ailab_morning_1796909075195.jpg", (960, 490), (0.5, 0.5)),
+    ("saigon-sunset.jpg", BRAIN_DIR / "concept_ailab_sunset_1796909078905.jpg", (960, 490), (0.5, 0.5)),
+    ("saigon-night.jpg", BRAIN_DIR / "concept_ailab_night_rain_1796909084749.jpg", (960, 490), (0.5, 0.5)),
+    ("saigon-night-clear.jpg", BRAIN_DIR / "concept_ailab_night_clear_1796909090285.jpg", (960, 490), (0.5, 0.5)),
     ("rooftop-court.jpg", BRAIN_DIR / "concept_court_arena_final_1796828184890.jpg", (960, 456), (0.5, 0.52)),
     ("saigon-cafe.jpg", BRAIN_DIR / "concept_saigon_cafe_1796871302056.jpg", (960, 400), (0.5, 0.56)),
 ]
