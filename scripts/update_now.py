@@ -4,6 +4,7 @@ import html
 import json
 import os
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -13,7 +14,9 @@ SCENES_DIR = ROOT / "assets" / "scenes"
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
 
-RAIN_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 80, 81, 82, 95, 96, 99}
+STORM_CODES = {95, 96, 99}
+FOG_CODES = {45, 48}
+RAIN_CODES = {51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82} | STORM_CODES
 
 WMO_LABELS = {
     0: "Clear",
@@ -53,41 +56,158 @@ FONT_5X7 = {
 SCENE_META = {
     "morning": {
         "file": "saigon-morning.jpg",
-        "badge": "MORNING BREW",
-        "badge_col": "#7fa676",
         "steam_x": 596,
         "steam_y": 420,
+        "cursor_x": 644,
+        "cursor_y": 379,
         "spire_x": 748,
         "spire_y": 11,
+        "bitexco_x": 918,
+        "bitexco_y": 62,
+        "lamp": None,
         "scrim_op_start": "0.86",
-        "scrim_op_mid": "0.70",
-        "scrim_op_tail": "0.26",
+        "scrim_op_mid": "0.68",
+        "scrim_op_tail": "0.24",
     },
     "sunset": {
         "file": "saigon-sunset.jpg",
-        "badge": "GOLDEN HOUR",
-        "badge_col": "#f4b860",
         "steam_x": 611,
         "steam_y": 417,
+        "cursor_x": 706,
+        "cursor_y": 388,
         "spire_x": 1045,
         "spire_y": 8,
+        "bitexco_x": 838,
+        "bitexco_y": 68,
+        "lamp": None,
         "scrim_op_start": "0.84",
-        "scrim_op_mid": "0.66",
-        "scrim_op_tail": "0.22",
+        "scrim_op_mid": "0.64",
+        "scrim_op_tail": "0.20",
     },
-    "night": {
+    "night_clear": {
+        "file": "saigon-night-clear.jpg",
+        "steam_x": 1054,
+        "steam_y": 462,
+        "cursor_x": 938,
+        "cursor_y": 384,
+        "spire_x": 672,
+        "spire_y": 98,
+        "bitexco_x": 942,
+        "bitexco_y": 146,
+        "lamp": (866, 272),
+        "scrim_op_start": "0.74",
+        "scrim_op_mid": "0.48",
+        "scrim_op_tail": "0.12",
+    },
+    "night_rain": {
         "file": "saigon-night.jpg",
-        "badge": "RAINY NIGHT",
-        "badge_col": "#e06c3a",
         "steam_x": 1031,
         "steam_y": 452,
+        "cursor_x": 886,
+        "cursor_y": 430,
         "spire_x": 664,
         "spire_y": 120,
+        "bitexco_x": 936,
+        "bitexco_y": 152,
+        "lamp": (808, 354),
         "scrim_op_start": "0.76",
         "scrim_op_mid": "0.52",
         "scrim_op_tail": "0.14",
     },
 }
+
+# Sun geometry for the 5 daytime phases (cx, cy, core_color, ray_color, tint_color, tint_opacity, ray_targets_x)
+SUN_PHASES = {
+    "dawn": {
+        "cx": 1086,
+        "cy": 152,
+        "core": "#ffcf9e",
+        "halo": "#ff9e70",
+        "ray": "#ffd8b0",
+        "wash": "#ff9868",
+        "wash_op": 0.10,
+        "targets": [(560, 740), (760, 960), (960, 1140)],
+        "max_op": 0.20,
+    },
+    "morning": {
+        "cx": 1038,
+        "cy": 88,
+        "core": "#fff4cc",
+        "halo": "#f7cf76",
+        "ray": "#ffeeb8",
+        "wash": "#ffd98a",
+        "wash_op": 0.06,
+        "targets": [(540, 720), (740, 940), (960, 1160)],
+        "max_op": 0.19,
+    },
+    "noon": {
+        "cx": 864,
+        "cy": 36,
+        "core": "#fffdf0",
+        "halo": "#ffe68c",
+        "ray": "#fff8d6",
+        "wash": "#fff2bd",
+        "wash_op": 0.04,
+        "targets": [(630, 780), (800, 960), (990, 1160)],
+        "max_op": 0.17,
+    },
+    "afternoon": {
+        "cx": 692,
+        "cy": 74,
+        "core": "#ffe7a3",
+        "halo": "#f4b860",
+        "ray": "#ffda91",
+        "wash": "#ffb85c",
+        "wash_op": 0.08,
+        "targets": [(680, 860), (880, 1060), (1080, 1200)],
+        "max_op": 0.21,
+    },
+    "sunset": {
+        "cx": 642,
+        "cy": 134,
+        "core": "#ffd08c",
+        "halo": "#e06c3a",
+        "ray": "#ffb56b",
+        "wash": "#e86e38",
+        "wash_op": 0.09,
+        "targets": [(720, 910), (930, 1120), (1120, 1200)],
+        "max_op": 0.22,
+    },
+}
+
+CLOUD_SPRITE_LG = [
+    "......CCCCCC......",
+    "....CCCCCCCCCC....",
+    "..CCCCCCCCCCCCCC..",
+    ".HHHHHHHHCCCCCCCC.",
+    "HHHHHHHHHHHHHHHHHH",
+    "SSSSSSSSSSSSSSSSSS",
+    ".SSSSSSSSSSSSSSSS.",
+]
+
+CLOUD_SPRITE_MD = [
+    "....CCCCC.....",
+    "..CCCCCCCCC...",
+    ".HHHHHHHHCCC..",
+    "HHHHHHHHHHHHHH",
+    ".SSSSSSSSSSSS.",
+]
+
+MOON_CRESCENT_14 = [
+    "....YYYYYY....",
+    "..YYYYYYYYYY..",
+    ".YYYYYYYY.....",
+    "YYYYYY........",
+    "YYYYY.........",
+    "YYYY..........",
+    "YYYY..........",
+    "YYYY..........",
+    "YYYYY.........",
+    "YYYYYY........",
+    ".YYYYYYYY.....",
+    "..YYYYYYYYYY..",
+    "....YYYYYY....",
+]
 
 SUN_10 = [
     "....AA....",
@@ -181,7 +301,9 @@ BALL_10 = [
 ]
 
 
-def merge_row_rects(rows: list[str], ox: int, oy: int, px: int, color_map: dict[str, str], indent: str = "    ") -> list[str]:
+def merge_row_rects(
+    rows: list[str], ox: int, oy: int, px: int, color_map: dict[str, str], indent: str = "    "
+) -> list[str]:
     rects = []
     for r_idx, row in enumerate(rows):
         c = 0
@@ -193,7 +315,8 @@ def merge_row_rects(rows: list[str], ox: int, oy: int, px: int, color_map: dict[
                 while c < n and row[c] == ch:
                     c += 1
                 rects.append(
-                    f'{indent}<rect x="{ox + start * px}" y="{oy + r_idx * px}" width="{(c - start) * px}" height="{px}" fill="{color_map[ch]}"/>'
+                    f'{indent}<rect x="{ox + start * px}" y="{oy + r_idx * px}" '
+                    f'width="{(c - start) * px}" height="{px}" fill="{color_map[ch]}"/>'
                 )
             else:
                 c += 1
@@ -233,11 +356,12 @@ def pixel_frame(x: int, y: int, w: int, h: int, step: int, bw: int, bg: str, bor
     return "\n".join(elems)
 
 
-def fetch_weather():
+def fetch_weather() -> dict:
     url = (
         "https://api.open-meteo.com/v1/forecast"
         "?latitude=10.8231&longitude=106.6297"
-        "&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh"
+        "&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,is_day"
+        "&timezone=Asia%2FHo_Chi_Minh"
     )
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "XLaiHuy-Profile-Bot"})
@@ -246,31 +370,47 @@ def fetch_weather():
         cur = data["current"]
         temp = round(float(cur["temperature_2m"]))
         code = int(cur["weather_code"])
+        cloud = max(0, min(100, int(round(float(cur.get("cloud_cover", 25))))))
+        wind = max(0.0, float(cur.get("wind_speed_10m", 8.0)))
         label = WMO_LABELS.get(code, "Warm & Humid")
-        return f"{temp}°C · {label}", code
+        return {
+            "text": f"{temp}°C · {label}",
+            "code": code,
+            "cloud": cloud,
+            "wind": wind,
+            "is_day": bool(cur.get("is_day", 1)),
+        }
     except Exception:
-        return "Saigon · UTC+7", 2
+        return {
+            "text": "Saigon · UTC+7",
+            "code": 2,
+            "cloud": 35,
+            "wind": 8.0,
+            "is_day": True,
+        }
 
 
 def pick_weather_sprite(code: int) -> list[str]:
     if code in (0, 1):
         return SUN_10
-    if code in (95, 96, 99):
+    if code in STORM_CODES:
         return STORM_10
     if code in RAIN_CODES:
         return RAIN_10
     return CLOUD_10
 
 
-def get_ict_status():
+def get_ict_status() -> tuple[str, str, str, int]:
     ict = timezone(timedelta(hours=7))
     now = datetime.now(ict)
     h = now.hour
-    if 5 <= h <= 10:
+    if 5 <= h <= 7:
+        mood = "Dawn brew"
+    elif 8 <= h <= 10:
         mood = "Morning coffee"
-    elif 11 <= h <= 16:
+    elif 11 <= h <= 15:
         mood = "Building & tinkering"
-    elif 17 <= h <= 20:
+    elif 16 <= h <= 20:
         mood = "Court time?"
     else:
         mood = "Late-night coding"
@@ -278,18 +418,96 @@ def get_ict_status():
     return f"{time_str} · {mood}", time_str, mood, h
 
 
-def choose_scene(ict_hour: int, weather_code: int, force_scene: str, force_rain: bool) -> tuple[str, bool]:
-    is_rain = force_rain or (weather_code in RAIN_CODES)
-    if force_scene != "auto":
-        return force_scene, is_rain
-    if is_rain or ict_hour >= 19 or ict_hour < 5:
-        return "night", is_rain
-    if 16 <= ict_hour <= 18:
-        return "sunset", is_rain
-    return "morning", is_rain
+def resolve_sky_state(
+    ict_hour: int,
+    weather: dict,
+    force_phase: str = "auto",
+    force_cloud: int | None = None,
+    force_wind: float | None = None,
+    force_rain: bool = False,
+    force_storm: bool = False,
+) -> dict:
+    code = int(weather["code"])
+    cloud = force_cloud if force_cloud is not None else int(weather["cloud"])
+    wind = force_wind if force_wind is not None else float(weather["wind"])
+
+    if force_phase != "auto":
+        phase = force_phase
+    elif 5 <= ict_hour <= 7:
+        phase = "dawn"
+    elif 8 <= ict_hour <= 10:
+        phase = "morning"
+    elif 11 <= ict_hour <= 13:
+        phase = "noon"
+    elif 14 <= ict_hour <= 15:
+        phase = "afternoon"
+    elif 16 <= ict_hour <= 18:
+        phase = "sunset"
+    else:
+        phase = "night"
+
+    is_storm = force_storm or (code in STORM_CODES)
+    is_rain = is_storm or force_rain or (code in RAIN_CODES)
+    is_fog = (not is_rain) and (code in FOG_CODES)
+
+    if is_rain or cloud >= 70 or (force_cloud is None and code == 3):
+        cloud_tier = "overcast"
+    elif cloud >= 25 or (force_cloud is None and code == 2):
+        cloud_tier = "partly"
+    else:
+        cloud_tier = "clear"
+
+    if phase == "night":
+        scene_key = "night_rain" if is_rain else "night_clear"
+    elif phase == "sunset":
+        scene_key = "sunset"
+    else:
+        scene_key = "morning"
+
+    if is_storm and phase == "night":
+        badge_label, badge_col = "STORM NIGHT", "#e06c3a"
+    elif is_storm:
+        badge_label, badge_col = "SAIGON STORM", "#e06c3a"
+    elif is_rain and phase == "night":
+        badge_label, badge_col = "RAINY NIGHT", "#e06c3a"
+    elif is_rain:
+        badge_label, badge_col = "RAINY SAIGON", "#7ea8be"
+    elif is_fog:
+        badge_label, badge_col = "MISTY SAIGON", "#b8c0cc"
+    elif phase == "night" and cloud_tier == "overcast":
+        badge_label, badge_col = "CLOUDY NIGHT", "#9ba8ba"
+    elif phase == "night" and cloud_tier == "partly":
+        badge_label, badge_col = "MOONLIT NIGHT", "#f4b860"
+    elif phase == "night":
+        badge_label, badge_col = "STARRY NIGHT", "#f7d894"
+    elif cloud_tier == "overcast":
+        badge_label, badge_col = "OVERCAST SKY", "#9ba8ba"
+    elif phase == "dawn":
+        badge_label, badge_col = "DAWN GLOW", "#f49d6e"
+    elif phase == "morning":
+        badge_label, badge_col = "MORNING SUN", "#f4b860"
+    elif phase == "noon":
+        badge_label, badge_col = "HIGH NOON", "#ffd269"
+    elif phase == "afternoon":
+        badge_label, badge_col = "WARM AFTERNOON", "#e8a850"
+    else:
+        badge_label, badge_col = "GOLDEN HOUR", "#e06c3a"
+
+    return {
+        "phase": phase,
+        "scene_key": scene_key,
+        "cloud": max(0, min(100, cloud)),
+        "cloud_tier": cloud_tier,
+        "wind": round(wind, 1),
+        "is_rain": is_rain,
+        "is_storm": is_storm,
+        "is_fog": is_fog,
+        "badge_label": badge_label,
+        "badge_col": badge_col,
+    }
 
 
-def fetch_latest_repo():
+def fetch_latest_repo() -> tuple[str, str]:
     url = "https://api.github.com/users/XLaiHuy/repos?sort=pushed&per_page=10"
     headers = {"User-Agent": "XLaiHuy-Profile-Bot", "Accept": "application/vnd.github+json"}
     token = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -324,119 +542,251 @@ def fetch_latest_repo():
 
 
 def load_scene_b64(filename: str) -> str:
-    p = SCENES_DIR / filename
-    return base64.b64encode(p.read_bytes()).decode("ascii")
+    return base64.b64encode((SCENES_DIR / filename).read_bytes()).decode("ascii")
 
 
-def render_hero_svg(
-    theme: str,
-    scene: str,
-    is_rain: bool,
-    weather_val: str,
-    time_str: str,
-) -> str:
+def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
+    phase = sky["phase"]
+    cloud = sky["cloud"]
+    cloud_tier = sky["cloud_tier"]
+    wind = sky["wind"]
+    is_rain = sky["is_rain"]
+    is_storm = sky["is_storm"]
+    is_fog = sky["is_fog"]
+    is_night = phase == "night"
+
+    layers: list[str] = []
+
+    # 1. Atmospheric Grade Wash + Volumetric Sun & God-Rays (5 Daytime Phases)
+    if (not is_night) and (not is_rain) and (not is_fog) and cloud_tier != "overcast":
+        sp = SUN_PHASES[phase]
+        dim = 0.58 if cloud_tier == "partly" else 1.0
+        cx, cy = sp["cx"], sp["cy"]
+        # Subtle phase temperature tint over daytime backdrop
+        layers.append(f'    <rect x="4" y="4" width="1192" height="604" fill="{sp["wash"]}" opacity="{sp["wash_op"] * dim:.3f}"/>')
+        # Soft radial solar bloom (blends naturally into sky without hard polygon edges)
+        layers.append(f'    <circle class="sun-pulse" cx="{cx}" cy="{cy}" r="96" fill="url(#sun-bloom)" opacity="{0.68 * dim:.3f}"/>')
+        layers.append(f'    <circle cx="{cx}" cy="{cy}" r="18" fill="{sp["core"]}" opacity="{0.36 * dim:.3f}"/>')
+        # Wide feathered volumetric light shafts (god-rays)
+        for idx, (x_lo, x_hi) in enumerate(sp["targets"]):
+            cls = "ray-a" if idx % 2 == 0 else "ray-b"
+            op = sp["max_op"] * dim * (0.95 - idx * 0.14)
+            top_l = cx - 34 + idx * 14
+            top_r = cx + 34 + idx * 14
+            pts = f"{top_l},{cy - 4} {top_r},{cy - 4} {x_hi},610 {x_lo},610"
+            layers.append(f'    <polygon class="{cls}" points="{pts}" fill="url(#sun-ray-grad)" opacity="{op:.3f}"/>')
+    elif (not is_night) and (is_rain or is_fog or cloud_tier == "overcast"):
+        wash_col = "#1f2a38" if is_rain else ("#4a5562" if is_fog else "#283444")
+        wash_op = 0.28 if is_rain else (0.24 if is_fog else 0.19)
+        layers.append(f'    <rect x="4" y="4" width="1192" height="604" fill="{wash_col}" opacity="{wash_op}"/>')
+    elif is_night and cloud_tier == "overcast" and not is_rain:
+        layers.append('    <rect x="4" y="4" width="1192" height="604" fill="#101520" opacity="0.34"/>')
+
+    # 2. Night Moon, Stars & Shooting Star (ONLY when dry & not overcast)
+    if is_night and (not is_rain) and (not is_fog) and cloud_tier != "overcast":
+        # Crescent moon framed cleanly in open dark midnight sky below eaves (x=520..565, y=82..118)
+        moon_cmap = {"Y": "#fff4d2"}
+        layers.append('    <g opacity="0.94">')
+        layers.append('      <circle cx="534" cy="100" r="36" fill="url(#lamp-halo)" opacity="0.45"/>')
+        layers.extend(merge_row_rects(MOON_CRESCENT_14, 520, 86, 2, moon_cmap, "      "))
+        layers.append("    </g>")
+
+        star_pool = [
+            (516, 42, "star-a", "#fff6d8"),
+            (538, 94, "star-b", "#dce8f8"),
+            (618, 46, "star-c", "#f7d894"),
+            (640, 82, "star-a", "#ffffff"),
+            (684, 34, "star-b", "#dce8f8"),
+            (718, 66, "star-c", "#f7d894"),
+            (768, 44, "star-a", "#ffffff"),
+            (812, 86, "star-b", "#fff6d8"),
+            (846, 52, "star-c", "#dce8f8"),
+            (902, 74, "star-a", "#f7d894"),
+            (994, 134, "star-b", "#ffffff"),
+            (1036, 162, "star-c", "#fff6d8"),
+            (1082, 140, "star-a", "#dce8f8"),
+            (1132, 168, "star-b", "#f7d894"),
+            (1158, 128, "star-c", "#ffffff"),
+            (504, 132, "star-b", "#dce8f8"),
+            (552, 146, "star-c", "#f7d894"),
+            (614, 138, "star-a", "#ffffff"),
+            (736, 118, "star-b", "#fff6d8"),
+            (798, 136, "star-c", "#dce8f8"),
+            (876, 112, "star-a", "#f7d894"),
+            (1062, 192, "star-b", "#ffffff"),
+        ]
+        n_stars = len(star_pool) if cloud_tier == "clear" else 9
+        layers.append("    <g>")
+        for sx, sy, cls, scol in star_pool[:n_stars]:
+            layers.append(f'      <rect class="{cls}" x="{sx}" y="{sy}" width="3" height="3" fill="{scol}"/>')
+        if cloud_tier == "clear":
+            # Periodic diagonal pixel shooting star in upper-right clear sky pocket
+            layers.append(
+                '      <path class="shoot-star" d="M 652 38 L 538 118" fill="none" stroke="#fff7d6" stroke-width="2.5" stroke-dasharray="18 220" stroke-linecap="square"/>'
+            )
+        layers.append("    </g>")
+
+    # 3. Twinkling City Skyline Windows (sunset + night)
+    if is_night or phase == "sunset":
+        win_pts = [
+            (meta["spire_x"] - 4, meta["spire_y"] + 94, "win-a", "#f7d894"),
+            (meta["spire_x"] + 5, meta["spire_y"] + 124, "win-b", "#f4b860"),
+            (meta["spire_x"] - 6, meta["spire_y"] + 158, "win-a", "#fff3dc"),
+            (meta["bitexco_x"] - 8, meta["bitexco_y"] + 62, "win-b", "#f7d894"),
+            (meta["bitexco_x"] + 6, meta["bitexco_y"] + 92, "win-a", "#f4b860"),
+            (meta["bitexco_x"] - 2, meta["bitexco_y"] + 120, "win-b", "#fff3dc"),
+            (meta["spire_x"] + 78, meta["spire_y"] + 168, "win-a", "#f7d894"),
+            (meta["spire_x"] - 92, meta["spire_y"] + 186, "win-b", "#f4b860"),
+        ]
+        layers.append("    <g>")
+        for wx, wy, cls, wcol in win_pts:
+            layers.append(f'      <rect class="{cls}" x="{wx}" y="{wy}" width="4" height="4" fill="{wcol}"/>')
+        layers.append("    </g>")
+
+    # 4. Cloud-Cover-Driven Multi-Layer Drifting Pixel Clouds
+    if cloud >= 75 or is_rain:
+        n_clouds = 6
+    elif cloud >= 45:
+        n_clouds = 4
+    elif cloud >= 15:
+        n_clouds = 2
+    else:
+        n_clouds = 0
+
+    if n_clouds > 0:
+        if is_night or is_rain:
+            cloud_cmap = {"H": "#58667a", "C": "#3f4b5c", "S": "#2b3544"}
+            c_op = 0.72 if is_rain else 0.62
+        elif cloud_tier == "overcast":
+            cloud_cmap = {"H": "#cbd2dc", "C": "#a3aebc", "S": "#7d8898"}
+            c_op = 0.68
+        elif phase == "sunset":
+            cloud_cmap = {"H": "#ffd49e", "C": "#e89f6b", "S": "#b86d4f"}
+            c_op = 0.56
+        elif phase == "dawn":
+            cloud_cmap = {"H": "#ffe5cf", "C": "#f0c2a8", "S": "#c49482"}
+            c_op = 0.54
+        else:
+            cloud_cmap = {"H": "#ffffff", "C": "#f2ece2", "S": "#cfc5b8"}
+            c_op = 0.58
+
+        cloud_slots = [
+            (586, 46, 3, CLOUD_SPRITE_LG, "cloud-a"),
+            (912, 74, 3, CLOUD_SPRITE_LG, "cloud-b"),
+            (736, 36, 2, CLOUD_SPRITE_MD, "cloud-c"),
+            (504, 88, 3, CLOUD_SPRITE_MD, "cloud-a"),
+            (612, 114, 3, CLOUD_SPRITE_MD, "cloud-b"),
+            (1024, 128, 3, CLOUD_SPRITE_LG, "cloud-c"),
+        ]
+        layers.append(f'    <g opacity="{c_op:.2f}">')
+        for cx0, cy0, px, sprite, cls in cloud_slots[:n_clouds]:
+            layers.append(f'      <g class="{cls}">')
+            layers.extend(merge_row_rects(sprite, cx0, cy0, px, cloud_cmap, "        "))
+            layers.append("      </g>")
+        layers.append("    </g>")
+
+    # 5. Wind-Speed-Driven Anime Wind Streaks & Fluttering Balcony Leaves
+    if wind >= 6.0:
+        wind_stroke = "#dce6f2" if (is_night or is_rain) else "#fffdf8"
+        layers.append(f'    <g fill="none" stroke="{wind_stroke}" stroke-linecap="square">')
+        layers.append('      <path class="wind-a" d="M 1180 210 Q 920 198 640 218" stroke-width="1.8" stroke-dasharray="36 220" opacity="0.34"/>')
+        layers.append('      <path class="wind-b" d="M 1160 286 Q 890 274 560 296" stroke-width="1.5" stroke-dasharray="28 240" opacity="0.28"/>')
+        if wind >= 14.0:
+            layers.append('      <path class="wind-a" d="M 1180 148 Q 950 138 690 156" stroke-width="1.6" stroke-dasharray="42 200" opacity="0.32"/>')
+        layers.append("    </g>")
+    if wind >= 10.0:
+        layers.append('''    <g>
+      <rect class="leaf-a" x="980" y="310" width="5" height="3" fill="#7fa676"/>
+      <rect class="leaf-b" x="840" y="370" width="4" height="3" fill="#a6c79e"/>''')
+        if wind >= 18.0:
+            layers.append('      <rect class="leaf-a" x="1090" y="250" width="5" height="3" fill="#7fa676"/>')
+        layers.append("    </g>")
+
+    # 6. Rain Streaks, Railing Splashes & Distant Lightning (WMO storm)
+    if is_rain:
+        tilt = min(22, max(10, round(10 + wind * 0.4)))
+        drops = [
+            (46, -40, 14, 0.30, "r1"),
+            (108, 80, 18, 0.36, "r2"),
+            (172, 10, 12, 0.26, "r3"),
+            (244, 150, 16, 0.34, "r1"),
+            (318, 40, 14, 0.28, "r2"),
+            (392, 190, 18, 0.32, "r3"),
+            (470, 20, 14, 0.30, "r1"),
+            (548, 120, 16, 0.28, "r2"),
+            (626, 50, 14, 0.26, "r3"),
+            (704, 160, 16, 0.30, "r1"),
+            (782, 30, 12, 0.28, "r2"),
+            (860, 110, 16, 0.26, "r3"),
+            (938, 70, 14, 0.28, "r1"),
+            (1018, 130, 18, 0.30, "r2"),
+            (1096, 35, 14, 0.26, "r3"),
+        ]
+        rain_rects = "\n".join(
+            f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
+            for dx, dy, dh, op, cls in drops
+        )
+        layers.append(f'    <g transform="rotate({tilt} 600 306)">\n{rain_rects}\n    </g>')
+        # Railing & desk edge water splashes
+        splashes = [(422, 488, "sp-a"), (584, 514, "sp-b"), (724, 536, "sp-a"), (916, 518, "sp-b"), (1048, 524, "sp-a")]
+        layers.append("    <g>")
+        for spx, spy, cls in splashes:
+            layers.append(f'      <rect class="{cls}" x="{spx}" y="{spy}" width="4" height="3" fill="#dce6f2"/>')
+        layers.append("    </g>")
+
+    if is_storm:
+        bx = meta["spire_x"] + 92
+        layers.append(
+            f'    <g>\n'
+            f'      <rect class="storm-flash" x="4" y="4" width="1192" height="604" fill="#d8e8ff"/>\n'
+            f'      <path class="storm-bolt" d="M {bx} 12 L {bx - 16} 76 L {bx - 2} 84 L {bx - 24} 162" fill="none" stroke="#f0f7ff" stroke-width="3" stroke-linecap="square"/>\n'
+            f'    </g>'
+        )
+
+    # 7. Daytime Gliding Birds & Workspace Details
+    if (not is_night) and (not is_rain) and (not is_fog):
+        layers.append('''    <g class="birds">
+      <path d="M 804 128 L 809 132 L 814 128" fill="none" stroke="#2d2622" stroke-width="1.6" opacity="0.55"/>
+      <path d="M 822 120 L 826 123 L 830 120" fill="none" stroke="#2d2622" stroke-width="1.5" opacity="0.48"/>
+      <path d="M 838 134 L 842 137 L 846 134" fill="none" stroke="#2d2622" stroke-width="1.4" opacity="0.45"/>
+    </g>''')
+
+    if meta["lamp"] is not None:
+        lx, ly = meta["lamp"]
+        layers.append(
+            f'    <circle class="lamp-warm" cx="{lx}" cy="{ly}" r="68" fill="url(#lamp-halo)" opacity="0.62"/>'
+        )
+
+    # Laptop terminal cursor + phin steam + tower beacons
+    sx, sy = meta["steam_x"], meta["steam_y"]
+    cx_lap, cy_lap = meta["cursor_x"], meta["cursor_y"]
+    sp_x, sp_y = meta["spire_x"], meta["spire_y"]
+    bx_x, bx_y = meta["bitexco_x"], meta["bitexco_y"]
+    layers.append(f'''    <rect class="term-cursor" x="{cx_lap}" y="{cy_lap}" width="4" height="6" fill="#9ee38d"/>
+    <g>
+      <rect class="steam-a" x="{sx - 5}" y="{sy}" width="4" height="4" fill="#f5efe4"/>
+      <rect class="steam-a" x="{sx + 1}" y="{sy - 6}" width="4" height="4" fill="#e8ddd0"/>
+      <rect class="steam-b" x="{sx + 3}" y="{sy - 3}" width="4" height="4" fill="#f5efe4"/>
+      <rect class="steam-b" x="{sx - 3}" y="{sy - 11}" width="4" height="4" fill="#e8ddd0"/>
+      <rect class="steam-c" x="{sx - 1}" y="{sy - 7}" width="4" height="4" fill="#f5efe4"/>
+    </g>
+    <rect class="beacon-blink" x="{sp_x}" y="{sp_y}" width="3" height="3" fill="#ff5a36"/>
+    <rect class="beacon-blink" x="{bx_x}" y="{bx_y}" width="3" height="3" fill="#ff5a36"/>''')
+
+    return layers
+
+
+def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> str:
     is_dark = theme == "dark"
     border = "#4a3c34" if is_dark else "#5c4d42"
     bevel = "#332924" if is_dark else "#ffffff"
     bg_outer = "#171312" if is_dark else "#f5efe4"
 
-    meta = SCENE_META[scene]
+    meta = SCENE_META[sky["scene_key"]]
     scene_b64 = load_scene_b64(meta["file"])
-    badge_label = (
-        "RAINY NIGHT"
-        if (scene == "night" and is_rain)
-        else ("RAINY SAIGON" if is_rain else ("SAIGON NIGHT" if scene == "night" else meta["badge"]))
-    )
-    badge_col = meta["badge_col"]
-
-    sx = meta["steam_x"]
-    sy = meta["steam_y"]
-    bx = meta["spire_x"]
-    by = meta["spire_y"]
-
-    # Time-of-day atmospheric CSS animations (SVG-only @keyframes, GitHub safe)
-    atmosphere_elems = []
-    if is_rain:
-        drops = [
-            (46, -40, 14, 0.28, "r1"),
-            (118, 80, 18, 0.34, "r2"),
-            (184, 10, 12, 0.24, "r3"),
-            (258, 150, 16, 0.32, "r1"),
-            (334, 40, 14, 0.26, "r2"),
-            (412, 190, 18, 0.30, "r3"),
-            (498, 20, 14, 0.28, "r1"),
-            (580, 120, 16, 0.24, "r2"),
-            (668, 50, 14, 0.22, "r3"),
-            (748, 160, 16, 0.26, "r1"),
-            (830, 30, 12, 0.24, "r2"),
-            (920, 110, 16, 0.22, "r3"),
-            (1010, 70, 14, 0.20, "r1"),
-        ]
-        rain_lines = "\n".join(
-            f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
-            for dx, dy, dh, op, cls in drops
-        )
-        atmosphere_elems.append(f'    <g transform="rotate(13 600 306)">\n{rain_lines}\n    </g>')
-    elif scene == "morning":
-        atmosphere_elems.append('''    <g class="cloud-a" opacity="0.34">
-      <rect x="598" y="64" width="28" height="4" fill="#fffdf8"/>
-      <rect x="590" y="68" width="44" height="4" fill="#fffdf8"/>
-      <rect x="594" y="72" width="36" height="4" fill="#f5efe4"/>
-    </g>
-    <g class="cloud-b" opacity="0.28">
-      <rect x="942" y="88" width="24" height="4" fill="#fffdf8"/>
-      <rect x="934" y="92" width="40" height="4" fill="#fffdf8"/>
-      <rect x="938" y="96" width="30" height="4" fill="#f5efe4"/>
-    </g>
-    <g>
-      <rect class="mote-a" x="596" y="318" width="3" height="3" fill="#f7d894"/>
-      <rect class="mote-b" x="668" y="294" width="3" height="3" fill="#fff3dc"/>
-      <rect class="mote-a" x="762" y="346" width="3" height="3" fill="#f7d894"/>
-      <rect class="mote-b" x="844" y="312" width="3" height="3" fill="#f4b860"/>
-      <rect class="mote-a" x="936" y="356" width="3" height="3" fill="#f7d894"/>
-      <rect class="mote-b" x="1042" y="328" width="3" height="3" fill="#fff3dc"/>
-    </g>''')
-    elif scene == "sunset":
-        atmosphere_elems.append('''    <g>
-      <rect class="mote-a" x="608" y="310" width="3" height="3" fill="#f4b860"/>
-      <rect class="mote-b" x="720" y="338" width="3" height="3" fill="#f7d894"/>
-      <rect class="mote-a" x="850" y="298" width="3" height="3" fill="#e06c3a"/>
-      <rect class="mote-b" x="980" y="326" width="3" height="3" fill="#f4b860"/>
-      <rect class="win-a" x="742" y="196" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="752" y="224" width="4" height="4" fill="#f4b860"/>
-      <rect class="win-a" x="886" y="182" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="902" y="210" width="4" height="4" fill="#f4b860"/>
-      <rect class="win-a" x="1042" y="168" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="1050" y="204" width="4" height="4" fill="#f4b860"/>
-    </g>''')
-    else:
-        atmosphere_elems.append('''    <g>
-      <rect class="star-a" x="592" y="48" width="3" height="3" fill="#f7d894"/>
-      <rect class="star-b" x="646" y="76" width="3" height="3" fill="#dce6f2"/>
-      <rect class="star-a" x="714" y="38" width="3" height="3" fill="#fff3dc"/>
-      <rect class="star-b" x="788" y="64" width="3" height="3" fill="#f7d894"/>
-      <rect class="star-a" x="862" y="42" width="3" height="3" fill="#dce6f2"/>
-      <rect class="star-b" x="944" y="72" width="3" height="3" fill="#fff3dc"/>
-      <rect class="star-a" x="1028" y="46" width="3" height="3" fill="#f7d894"/>
-      <rect class="star-b" x="1104" y="84" width="3" height="3" fill="#dce6f2"/>
-      <rect class="win-a" x="660" y="218" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="670" y="246" width="4" height="4" fill="#f4b860"/>
-      <rect class="win-a" x="794" y="230" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="872" y="206" width="4" height="4" fill="#f4b860"/>
-      <rect class="win-a" x="954" y="236" width="4" height="4" fill="#f7d894"/>
-      <rect class="win-b" x="1086" y="220" width="4" height="4" fill="#f4b860"/>
-    </g>''')
-
-    rain_block = "\n".join(atmosphere_elems)
-
-    # Coffee phin steam puffs centered above each scene's phin cup
-    steam_block = f'''    <g>
-      <rect class="steam-a" x="{sx - 4}" y="{sy}" width="4" height="4" fill="#f5efe4"/>
-      <rect class="steam-a" x="{sx}" y="{sy - 6}" width="4" height="4" fill="#e8ddd0"/>
-      <rect class="steam-b" x="{sx + 2}" y="{sy - 4}" width="4" height="4" fill="#f5efe4"/>
-      <rect class="steam-b" x="{sx - 2}" y="{sy - 10}" width="4" height="4" fill="#e8ddd0"/>
-      <rect class="steam-c" x="{sx - 1}" y="{sy - 8}" width="4" height="4" fill="#f5efe4"/>
-    </g>'''
+    wind_ms = max(6.0, sky["wind"])
+    cloud_dur = max(9.0, round(30.0 - wind_ms * 0.55, 1))
+    wind_dur = max(2.2, round(6.5 - wind_ms * 0.14, 2))
 
     # Left HUD: 2x2 pixel chips kept strictly left (x=42..474)
     chips = [
@@ -462,13 +812,32 @@ def render_hero_svg(
         )
 
     title_pixels = draw_pixel_text("PHAN CAO HUY", 42, 92, 6, "#faf3e8", "#120d0b")
-    live_line = html.escape(f"SAIGON · {weather_val} · {time_str}")
+    wind_int = round(sky["wind"])
+    live_line = html.escape(f"SAIGON · {weather_text} · {wind_int}km/h · {time_str}")
+    atmosphere_svg = "\n".join(build_sky_atmosphere(sky, meta))
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="100%" shape-rendering="crispEdges" role="img" aria-label="Phan Cao Huy — Saigon Rooftop Hi-Bit Panorama">
   <defs>
     <clipPath id="hero-clip">
       <rect x="4" y="4" width="1192" height="604"/>
     </clipPath>
+    <radialGradient id="sun-bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#ffe098" stop-opacity="0.48"/>
+      <stop offset="70%" stop-color="#ffb868" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffb868" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff2c2" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#f7c873" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#f4b860" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun-ray-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.12"/>
+      <stop offset="28%" stop-color="#fff4c4" stop-opacity="0.58"/>
+      <stop offset="68%" stop-color="#ffe09e" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffcf86" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="left-scrim" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#14100e" stop-opacity="{meta['scrim_op_start']}"/>
       <stop offset="32%" stop-color="#14100e" stop-opacity="{meta['scrim_op_mid']}"/>
@@ -477,47 +846,39 @@ def render_hero_svg(
     </linearGradient>
     <style>
       .dot-pulse {{ animation: stepPulse 1.4s steps(1) infinite; }}
-      .cursor-blink {{ animation: stepPulse 1.1s steps(1) infinite; }}
+      .cursor-blink, .term-cursor {{ animation: stepPulse 1.1s steps(1) infinite; }}
       .beacon-blink {{ animation: stepBeacon 1.8s steps(1) infinite; }}
       .steam-a {{ animation: steamUp 3.2s steps(6) infinite; }}
       .steam-b {{ animation: steamUp 3.2s steps(6) 1.0s infinite; }}
       .steam-c {{ animation: steamUp 3.2s steps(6) 2.1s infinite; }}
-      .r1 {{ animation: rainA 1.1s linear infinite; }}
-      .r2 {{ animation: rainB 1.3s linear infinite; }}
-      .r3 {{ animation: rainC 0.95s linear infinite; }}
-      .cloud-a {{ animation: cloudDriftA 22s linear infinite; }}
-      .cloud-b {{ animation: cloudDriftB 28s linear infinite; }}
-      .mote-a {{ animation: moteFloat 4.8s steps(6) infinite; }}
-      .mote-b {{ animation: moteFloat 5.6s steps(6) 1.8s infinite; }}
+      .sun-pulse {{ animation: sunBreath 6s ease-in-out infinite; }}
+      .ray-a {{ animation: rayShimmer 7s ease-in-out infinite; }}
+      .ray-b {{ animation: rayShimmer 8.5s ease-in-out 2s infinite; }}
+      .cloud-a {{ animation: cloudDrift {cloud_dur}s linear infinite; }}
+      .cloud-b {{ animation: cloudDrift {cloud_dur * 1.25:.1f}s linear infinite reverse; }}
+      .cloud-c {{ animation: cloudDrift {cloud_dur * 0.85:.1f}s linear 3s infinite; }}
+      .wind-a {{ animation: windSweep {wind_dur}s linear infinite; }}
+      .wind-b {{ animation: windSweep {wind_dur * 1.35:.2f}s linear 1.4s infinite; }}
+      .leaf-a {{ animation: leafBlow {wind_dur * 1.6:.2f}s linear infinite; }}
+      .leaf-b {{ animation: leafBlow {wind_dur * 1.9:.2f}s linear 1.8s infinite; }}
+      .birds {{ animation: birdGlide 24s linear infinite; }}
+      .lamp-warm {{ animation: lampGlow 4.5s ease-in-out infinite; }}
       .star-a {{ animation: twinkleSoft 2.4s steps(2) infinite; }}
       .star-b {{ animation: twinkleSoft 3.1s steps(2) 1.1s infinite; }}
+      .star-c {{ animation: twinkleSoft 2.7s steps(2) 0.5s infinite; }}
+      .shoot-star {{ animation: starShoot 11s linear infinite; }}
       .win-a {{ animation: winBlink 3.4s steps(2) infinite; }}
       .win-b {{ animation: winBlink 4.2s steps(2) 1.4s infinite; }}
-      @keyframes cloudDriftA {{
-        0% {{ transform: translateX(-18px); }}
-        50% {{ transform: translateX(26px); }}
-        100% {{ transform: translateX(-18px); }}
-      }}
-      @keyframes cloudDriftB {{
-        0% {{ transform: translateX(20px); }}
-        50% {{ transform: translateX(-24px); }}
-        100% {{ transform: translateX(20px); }}
-      }}
-      @keyframes moteFloat {{
-        0%, 100% {{ transform: translateY(0px); opacity: 0.25; }}
-        50% {{ transform: translateY(-10px); opacity: 0.85; }}
-      }}
-      @keyframes twinkleSoft {{
-        0%, 100% {{ opacity: 0.25; }}
-        50% {{ opacity: 0.95; }}
-      }}
-      @keyframes winBlink {{
-        0%, 60% {{ opacity: 0.85; }}
-        61%, 100% {{ opacity: 0.22; }}
-      }}
+      .r1 {{ animation: rainA 1.05s linear infinite; }}
+      .r2 {{ animation: rainB 1.25s linear infinite; }}
+      .r3 {{ animation: rainC 0.90s linear infinite; }}
+      .sp-a {{ animation: splashPop 0.9s steps(3) infinite; }}
+      .sp-b {{ animation: splashPop 1.1s steps(3) 0.45s infinite; }}
+      .storm-flash {{ opacity: 0; animation: stormFlash 8.5s linear infinite; }}
+      .storm-bolt {{ opacity: 0; animation: stormBolt 8.5s steps(1) infinite; }}
       @keyframes stepPulse {{
         0%, 54% {{ opacity: 1; }}
-        55%, 100% {{ opacity: 0.25; }}
+        55%, 100% {{ opacity: 0.22; }}
       }}
       @keyframes stepBeacon {{
         0%, 30% {{ opacity: 1; }}
@@ -525,9 +886,56 @@ def render_hero_svg(
       }}
       @keyframes steamUp {{
         0% {{ transform: translateY(0px); opacity: 0; }}
-        25% {{ opacity: 0.65; }}
+        25% {{ opacity: 0.68; }}
         75% {{ opacity: 0.35; }}
         100% {{ transform: translateY(-28px); opacity: 0; }}
+      }}
+      @keyframes sunBreath {{
+        0%, 100% {{ transform: scale(1); }}
+        50% {{ transform: scale(1.03); }}
+      }}
+      @keyframes rayShimmer {{
+        0%, 100% {{ opacity: 0.72; }}
+        50% {{ opacity: 1; }}
+      }}
+      @keyframes cloudDrift {{
+        0% {{ transform: translateX(-28px); }}
+        50% {{ transform: translateX(36px); }}
+        100% {{ transform: translateX(-28px); }}
+      }}
+      @keyframes windSweep {{
+        from {{ stroke-dashoffset: 0; }}
+        to {{ stroke-dashoffset: 260; }}
+      }}
+      @keyframes leafBlow {{
+        0% {{ transform: translate(0px, 0px); opacity: 0; }}
+        15% {{ opacity: 0.85; }}
+        85% {{ opacity: 0.75; }}
+        100% {{ transform: translate(-240px, 46px); opacity: 0; }}
+      }}
+      @keyframes birdGlide {{
+        0% {{ transform: translate(-40px, 6px); opacity: 0; }}
+        12% {{ opacity: 0.85; }}
+        88% {{ opacity: 0.75; }}
+        100% {{ transform: translate(190px, -18px); opacity: 0; }}
+      }}
+      @keyframes lampGlow {{
+        0%, 100% {{ opacity: 0.88; }}
+        50% {{ opacity: 1; }}
+      }}
+      @keyframes twinkleSoft {{
+        0%, 100% {{ opacity: 0.25; }}
+        50% {{ opacity: 0.98; }}
+      }}
+      @keyframes starShoot {{
+        0%, 78% {{ stroke-dashoffset: 18; opacity: 0; }}
+        80% {{ opacity: 0.95; }}
+        88% {{ stroke-dashoffset: -140; opacity: 0; }}
+        100% {{ opacity: 0; }}
+      }}
+      @keyframes winBlink {{
+        0%, 60% {{ opacity: 0.88; }}
+        61%, 100% {{ opacity: 0.22; }}
       }}
       @keyframes rainA {{
         0% {{ transform: translateY(-60px); }}
@@ -541,32 +949,44 @@ def render_hero_svg(
         0% {{ transform: translateY(-40px); }}
         100% {{ transform: translateY(440px); }}
       }}
+      @keyframes splashPop {{
+        0%, 100% {{ transform: translateY(0px); opacity: 0.2; }}
+        45% {{ transform: translateY(-5px); opacity: 0.85; }}
+      }}
+      @keyframes stormFlash {{
+        0%, 72%, 78%, 100% {{ opacity: 0; }}
+        74% {{ opacity: 0.22; }}
+        75% {{ opacity: 0.06; }}
+        76% {{ opacity: 0.16; }}
+      }}
+      @keyframes stormBolt {{
+        0%, 73%, 77%, 100% {{ opacity: 0; }}
+        74%, 76% {{ opacity: 0.95; }}
+      }}
     </style>
   </defs>
 
 {pixel_frame(2, 2, 1196, 608, 4, 2, bg_outer, border, bevel)}
 
-  <!-- Native 1:1 HD Hi-Bit Pixel Scene (1200x612) + Time-of-Day Animated Atmosphere -->
+  <!-- Native 1:1 HD Hi-Bit Pixel Scene (1200x612) + Dynamic Sky & Weather Engine -->
   <g clip-path="url(#hero-clip)">
     <image href="data:image/jpeg;base64,{scene_b64}" x="0" y="0" width="1200" height="612" preserveAspectRatio="xMidYMid slice"/>
-{rain_block}
-{steam_block}
-    <rect class="beacon-blink" x="{bx}" y="{by}" width="3" height="3" fill="#ff5a36"/>
+{atmosphere_svg}
     <rect x="4" y="4" width="1192" height="604" fill="url(#left-scrim)"/>
   </g>
 
-  <!-- Live Saigon Status Pill -->
+  <!-- Live Saigon Telemetry Pill + Dynamic Sky Phase Badge -->
   <g>
-    <rect x="44" y="38" width="500" height="30" fill="#120d0b" opacity="0.72"/>
-    <rect x="42" y="36" width="500" height="30" fill="#171312" opacity="0.92"/>
-    <rect x="42" y="36" width="500" height="2" fill="#e06c3a"/>
-    <rect x="42" y="64" width="500" height="2" fill="#4a3c34"/>
+    <rect x="44" y="38" width="564" height="30" fill="#120d0b" opacity="0.72"/>
+    <rect x="42" y="36" width="564" height="30" fill="#171312" opacity="0.92"/>
+    <rect x="42" y="36" width="564" height="2" fill="#e06c3a"/>
+    <rect x="42" y="64" width="564" height="2" fill="#4a3c34"/>
     <rect x="42" y="36" width="2" height="30" fill="#4a3c34"/>
-    <rect x="540" y="36" width="2" height="30" fill="#4a3c34"/>
-    <rect class="dot-pulse" x="54" y="47" width="8" height="8" fill="{badge_col}"/>
+    <rect x="604" y="36" width="2" height="30" fill="#4a3c34"/>
+    <rect class="dot-pulse" x="54" y="47" width="8" height="8" fill="{sky['badge_col']}"/>
     <text x="70" y="55" font-family="{MONO_FONT}" font-size="11" font-weight="700" letter-spacing="0.2" fill="#f5efe4">{live_line}</text>
-    <rect x="426" y="41" width="106" height="20" fill="{badge_col}" opacity="0.18"/>
-    <text x="479" y="55" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="{badge_col}">{badge_label}</text>
+    <rect x="478" y="41" width="120" height="20" fill="{sky['badge_col']}" opacity="0.18"/>
+    <text x="538" y="55" text-anchor="middle" font-family="{MONO_FONT}" font-size="10" font-weight="700" letter-spacing="0.5" fill="{sky['badge_col']}">{sky['badge_label']}</text>
   </g>
 
   <!-- 5x7 Pixel Title: PHAN CAO HUY -->
@@ -603,7 +1023,15 @@ def render_hero_svg(
 '''
 
 
-def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: str, repo_val: str, repo_sub: str) -> str:
+def render_now_svg(
+    theme: str,
+    weather_text: str,
+    weather_code: int,
+    time_str: str,
+    sky: dict,
+    repo_val: str,
+    repo_sub: str,
+) -> str:
     is_dark = theme == "dark"
     if is_dark:
         bg = "#171312"
@@ -642,8 +1070,12 @@ def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: st
         "K": "#241610",
     }
 
+    wind_int = round(sky["wind"])
+    cloud_pct = sky["cloud"]
+    saigon_sub = f"{time_str} · Wind {wind_int}km/h · Cloud {cloud_pct}%"
+
     cols = [
-        ("01", "SAIGON NOW", html.escape(weather_val), html.escape(time_sub), weather_sprite),
+        ("01", "SAIGON NOW", html.escape(weather_text), html.escape(saigon_sub), weather_sprite),
         ("02", "TINKERING", html.escape(repo_val), html.escape(repo_sub), LAPTOP_10),
         ("03", "DIRECTION", "Papers → Products", "LLMs, Vision &amp; Edge AI", SPARK_10),
         ("04", "OFF KEYBOARD", "Volleyball &amp; Hoops", "One Piece · Coffee", BALL_10),
@@ -668,7 +1100,6 @@ def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: st
   <rect x="4" y="4" width="1192" height="36" fill="{header_bg}"/>
   <rect x="4" y="40" width="1192" height="2" fill="{border}"/>
 
-  <!-- 2px Pixel Column Dividers -->
   <rect x="299" y="4" width="2" height="110" fill="{border}"/>
   <rect x="599" y="4" width="2" height="110" fill="{border}"/>
   <rect x="899" y="4" width="2" height="110" fill="{border}"/>
@@ -678,44 +1109,67 @@ def render_now_svg(theme: str, weather_val: str, weather_code: int, time_sub: st
 '''
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="dist")
+    parser.add_argument(
+        "--force-phase",
+        choices=["auto", "dawn", "morning", "noon", "afternoon", "sunset", "night"],
+        default="auto",
+    )
     parser.add_argument("--force-scene", choices=["auto", "morning", "sunset", "night"], default="auto")
+    parser.add_argument("--force-cloud", type=int, default=None)
+    parser.add_argument("--force-wind", type=float, default=None)
     parser.add_argument("--force-rain", action="store_true")
+    parser.add_argument("--force-storm", action="store_true")
+    parser.add_argument("--force-code", type=int, default=None)
+    parser.add_argument("--force-weather-label", default=None)
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    weather_val, weather_code = fetch_weather()
-    time_sub, time_str, _mood, ict_hour = get_ict_status()
-    scene, is_rain = choose_scene(ict_hour, weather_code, args.force_scene, args.force_rain)
+    weather = fetch_weather()
+    if args.force_storm:
+        weather["code"] = 95
+        weather["text"] = args.force_weather_label or "26°C · Thunderstorm"
+    elif args.force_rain:
+        weather["code"] = 63
+        weather["text"] = args.force_weather_label or "27°C · Rain"
+    elif args.force_code is not None:
+        weather["code"] = args.force_code
+    elif args.force_cloud is not None:
+        weather["code"] = 3 if args.force_cloud >= 70 else (2 if args.force_cloud >= 25 else 0)
+    if args.force_weather_label and not (args.force_storm or args.force_rain):
+        weather["text"] = args.force_weather_label
+
+    _, time_str, _, ict_hour = get_ict_status()
+    effective_phase = args.force_phase if args.force_phase != "auto" else args.force_scene
+    sky = resolve_sky_state(
+        ict_hour,
+        weather,
+        force_phase=effective_phase,
+        force_cloud=args.force_cloud,
+        force_wind=args.force_wind,
+        force_rain=args.force_rain,
+        force_storm=args.force_storm,
+    )
     repo_val, repo_sub = fetch_latest_repo()
 
-    (out_dir / "hero-dark.svg").write_text(
-        render_hero_svg("dark", scene, is_rain, weather_val, time_str),
-        encoding="utf-8",
-        newline="\n",
-    )
-    (out_dir / "hero-light.svg").write_text(
-        render_hero_svg("light", scene, is_rain, weather_val, time_str),
-        encoding="utf-8",
-        newline="\n",
-    )
-    (out_dir / "now-dark.svg").write_text(
-        render_now_svg("dark", weather_val, weather_code, time_sub, repo_val, repo_sub),
-        encoding="utf-8",
-        newline="\n",
-    )
-    (out_dir / "now-light.svg").write_text(
-        render_now_svg("light", weather_val, weather_code, time_sub, repo_val, repo_sub),
-        encoding="utf-8",
-        newline="\n",
-    )
+    outputs = {
+        "hero-dark.svg": render_hero_svg("dark", sky, weather["text"], time_str),
+        "hero-light.svg": render_hero_svg("light", sky, weather["text"], time_str),
+        "now-dark.svg": render_now_svg("dark", weather["text"], weather["code"], time_str, sky, repo_val, repo_sub),
+        "now-light.svg": render_now_svg("light", weather["text"], weather["code"], time_str, sky, repo_val, repo_sub),
+    }
+    for fname, svg_str in outputs.items():
+        ET.fromstring(svg_str)
+        (out_dir / fname).write_text(svg_str, encoding="utf-8", newline="\n")
+
     print(
-        f"Updated Hero & Now SVGs in {out_dir}: scene='{scene}' (rain={is_rain}), "
-        f"weather='{weather_val}' (code={weather_code}), time='{time_sub}', repo='{repo_val}'"
+        f"Updated Hero & Now SVGs in {out_dir}: phase='{sky['phase']}', scene='{sky['scene_key']}', "
+        f"cloud={sky['cloud']}% ({sky['cloud_tier']}), wind={sky['wind']}km/h, "
+        f"rain={sky['is_rain']}, storm={sky['is_storm']}, badge='{sky['badge_label']}'"
     )
 
 
