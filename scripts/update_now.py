@@ -66,11 +66,7 @@ SCENE_META = {
         "scrim_op_start": "0.86",
         "scrim_op_mid": "0.62",
         "scrim_op_tail": "0.18",
-        "boxes": {
-            "landmark": (902, 60, 74, 158),
-            "jetson": (590, 444, 196, 102),
-            "coffee": (990, 336, 76, 128),
-        },
+        "jetson_led": (676, 543),
     },
     "sunset": {
         "file": "saigon-sunset.jpg",
@@ -84,11 +80,7 @@ SCENE_META = {
         "scrim_op_start": "0.84",
         "scrim_op_mid": "0.60",
         "scrim_op_tail": "0.16",
-        "boxes": {
-            "landmark": (624, 48, 84, 162),
-            "jetson": (686, 412, 184, 106),
-            "coffee": (1006, 338, 66, 112),
-        },
+        "jetson_led": (856, 488),
     },
     "night_clear": {
         "file": "saigon-night-clear.jpg",
@@ -102,11 +94,7 @@ SCENE_META = {
         "scrim_op_start": "0.78",
         "scrim_op_mid": "0.52",
         "scrim_op_tail": "0.12",
-        "boxes": {
-            "landmark": (814, 44, 82, 174),
-            "jetson": (774, 410, 192, 104),
-            "coffee": (636, 352, 62, 106),
-        },
+        "jetson_led": (865, 477),
     },
     "night_rain": {
         "file": "saigon-night.jpg",
@@ -120,11 +108,7 @@ SCENE_META = {
         "scrim_op_start": "0.80",
         "scrim_op_mid": "0.54",
         "scrim_op_tail": "0.14",
-        "boxes": {
-            "landmark": (586, 72, 78, 152),
-            "jetson": (716, 442, 178, 96),
-            "coffee": (1106, 386, 68, 114),
-        },
+        "jetson_led": (787, 504),
     },
 }
 
@@ -232,6 +216,19 @@ SUN_10 = [
     "..AAAAAA..",
     ".A..AA..A.",
     "....AA....",
+]
+
+MOON_10 = [
+    "....YYYY..",
+    "..YYYYYY..",
+    ".YYYYY....",
+    ".YYYY...A.",
+    "YYYY......",
+    "YYYY......",
+    ".YYYY.....",
+    ".YYYYY....",
+    "..YYYYYY..",
+    "....YYYY..",
 ]
 
 CLOUD_10 = [
@@ -402,13 +399,13 @@ def fetch_weather() -> dict:
         }
 
 
-def pick_weather_sprite(code: int) -> list[str]:
-    if code in (0, 1):
-        return SUN_10
+def pick_weather_sprite(code: int, is_night: bool = False) -> list[str]:
     if code in STORM_CODES:
         return STORM_10
     if code in RAIN_CODES:
         return RAIN_10
+    if code in (0, 1):
+        return MOON_10 if is_night else SUN_10
     return CLOUD_10
 
 
@@ -775,32 +772,15 @@ def build_sky_atmosphere(sky: dict, meta: dict) -> list[str]:
     <rect class="beacon-blink" x="{sp_x}" y="{sp_y}" width="3" height="3" fill="#ff5a36"/>
     <rect class="beacon-blink" x="{bx_x}" y="{bx_y}" width="3" height="3" fill="#ff5a36"/>''')
 
-    # 8. Tactical Computer Vision HUD Overlay (3 clean corner-bracket boxes + 60fps scanline)
-    boxes = meta.get("boxes", {})
-    hud_specs = [
-        ("landmark", "LANDMARK_81 0.99", "#f4b860"),
-        ("jetson", "JETSON_ORIN 30FPS", "#4ade80"),
-        ("coffee", "PHIN_BREW 0.98", "#67e8f9"),
-    ]
-    hud_elems = ['    <rect class="cv-scan" x="500" y="-12" width="690" height="3" fill="url(#scan-grad)"/>']
-    for key, lbl, col in hud_specs:
-        if key not in boxes:
-            continue
-        bx, by, bw, bh = boxes[key]
-        ck = 10
-        tw = len(lbl) * 6 + 10
-        hud_elems.append(
-            f'    <g opacity="0.88">\n'
-            f'      <path d="M {bx} {by + ck} L {bx} {by} L {bx + ck} {by} '
-            f'M {bx + bw - ck} {by} L {bx + bw} {by} L {bx + bw} {by + ck} '
-            f'M {bx} {by + bh - ck} L {bx} {by + bh} L {bx + ck} {by + bh} '
-            f'M {bx + bw - ck} {by + bh} L {bx + bw} {by + bh} L {bx + bw} {by + bh - ck}" '
-            f'fill="none" stroke="{col}" stroke-width="1.6"/>\n'
-            f'      <rect x="{bx}" y="{max(8, by - 14)}" width="{tw}" height="13" fill="#120d0b" opacity="0.82"/>\n'
-            f'      <text x="{bx + 5}" y="{max(18, by - 4)}" font-family="{MONO_FONT}" font-size="9" font-weight="700" fill="{col}">{lbl}</text>\n'
+    # 8. Subtle pulsing emerald LED on the Jetson Orin board
+    if meta.get("jetson_led") is not None:
+        jx, jy = meta["jetson_led"]
+        layers.append(
+            f'    <g class="jetson-led">\n'
+            f'      <circle cx="{jx}" cy="{jy}" r="9" fill="url(#jetson-led-halo)"/>\n'
+            f'      <rect x="{jx - 1}" y="{jy - 1}" width="3" height="3" rx="1" fill="#86efac"/>\n'
             f'    </g>'
         )
-    layers.append("\n".join(hud_elems))
 
     return layers
 
@@ -850,12 +830,11 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
     <clipPath id="hero-clip">
       <rect x="4" y="4" width="1192" height="604"/>
     </clipPath>
-    <linearGradient id="scan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#67e8f9" stop-opacity="0.32"/>
-      <stop offset="75%" stop-color="#4ade80" stop-opacity="0.32"/>
+    <radialGradient id="jetson-led-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#86efac" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#4ade80" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
-    </linearGradient>
+    </radialGradient>
     <radialGradient id="sun-bloom" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fffdf0" stop-opacity="0.95"/>
       <stop offset="35%" stop-color="#ffe098" stop-opacity="0.48"/>
@@ -907,7 +886,7 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
       .rain-far {{ animation: rainTile 1.55s linear infinite; will-change: transform; }}
       .rain-mid {{ animation: rainTile 1.02s linear infinite; will-change: transform; }}
       .rain-near {{ animation: rainTile 0.68s linear infinite; will-change: transform; }}
-      .cv-scan {{ animation: scanSweep 7.5s linear infinite; will-change: transform; }}
+      .jetson-led {{ animation: ledBreath 2.6s ease-in-out infinite; }}
       .sp-a {{ animation: splashPop 0.9s ease-out infinite; }}
       .sp-b {{ animation: splashPop 1.1s ease-out 0.45s infinite; }}
       .storm-flash {{ opacity: 0; animation: stormFlash 8.5s ease-in-out infinite; }}
@@ -979,11 +958,9 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
         from {{ transform: translate3d(0, 0, 0); }}
         to {{ transform: translate3d(0, 620px, 0); }}
       }}
-      @keyframes scanSweep {{
-        0% {{ transform: translate3d(0, 0, 0); opacity: 0; }}
-        10% {{ opacity: 0.85; }}
-        90% {{ opacity: 0.85; }}
-        100% {{ transform: translate3d(0, 610px, 0); opacity: 0; }}
+      @keyframes ledBreath {{
+        0%, 100% {{ opacity: 0.32; }}
+        50% {{ opacity: 0.96; }}
       }}
       @keyframes splashPop {{
         0%, 100% {{ transform: translate3d(0, 0, 0); opacity: 0.2; }}
@@ -1092,7 +1069,7 @@ def render_now_svg(
         sage = "#4f7348"
         cloud_col = "#8c7f72"
 
-    weather_sprite = pick_weather_sprite(weather_code)
+    weather_sprite = pick_weather_sprite(weather_code, is_night=(sky["phase"] == "night"))
     sprite_cmap = {
         "A": amber,
         "Y": "#f7d894" if is_dark else "#e8b054",
