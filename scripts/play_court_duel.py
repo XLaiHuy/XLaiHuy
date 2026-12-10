@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "court-duel.json"
 ASSETS_DIR = ROOT / "assets"
-COURT_BG_PATH = ASSETS_DIR / "scenes" / "rooftop-court.png"
+COURT_BG_PATH = ASSETS_DIR / "scenes" / "rooftop-court.jpg"
 
 MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 SANS_FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
@@ -291,9 +291,9 @@ def render_scoreboard_svg(theme: str, state: dict) -> str:
 
 {pixel_frame(2, 2, 1196, 616, 4, 2, bg, border, bevel)}
 
-  <!-- Saigon Rooftop Night Court Backdrop (exact 3x scale 1200x570) -->
+  <!-- Native 1:1 HD Saigon Rooftop Night Court Backdrop (1200x570) -->
   <g clip-path="url(#court-clip)">
-    <image href="data:image/png;base64,{court_b64}" x="0" y="0" width="1200" height="570" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <image href="data:image/jpeg;base64,{court_b64}" x="0" y="0" width="1200" height="570" preserveAspectRatio="xMidYMid slice"/>
     <rect class="lamp-glow" x="192" y="54" width="44" height="18" fill="#f7d894"/>
     <rect class="lamp-glow" x="962" y="54" width="44" height="18" fill="#f7d894"/>
 

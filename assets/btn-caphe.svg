@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 42" width="146" height="42" shape-rendering="crispEdges" role="img" aria-label="Cà Phê">
+  <polygon points="4,2 144,2 144,4 146,4 146,40 144,40 144,42 4,42 4,40 2,40 2,4 4,4" fill="#5c2712"/>
+  <polygon points="2,0 142,0 142,2 144,2 144,36 142,36 142,38 2,38 2,36 0,36 0,2 2,2" fill="#c85424"/>
+  <rect x="2" y="0" width="140" height="2" fill="#f29366"/>
+  <rect x="2" y="36" width="140" height="2" fill="#f29366"/>
+  <rect x="0" y="2" width="2" height="34" fill="#f29366"/>
+  <rect x="142" y="2" width="2" height="34" fill="#f29366"/>
+  <rect x="2" y="2" width="140" height="2" fill="#f29366" opacity="0.45"/>
+  <rect x="18" y="9" width="2" height="2" fill="#f7e3c6"/>
+  <rect x="24" y="9" width="2" height="2" fill="#f7e3c6"/>
+  <rect x="14" y="11" width="16" height="2" fill="#fffdf8"/>
+  <rect x="12" y="13" width="20" height="2" fill="#fffdf8"/>
+  <rect x="14" y="15" width="16" height="2" fill="#fffdf8"/>
+  <rect x="14" y="17" width="2" height="2" fill="#fffdf8"/>
+  <rect x="16" y="17" width="12" height="2" fill="#241610"/>
+  <rect x="28" y="17" width="2" height="2" fill="#fffdf8"/>
+  <rect x="14" y="19" width="2" height="2" fill="#fffdf8"/>
+  <rect x="16" y="19" width="12" height="2" fill="#241610"/>
+  <rect x="28" y="19" width="2" height="2" fill="#fffdf8"/>
+  <rect x="14" y="21" width="2" height="2" fill="#fffdf8"/>
+  <rect x="16" y="21" width="14" height="2" fill="#f4b860"/>
+  <rect x="30" y="21" width="2" height="2" fill="#fffdf8"/>
+  <rect x="16" y="23" width="12" height="2" fill="#fffdf8"/>
+  <rect x="14" y="25" width="16" height="2" fill="#241610"/>
+  <text x="40" y="23" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Cà Phê</text>
+  <text x="132" y="23" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fff3dc">+1</text>
+</svg>

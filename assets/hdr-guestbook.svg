@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" width="100%" shape-rendering="crispEdges" role="img" aria-label="SAIGON COFFEE &amp; GUESTBOOK">
+  <rect x="2" y="2" width="336" height="30" fill="#171312"/>
+  <rect x="2" y="2" width="336" height="2" fill="#4a3c34"/>
+  <rect x="2" y="30" width="336" height="2" fill="#4a3c34"/>
+  <rect x="2" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="336" y="2" width="2" height="30" fill="#4a3c34"/>
+  <rect x="4" y="4" width="4" height="26" fill="#e06c3a"/>
+  <rect x="20" y="7" width="2" height="2" fill="#d6cab8"/>
+  <rect x="26" y="7" width="2" height="2" fill="#d6cab8"/>
+  <rect x="22" y="9" width="2" height="2" fill="#d6cab8"/>
+  <rect x="28" y="9" width="2" height="2" fill="#d6cab8"/>
+  <rect x="16" y="13" width="16" height="2" fill="#f5efe4"/>
+  <rect x="14" y="15" width="20" height="2" fill="#f5efe4"/>
+  <rect x="16" y="17" width="16" height="2" fill="#f5efe4"/>
+  <rect x="16" y="19" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="19" width="14" height="2" fill="#e06c3a"/>
+  <rect x="32" y="19" width="2" height="2" fill="#f5efe4"/>
+  <rect x="16" y="21" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="21" width="12" height="2" fill="#e06c3a"/>
+  <rect x="30" y="21" width="2" height="2" fill="#f5efe4"/>
+  <rect x="18" y="23" width="12" height="2" fill="#f5efe4"/>
+  <rect x="16" y="25" width="16" height="2" fill="#e06c3a"/>
+  <text x="44" y="21.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="0.8" fill="#f5efe4">SAIGON COFFEE &amp; GUESTBOOK</text>
+  <rect x="348" y="15" width="48" height="4" fill="#e06c3a"/>
+  <rect x="400" y="16" width="790" height="2" fill="#5c4d42" opacity="0.65"/>
+  <rect x="1192" y="14" width="6" height="6" fill="#e06c3a"/>
+</svg>

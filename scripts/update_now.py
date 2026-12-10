@@ -52,7 +52,7 @@ FONT_5X7 = {
 
 SCENE_META = {
     "morning": {
-        "file": "saigon-morning.png",
+        "file": "saigon-morning.jpg",
         "badge": "MORNING BREW",
         "badge_col": "#7fa676",
         "steam_x": 596,
@@ -64,7 +64,7 @@ SCENE_META = {
         "scrim_op_tail": "0.26",
     },
     "sunset": {
-        "file": "saigon-sunset.png",
+        "file": "saigon-sunset.jpg",
         "badge": "GOLDEN HOUR",
         "badge_col": "#f4b860",
         "steam_x": 611,
@@ -76,7 +76,7 @@ SCENE_META = {
         "scrim_op_tail": "0.22",
     },
     "night": {
-        "file": "saigon-night.png",
+        "file": "saigon-night.jpg",
         "badge": "RAINY NIGHT",
         "badge_col": "#e06c3a",
         "steam_x": 1031,
@@ -342,7 +342,11 @@ def render_hero_svg(
 
     meta = SCENE_META[scene]
     scene_b64 = load_scene_b64(meta["file"])
-    badge_label = "RAINY NIGHT" if (scene == "night" and is_rain) else ("SAIGON NIGHT" if scene == "night" else meta["badge"])
+    badge_label = (
+        "RAINY NIGHT"
+        if (scene == "night" and is_rain)
+        else ("RAINY SAIGON" if is_rain else ("SAIGON NIGHT" if scene == "night" else meta["badge"]))
+    )
     badge_col = meta["badge_col"]
 
     sx = meta["steam_x"]
@@ -350,8 +354,8 @@ def render_hero_svg(
     bx = meta["spire_x"]
     by = meta["spire_y"]
 
-    # Falling pixel rain streaks ONLY when raining
-    rain_elems = []
+    # Time-of-day atmospheric CSS animations (SVG-only @keyframes, GitHub safe)
+    atmosphere_elems = []
     if is_rain:
         drops = [
             (46, -40, 14, 0.28, "r1"),
@@ -368,18 +372,62 @@ def render_hero_svg(
             (920, 110, 16, 0.22, "r3"),
             (1010, 70, 14, 0.20, "r1"),
         ]
-        for dx, dy, dh, op, cls in drops:
-            rain_elems.append(
-                f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
-            )
-
-    rain_block = ""
-    if rain_elems:
-        rain_block = (
-            '    <g transform="rotate(13 600 306)">\n'
-            + "\n".join(rain_elems)
-            + "\n    </g>"
+        rain_lines = "\n".join(
+            f'      <rect class="{cls}" x="{dx}" y="{dy}" width="2" height="{dh}" fill="#dce6f2" opacity="{op}"/>'
+            for dx, dy, dh, op, cls in drops
         )
+        atmosphere_elems.append(f'    <g transform="rotate(13 600 306)">\n{rain_lines}\n    </g>')
+    elif scene == "morning":
+        atmosphere_elems.append('''    <g class="cloud-a" opacity="0.34">
+      <rect x="598" y="64" width="28" height="4" fill="#fffdf8"/>
+      <rect x="590" y="68" width="44" height="4" fill="#fffdf8"/>
+      <rect x="594" y="72" width="36" height="4" fill="#f5efe4"/>
+    </g>
+    <g class="cloud-b" opacity="0.28">
+      <rect x="942" y="88" width="24" height="4" fill="#fffdf8"/>
+      <rect x="934" y="92" width="40" height="4" fill="#fffdf8"/>
+      <rect x="938" y="96" width="30" height="4" fill="#f5efe4"/>
+    </g>
+    <g>
+      <rect class="mote-a" x="596" y="318" width="3" height="3" fill="#f7d894"/>
+      <rect class="mote-b" x="668" y="294" width="3" height="3" fill="#fff3dc"/>
+      <rect class="mote-a" x="762" y="346" width="3" height="3" fill="#f7d894"/>
+      <rect class="mote-b" x="844" y="312" width="3" height="3" fill="#f4b860"/>
+      <rect class="mote-a" x="936" y="356" width="3" height="3" fill="#f7d894"/>
+      <rect class="mote-b" x="1042" y="328" width="3" height="3" fill="#fff3dc"/>
+    </g>''')
+    elif scene == "sunset":
+        atmosphere_elems.append('''    <g>
+      <rect class="mote-a" x="608" y="310" width="3" height="3" fill="#f4b860"/>
+      <rect class="mote-b" x="720" y="338" width="3" height="3" fill="#f7d894"/>
+      <rect class="mote-a" x="850" y="298" width="3" height="3" fill="#e06c3a"/>
+      <rect class="mote-b" x="980" y="326" width="3" height="3" fill="#f4b860"/>
+      <rect class="win-a" x="742" y="196" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="752" y="224" width="4" height="4" fill="#f4b860"/>
+      <rect class="win-a" x="886" y="182" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="902" y="210" width="4" height="4" fill="#f4b860"/>
+      <rect class="win-a" x="1042" y="168" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="1050" y="204" width="4" height="4" fill="#f4b860"/>
+    </g>''')
+    else:
+        atmosphere_elems.append('''    <g>
+      <rect class="star-a" x="592" y="48" width="3" height="3" fill="#f7d894"/>
+      <rect class="star-b" x="646" y="76" width="3" height="3" fill="#dce6f2"/>
+      <rect class="star-a" x="714" y="38" width="3" height="3" fill="#fff3dc"/>
+      <rect class="star-b" x="788" y="64" width="3" height="3" fill="#f7d894"/>
+      <rect class="star-a" x="862" y="42" width="3" height="3" fill="#dce6f2"/>
+      <rect class="star-b" x="944" y="72" width="3" height="3" fill="#fff3dc"/>
+      <rect class="star-a" x="1028" y="46" width="3" height="3" fill="#f7d894"/>
+      <rect class="star-b" x="1104" y="84" width="3" height="3" fill="#dce6f2"/>
+      <rect class="win-a" x="660" y="218" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="670" y="246" width="4" height="4" fill="#f4b860"/>
+      <rect class="win-a" x="794" y="230" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="872" y="206" width="4" height="4" fill="#f4b860"/>
+      <rect class="win-a" x="954" y="236" width="4" height="4" fill="#f7d894"/>
+      <rect class="win-b" x="1086" y="220" width="4" height="4" fill="#f4b860"/>
+    </g>''')
+
+    rain_block = "\n".join(atmosphere_elems)
 
     # Coffee phin steam puffs centered above each scene's phin cup
     steam_block = f'''    <g>
@@ -437,6 +485,36 @@ def render_hero_svg(
       .r1 {{ animation: rainA 1.1s linear infinite; }}
       .r2 {{ animation: rainB 1.3s linear infinite; }}
       .r3 {{ animation: rainC 0.95s linear infinite; }}
+      .cloud-a {{ animation: cloudDriftA 22s linear infinite; }}
+      .cloud-b {{ animation: cloudDriftB 28s linear infinite; }}
+      .mote-a {{ animation: moteFloat 4.8s steps(6) infinite; }}
+      .mote-b {{ animation: moteFloat 5.6s steps(6) 1.8s infinite; }}
+      .star-a {{ animation: twinkleSoft 2.4s steps(2) infinite; }}
+      .star-b {{ animation: twinkleSoft 3.1s steps(2) 1.1s infinite; }}
+      .win-a {{ animation: winBlink 3.4s steps(2) infinite; }}
+      .win-b {{ animation: winBlink 4.2s steps(2) 1.4s infinite; }}
+      @keyframes cloudDriftA {{
+        0% {{ transform: translateX(-18px); }}
+        50% {{ transform: translateX(26px); }}
+        100% {{ transform: translateX(-18px); }}
+      }}
+      @keyframes cloudDriftB {{
+        0% {{ transform: translateX(20px); }}
+        50% {{ transform: translateX(-24px); }}
+        100% {{ transform: translateX(20px); }}
+      }}
+      @keyframes moteFloat {{
+        0%, 100% {{ transform: translateY(0px); opacity: 0.25; }}
+        50% {{ transform: translateY(-10px); opacity: 0.85; }}
+      }}
+      @keyframes twinkleSoft {{
+        0%, 100% {{ opacity: 0.25; }}
+        50% {{ opacity: 0.95; }}
+      }}
+      @keyframes winBlink {{
+        0%, 60% {{ opacity: 0.85; }}
+        61%, 100% {{ opacity: 0.22; }}
+      }}
       @keyframes stepPulse {{
         0%, 54% {{ opacity: 1; }}
         55%, 100% {{ opacity: 0.25; }}
@@ -468,9 +546,9 @@ def render_hero_svg(
 
 {pixel_frame(2, 2, 1196, 608, 4, 2, bg_outer, border, bevel)}
 
-  <!-- Crisp Hi-Bit Pixel Scene (exact 3x scale 1200x612) + Subtle Animated Atmosphere -->
+  <!-- Native 1:1 HD Hi-Bit Pixel Scene (1200x612) + Time-of-Day Animated Atmosphere -->
   <g clip-path="url(#hero-clip)">
-    <image href="data:image/png;base64,{scene_b64}" x="0" y="0" width="1200" height="612" preserveAspectRatio="xMidYMid slice" style="image-rendering: pixelated; image-rendering: crisp-edges;"/>
+    <image href="data:image/jpeg;base64,{scene_b64}" x="0" y="0" width="1200" height="612" preserveAspectRatio="xMidYMid slice"/>
 {rain_block}
 {steam_block}
     <rect class="beacon-blink" x="{bx}" y="{by}" width="3" height="3" fill="#ff5a36"/>

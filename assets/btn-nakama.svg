@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 42" width="158" height="42" shape-rendering="crispEdges" role="img" aria-label="Nakama Hi">
+  <polygon points="4,2 156,2 156,4 158,4 158,40 156,40 156,42 4,42 4,40 2,40 2,4 4,4" fill="#59350b"/>
+  <polygon points="2,0 154,0 154,2 156,2 156,36 154,36 154,38 2,38 2,36 0,36 0,2 2,2" fill="#b8741e"/>
+  <rect x="2" y="0" width="152" height="2" fill="#f4b860"/>
+  <rect x="2" y="36" width="152" height="2" fill="#f4b860"/>
+  <rect x="0" y="2" width="2" height="34" fill="#f4b860"/>
+  <rect x="154" y="2" width="2" height="34" fill="#f4b860"/>
+  <rect x="2" y="2" width="152" height="2" fill="#f4b860" opacity="0.45"/>
+  <rect x="20" y="9" width="4" height="2" fill="#f4b860"/>
+  <rect x="18" y="11" width="8" height="2" fill="#f4b860"/>
+  <rect x="16" y="13" width="12" height="2" fill="#f4b860"/>
+  <rect x="14" y="15" width="16" height="2" fill="#f4b860"/>
+  <rect x="12" y="17" width="20" height="2" fill="#fff8d6"/>
+  <rect x="14" y="19" width="16" height="2" fill="#fffdf8"/>
+  <rect x="16" y="21" width="12" height="2" fill="#fffdf8"/>
+  <rect x="18" y="23" width="8" height="2" fill="#fffdf8"/>
+  <text x="40" y="23" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Nakama Hi</text>
+  <text x="144" y="23" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fff3dc">+1</text>
+</svg>

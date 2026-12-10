@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" width="100%" shape-rendering="crispEdges" role="img" aria-label="Core Stack RPG Equipment Loadout">
+  <polygon points="6,2 1194,2 1194,6 1198,6 1198,376 1194,376 1194,380 6,380 6,376 2,376 2,6 6,6" fill="#f5efe4"/>
+  <rect x="6" y="2" width="1188" height="2" fill="#5c4d42"/>
+  <rect x="6" y="378" width="1188" height="2" fill="#5c4d42"/>
+  <rect x="2" y="6" width="2" height="370" fill="#5c4d42"/>
+  <rect x="1196" y="6" width="2" height="370" fill="#5c4d42"/>
+  <rect x="4" y="4" width="2" height="2" fill="#5c4d42"/>
+  <rect x="1194" y="4" width="2" height="2" fill="#5c4d42"/>
+  <rect x="4" y="376" width="2" height="2" fill="#5c4d42"/>
+  <rect x="1194" y="376" width="2" height="2" fill="#5c4d42"/>
+  <rect x="6" y="4" width="1188" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="4" y="4" width="1192" height="38" fill="#ece3d3"/>
+  <rect x="4" y="42" width="1192" height="2" fill="#5c4d42"/>
+  <rect x="16" y="16" width="10" height="10" fill="#c85424"/>
+  <text x="36" y="27" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.9" fill="#1e1815">EQUIPMENT // CORE STACK</text>
+  <text x="1182" y="27" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.7" fill="#63584f">CLASS: AI ENGINEER · SAIGON</text>
+  <polygon points="21,58 589,58 589,61 592,61 592,201 589,201 589,204 21,204 21,201 18,201 18,61 21,61" fill="#fbf7ef"/>
+  <rect x="21" y="58" width="568" height="2" fill="#5c4d42"/>
+  <rect x="21" y="202" width="568" height="2" fill="#5c4d42"/>
+  <rect x="18" y="61" width="2" height="140" fill="#5c4d42"/>
+  <rect x="590" y="61" width="2" height="140" fill="#5c4d42"/>
+  <rect x="20" y="60" width="1" height="2" fill="#5c4d42"/>
+  <rect x="589" y="60" width="1" height="2" fill="#5c4d42"/>
+  <rect x="20" y="201" width="1" height="2" fill="#5c4d42"/>
+  <rect x="589" y="201" width="1" height="2" fill="#5c4d42"/>
+  <rect x="21" y="60" width="568" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="20" y="60" width="570" height="34" fill="#efe7d9"/>
+  <rect x="20" y="94" width="570" height="2" fill="#5c4d42"/>
+  <rect x="22" y="62" width="6" height="30" fill="#c85424"/>
+  <rect x="44" y="67" width="4" height="2" fill="#c85424"/>
+  <rect x="40" y="69" width="12" height="2" fill="#c85424"/>
+  <rect x="38" y="71" width="4" height="2" fill="#c85424"/>
+  <rect x="42" y="71" width="8" height="2" fill="#e8b054"/>
+  <rect x="50" y="71" width="4" height="2" fill="#c85424"/>
+  <rect x="36" y="73" width="4" height="2" fill="#c85424"/>
+  <rect x="40" y="73" width="2" height="2" fill="#e8b054"/>
+  <rect x="42" y="73" width="8" height="2" fill="#c85424"/>
+  <rect x="50" y="73" width="2" height="2" fill="#e8b054"/>
+  <rect x="52" y="73" width="4" height="2" fill="#c85424"/>
+  <rect x="36" y="75" width="2" height="2" fill="#c85424"/>
+  <rect x="38" y="75" width="4" height="2" fill="#e8b054"/>
+  <rect x="42" y="75" width="8" height="2" fill="#c85424"/>
+  <rect x="50" y="75" width="4" height="2" fill="#e8b054"/>
+  <rect x="54" y="75" width="2" height="2" fill="#c85424"/>
+  <rect x="36" y="77" width="4" height="2" fill="#c85424"/>
+  <rect x="40" y="77" width="12" height="2" fill="#e8b054"/>
+  <rect x="52" y="77" width="4" height="2" fill="#c85424"/>
+  <rect x="38" y="79" width="4" height="2" fill="#c85424"/>
+  <rect x="42" y="79" width="8" height="2" fill="#e8b054"/>
+  <rect x="50" y="79" width="4" height="2" fill="#c85424"/>
+  <rect x="42" y="81" width="8" height="2" fill="#c85424"/>
+  <rect x="40" y="83" width="4" height="2" fill="#c85424"/>
+  <rect x="48" y="83" width="4" height="2" fill="#c85424"/>
+  <text x="64" y="82" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.7"><tspan fill="#c85424">SLOT 01</tspan><tspan dx="8" fill="#1e1815">// LLM &amp; RETRIEVAL</tspan></text>
+  <rect x="538" y="72" width="38" height="10" fill="#c85424" opacity="0.22"/>
+  <rect x="538" y="72" width="28" height="10" fill="#c85424"/>
+  <rect x="36" y="110" width="151" height="30" fill="#e7dcc9"/>
+  <rect x="36" y="110" width="151" height="2" fill="#b5a695"/>
+  <rect x="36" y="138" width="151" height="2" fill="#b5a695"/>
+  <rect x="36" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="185" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="38" y="112" width="3" height="26" fill="#c85424"/>
+  <text x="112.6" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Multi-LLM Routing</text>
+  <rect x="197" y="110" width="174" height="30" fill="#e7dcc9"/>
+  <rect x="197" y="110" width="174" height="2" fill="#b5a695"/>
+  <rect x="197" y="138" width="174" height="2" fill="#b5a695"/>
+  <rect x="197" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="369" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="199" y="112" width="3" height="26" fill="#c85424"/>
+  <text x="285.0" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Hybrid Vector + BM25</text>
+  <rect x="381" y="110" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="381" y="110" width="92" height="2" fill="#b5a695"/>
+  <rect x="381" y="138" width="92" height="2" fill="#b5a695"/>
+  <rect x="381" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="471" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="383" y="112" width="3" height="26" fill="#c85424"/>
+  <text x="428.0" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">GraphRAG</text>
+  <rect x="36" y="152" width="144" height="30" fill="#e7dcc9"/>
+  <rect x="36" y="152" width="144" height="2" fill="#b5a695"/>
+  <rect x="36" y="180" width="144" height="2" fill="#b5a695"/>
+  <rect x="36" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="178" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="38" y="154" width="3" height="26" fill="#c85424"/>
+  <text x="108.8" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Function Calling</text>
+  <rect x="190" y="152" width="151" height="30" fill="#e7dcc9"/>
+  <rect x="190" y="152" width="151" height="2" fill="#b5a695"/>
+  <rect x="190" y="180" width="151" height="2" fill="#b5a695"/>
+  <rect x="190" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="339" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="192" y="154" width="3" height="26" fill="#c85424"/>
+  <text x="266.6" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Guardrails &amp; Eval</text>
+  <rect x="351" y="152" width="159" height="30" fill="#e7dcc9"/>
+  <rect x="351" y="152" width="159" height="2" fill="#b5a695"/>
+  <rect x="351" y="180" width="159" height="2" fill="#b5a695"/>
+  <rect x="351" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="508" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="353" y="154" width="3" height="26" fill="#c85424"/>
+  <text x="431.4" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Context Compaction</text>
+  <polygon points="611,58 1179,58 1179,61 1182,61 1182,201 1179,201 1179,204 611,204 611,201 608,201 608,61 611,61" fill="#fbf7ef"/>
+  <rect x="611" y="58" width="568" height="2" fill="#5c4d42"/>
+  <rect x="611" y="202" width="568" height="2" fill="#5c4d42"/>
+  <rect x="608" y="61" width="2" height="140" fill="#5c4d42"/>
+  <rect x="1180" y="61" width="2" height="140" fill="#5c4d42"/>
+  <rect x="610" y="60" width="1" height="2" fill="#5c4d42"/>
+  <rect x="1179" y="60" width="1" height="2" fill="#5c4d42"/>
+  <rect x="610" y="201" width="1" height="2" fill="#5c4d42"/>
+  <rect x="1179" y="201" width="1" height="2" fill="#5c4d42"/>
+  <rect x="611" y="60" width="568" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="610" y="60" width="570" height="34" fill="#efe7d9"/>
+  <rect x="610" y="94" width="570" height="2" fill="#5c4d42"/>
+  <rect x="612" y="62" width="6" height="30" fill="#b57618"/>
+  <rect x="630" y="69" width="12" height="2" fill="#b57618"/>
+  <rect x="628" y="71" width="4" height="2" fill="#b57618"/>
+  <rect x="632" y="71" width="8" height="2" fill="#fffdf8"/>
+  <rect x="640" y="71" width="4" height="2" fill="#b57618"/>
+  <rect x="626" y="73" width="4" height="2" fill="#b57618"/>
+  <rect x="630" y="73" width="2" height="2" fill="#fffdf8"/>
+  <rect x="632" y="73" width="8" height="2" fill="#e8b054"/>
+  <rect x="640" y="73" width="2" height="2" fill="#fffdf8"/>
+  <rect x="642" y="73" width="4" height="2" fill="#b57618"/>
+  <rect x="626" y="75" width="2" height="2" fill="#b57618"/>
+  <rect x="628" y="75" width="2" height="2" fill="#fffdf8"/>
+  <rect x="630" y="75" width="4" height="2" fill="#e8b054"/>
+  <rect x="634" y="75" width="4" height="2" fill="#171312"/>
+  <rect x="638" y="75" width="4" height="2" fill="#e8b054"/>
+  <rect x="642" y="75" width="2" height="2" fill="#fffdf8"/>
+  <rect x="644" y="75" width="2" height="2" fill="#b57618"/>
+  <rect x="626" y="77" width="2" height="2" fill="#b57618"/>
+  <rect x="628" y="77" width="2" height="2" fill="#fffdf8"/>
+  <rect x="630" y="77" width="4" height="2" fill="#e8b054"/>
+  <rect x="634" y="77" width="4" height="2" fill="#171312"/>
+  <rect x="638" y="77" width="4" height="2" fill="#e8b054"/>
+  <rect x="642" y="77" width="2" height="2" fill="#fffdf8"/>
+  <rect x="644" y="77" width="2" height="2" fill="#b57618"/>
+  <rect x="626" y="79" width="4" height="2" fill="#b57618"/>
+  <rect x="630" y="79" width="2" height="2" fill="#fffdf8"/>
+  <rect x="632" y="79" width="8" height="2" fill="#e8b054"/>
+  <rect x="640" y="79" width="2" height="2" fill="#fffdf8"/>
+  <rect x="642" y="79" width="4" height="2" fill="#b57618"/>
+  <rect x="628" y="81" width="4" height="2" fill="#b57618"/>
+  <rect x="632" y="81" width="8" height="2" fill="#fffdf8"/>
+  <rect x="640" y="81" width="4" height="2" fill="#b57618"/>
+  <rect x="630" y="83" width="12" height="2" fill="#b57618"/>
+  <text x="654" y="82" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.7"><tspan fill="#b57618">SLOT 02</tspan><tspan dx="8" fill="#1e1815">// VISION &amp; MULTIMODAL</tspan></text>
+  <rect x="1128" y="72" width="38" height="10" fill="#b57618" opacity="0.22"/>
+  <rect x="1128" y="72" width="28" height="10" fill="#b57618"/>
+  <rect x="626" y="110" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="626" y="110" width="92" height="2" fill="#b5a695"/>
+  <rect x="626" y="138" width="92" height="2" fill="#b5a695"/>
+  <rect x="626" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="716" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="628" y="112" width="3" height="26" fill="#b57618"/>
+  <text x="673.0" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">PyTorch</text>
+  <rect x="728" y="110" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="728" y="110" width="92" height="2" fill="#b5a695"/>
+  <rect x="728" y="138" width="92" height="2" fill="#b5a695"/>
+  <rect x="728" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="818" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="730" y="112" width="3" height="26" fill="#b57618"/>
+  <text x="775.0" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">OpenCLIP</text>
+  <rect x="830" y="110" width="151" height="30" fill="#e7dcc9"/>
+  <rect x="830" y="110" width="151" height="2" fill="#b5a695"/>
+  <rect x="830" y="138" width="151" height="2" fill="#b5a695"/>
+  <rect x="830" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="979" y="110" width="2" height="30" fill="#b5a695"/>
+  <rect x="832" y="112" width="3" height="26" fill="#b57618"/>
+  <text x="906.6" y="129" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">YOLOX &amp; ByteTrack</text>
+  <rect x="626" y="152" width="106" height="30" fill="#e7dcc9"/>
+  <rect x="626" y="152" width="106" height="2" fill="#b5a695"/>
+  <rect x="626" y="180" width="106" height="2" fill="#b5a695"/>
+  <rect x="626" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="730" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="628" y="154" width="3" height="26" fill="#b57618"/>
+  <text x="679.8" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">OSNet Re-ID</text>
+  <rect x="742" y="152" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="742" y="152" width="92" height="2" fill="#b5a695"/>
+  <rect x="742" y="180" width="92" height="2" fill="#b5a695"/>
+  <rect x="742" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="832" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="744" y="154" width="3" height="26" fill="#b57618"/>
+  <text x="789.0" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">MediaPipe</text>
+  <rect x="844" y="152" width="128" height="30" fill="#e7dcc9"/>
+  <rect x="844" y="152" width="128" height="2" fill="#b5a695"/>
+  <rect x="844" y="180" width="128" height="2" fill="#b5a695"/>
+  <rect x="844" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="970" y="152" width="2" height="30" fill="#b5a695"/>
+  <rect x="846" y="154" width="3" height="26" fill="#b57618"/>
+  <text x="909.2" y="171" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">PhoWhisper ASR</text>
+  <polygon points="21,218 589,218 589,221 592,221 592,361 589,361 589,364 21,364 21,361 18,361 18,221 21,221" fill="#fbf7ef"/>
+  <rect x="21" y="218" width="568" height="2" fill="#5c4d42"/>
+  <rect x="21" y="362" width="568" height="2" fill="#5c4d42"/>
+  <rect x="18" y="221" width="2" height="140" fill="#5c4d42"/>
+  <rect x="590" y="221" width="2" height="140" fill="#5c4d42"/>
+  <rect x="20" y="220" width="1" height="2" fill="#5c4d42"/>
+  <rect x="589" y="220" width="1" height="2" fill="#5c4d42"/>
+  <rect x="20" y="361" width="1" height="2" fill="#5c4d42"/>
+  <rect x="589" y="361" width="1" height="2" fill="#5c4d42"/>
+  <rect x="21" y="220" width="568" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="20" y="220" width="570" height="34" fill="#efe7d9"/>
+  <rect x="20" y="254" width="570" height="2" fill="#5c4d42"/>
+  <rect x="22" y="222" width="6" height="30" fill="#4f7348"/>
+  <rect x="40" y="227" width="2" height="2" fill="#6f6052"/>
+  <rect x="50" y="227" width="2" height="2" fill="#6f6052"/>
+  <rect x="38" y="229" width="16" height="2" fill="#6f6052"/>
+  <rect x="36" y="231" width="4" height="2" fill="#6f6052"/>
+  <rect x="40" y="231" width="12" height="2" fill="#4f7348"/>
+  <rect x="52" y="231" width="4" height="2" fill="#6f6052"/>
+  <rect x="36" y="233" width="2" height="2" fill="#6f6052"/>
+  <rect x="38" y="233" width="4" height="2" fill="#4f7348"/>
+  <rect x="42" y="233" width="8" height="2" fill="#e8b054"/>
+  <rect x="50" y="233" width="4" height="2" fill="#4f7348"/>
+  <rect x="54" y="233" width="2" height="2" fill="#6f6052"/>
+  <rect x="36" y="235" width="2" height="2" fill="#6f6052"/>
+  <rect x="38" y="235" width="2" height="2" fill="#4f7348"/>
+  <rect x="40" y="235" width="4" height="2" fill="#e8b054"/>
+  <rect x="44" y="235" width="4" height="2" fill="#c85424"/>
+  <rect x="48" y="235" width="4" height="2" fill="#e8b054"/>
+  <rect x="52" y="235" width="2" height="2" fill="#4f7348"/>
+  <rect x="54" y="235" width="2" height="2" fill="#6f6052"/>
+  <rect x="36" y="237" width="2" height="2" fill="#6f6052"/>
+  <rect x="38" y="237" width="4" height="2" fill="#4f7348"/>
+  <rect x="42" y="237" width="8" height="2" fill="#e8b054"/>
+  <rect x="50" y="237" width="4" height="2" fill="#4f7348"/>
+  <rect x="54" y="237" width="2" height="2" fill="#6f6052"/>
+  <rect x="36" y="239" width="4" height="2" fill="#6f6052"/>
+  <rect x="40" y="239" width="12" height="2" fill="#4f7348"/>
+  <rect x="52" y="239" width="4" height="2" fill="#6f6052"/>
+  <rect x="38" y="241" width="16" height="2" fill="#6f6052"/>
+  <rect x="40" y="243" width="2" height="2" fill="#6f6052"/>
+  <rect x="50" y="243" width="2" height="2" fill="#6f6052"/>
+  <text x="64" y="242" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.7"><tspan fill="#4f7348">SLOT 03</tspan><tspan dx="8" fill="#1e1815">// EDGE &amp; INFRA</tspan></text>
+  <rect x="538" y="232" width="38" height="10" fill="#4f7348" opacity="0.22"/>
+  <rect x="538" y="232" width="28" height="10" fill="#4f7348"/>
+  <rect x="36" y="270" width="159" height="30" fill="#e7dcc9"/>
+  <rect x="36" y="270" width="159" height="2" fill="#b5a695"/>
+  <rect x="36" y="298" width="159" height="2" fill="#b5a695"/>
+  <rect x="36" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="193" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="38" y="272" width="3" height="26" fill="#4f7348"/>
+  <text x="116.4" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">NVIDIA Jetson Orin</text>
+  <rect x="205" y="270" width="113" height="30" fill="#e7dcc9"/>
+  <rect x="205" y="270" width="113" height="2" fill="#b5a695"/>
+  <rect x="205" y="298" width="113" height="2" fill="#b5a695"/>
+  <rect x="205" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="316" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="207" y="272" width="3" height="26" fill="#4f7348"/>
+  <text x="262.6" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">ONNX Runtime</text>
+  <rect x="328" y="270" width="121" height="30" fill="#e7dcc9"/>
+  <rect x="328" y="270" width="121" height="2" fill="#b5a695"/>
+  <rect x="328" y="298" width="121" height="2" fill="#b5a695"/>
+  <rect x="328" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="447" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="330" y="272" width="3" height="26" fill="#4f7348"/>
+  <text x="389.4" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">WebGPU &amp; WASM</text>
+  <rect x="36" y="312" width="151" height="30" fill="#e7dcc9"/>
+  <rect x="36" y="312" width="151" height="2" fill="#b5a695"/>
+  <rect x="36" y="340" width="151" height="2" fill="#b5a695"/>
+  <rect x="36" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="185" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="38" y="314" width="3" height="26" fill="#4f7348"/>
+  <text x="112.6" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Multi-Stream RTSP</text>
+  <rect x="197" y="312" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="197" y="312" width="92" height="2" fill="#b5a695"/>
+  <rect x="197" y="340" width="92" height="2" fill="#b5a695"/>
+  <rect x="197" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="287" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="199" y="314" width="3" height="26" fill="#4f7348"/>
+  <text x="244.0" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Docker</text>
+  <rect x="299" y="312" width="174" height="30" fill="#e7dcc9"/>
+  <rect x="299" y="312" width="174" height="2" fill="#b5a695"/>
+  <rect x="299" y="340" width="174" height="2" fill="#b5a695"/>
+  <rect x="299" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="471" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="301" y="314" width="3" height="26" fill="#4f7348"/>
+  <text x="387.0" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">OCI &amp; GitHub Actions</text>
+  <polygon points="611,218 1179,218 1179,221 1182,221 1182,361 1179,361 1179,364 611,364 611,361 608,361 608,221 611,221" fill="#fbf7ef"/>
+  <rect x="611" y="218" width="568" height="2" fill="#5c4d42"/>
+  <rect x="611" y="362" width="568" height="2" fill="#5c4d42"/>
+  <rect x="608" y="221" width="2" height="140" fill="#5c4d42"/>
+  <rect x="1180" y="221" width="2" height="140" fill="#5c4d42"/>
+  <rect x="610" y="220" width="1" height="2" fill="#5c4d42"/>
+  <rect x="1179" y="220" width="1" height="2" fill="#5c4d42"/>
+  <rect x="610" y="361" width="1" height="2" fill="#5c4d42"/>
+  <rect x="1179" y="361" width="1" height="2" fill="#5c4d42"/>
+  <rect x="611" y="220" width="568" height="2" fill="#ffffff" opacity="0.5"/>
+  <rect x="610" y="220" width="570" height="34" fill="#efe7d9"/>
+  <rect x="610" y="254" width="570" height="2" fill="#5c4d42"/>
+  <rect x="612" y="222" width="6" height="30" fill="#6f6052"/>
+  <rect x="626" y="227" width="20" height="2" fill="#6f6052"/>
+  <rect x="626" y="229" width="2" height="2" fill="#6f6052"/>
+  <rect x="628" y="229" width="4" height="2" fill="#c85424"/>
+  <rect x="632" y="229" width="14" height="2" fill="#6f6052"/>
+  <rect x="626" y="231" width="20" height="2" fill="#6f6052"/>
+  <rect x="626" y="233" width="2" height="2" fill="#6f6052"/>
+  <rect x="628" y="233" width="16" height="2" fill="#4f7348"/>
+  <rect x="644" y="233" width="2" height="2" fill="#6f6052"/>
+  <rect x="626" y="235" width="2" height="2" fill="#6f6052"/>
+  <rect x="628" y="235" width="4" height="2" fill="#4f7348"/>
+  <rect x="632" y="235" width="8" height="2" fill="#fffdf8"/>
+  <rect x="640" y="235" width="4" height="2" fill="#4f7348"/>
+  <rect x="644" y="235" width="2" height="2" fill="#6f6052"/>
+  <rect x="626" y="237" width="2" height="2" fill="#6f6052"/>
+  <rect x="628" y="237" width="4" height="2" fill="#4f7348"/>
+  <rect x="632" y="237" width="8" height="2" fill="#fffdf8"/>
+  <rect x="640" y="237" width="4" height="2" fill="#4f7348"/>
+  <rect x="644" y="237" width="2" height="2" fill="#6f6052"/>
+  <rect x="626" y="239" width="2" height="2" fill="#6f6052"/>
+  <rect x="628" y="239" width="16" height="2" fill="#4f7348"/>
+  <rect x="644" y="239" width="2" height="2" fill="#6f6052"/>
+  <rect x="626" y="241" width="20" height="2" fill="#6f6052"/>
+  <rect x="630" y="243" width="12" height="2" fill="#6f6052"/>
+  <rect x="628" y="245" width="16" height="2" fill="#6f6052"/>
+  <text x="654" y="242" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.7"><tspan fill="#6f6052">SLOT 04</tspan><tspan dx="8" fill="#1e1815">// BACKEND &amp; WEB</tspan></text>
+  <rect x="1128" y="232" width="38" height="10" fill="#6f6052" opacity="0.22"/>
+  <rect x="1128" y="232" width="28" height="10" fill="#6f6052"/>
+  <rect x="626" y="270" width="144" height="30" fill="#e7dcc9"/>
+  <rect x="626" y="270" width="144" height="2" fill="#b5a695"/>
+  <rect x="626" y="298" width="144" height="2" fill="#b5a695"/>
+  <rect x="626" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="768" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="628" y="272" width="3" height="26" fill="#6f6052"/>
+  <text x="698.8" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Python · FastAPI</text>
+  <rect x="780" y="270" width="98" height="30" fill="#e7dcc9"/>
+  <rect x="780" y="270" width="98" height="2" fill="#b5a695"/>
+  <rect x="780" y="298" width="98" height="2" fill="#b5a695"/>
+  <rect x="780" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="876" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="782" y="272" width="3" height="26" fill="#6f6052"/>
+  <text x="830.0" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">TypeScript</text>
+  <rect x="888" y="270" width="182" height="30" fill="#e7dcc9"/>
+  <rect x="888" y="270" width="182" height="2" fill="#b5a695"/>
+  <rect x="888" y="298" width="182" height="2" fill="#b5a695"/>
+  <rect x="888" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="1068" y="270" width="2" height="30" fill="#b5a695"/>
+  <rect x="890" y="272" width="3" height="26" fill="#6f6052"/>
+  <text x="979.8" y="289" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">React 19 · Next.js 15</text>
+  <rect x="626" y="312" width="174" height="30" fill="#e7dcc9"/>
+  <rect x="626" y="312" width="174" height="2" fill="#b5a695"/>
+  <rect x="626" y="340" width="174" height="2" fill="#b5a695"/>
+  <rect x="626" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="798" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="628" y="314" width="3" height="26" fill="#6f6052"/>
+  <text x="714.0" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">PostgreSQL / PostGIS</text>
+  <rect x="810" y="312" width="136" height="30" fill="#e7dcc9"/>
+  <rect x="810" y="312" width="136" height="2" fill="#b5a695"/>
+  <rect x="810" y="340" width="136" height="2" fill="#b5a695"/>
+  <rect x="810" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="944" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="812" y="314" width="3" height="26" fill="#6f6052"/>
+  <text x="879.0" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Prisma · NestJS</text>
+  <rect x="956" y="312" width="92" height="30" fill="#e7dcc9"/>
+  <rect x="956" y="312" width="92" height="2" fill="#b5a695"/>
+  <rect x="956" y="340" width="92" height="2" fill="#b5a695"/>
+  <rect x="956" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="1046" y="312" width="2" height="30" fill="#b5a695"/>
+  <rect x="958" y="314" width="3" height="26" fill="#6f6052"/>
+  <text x="1003.0" y="331" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1815">Redis</text>
+</svg>
