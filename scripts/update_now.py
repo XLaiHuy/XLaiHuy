@@ -1008,8 +1008,8 @@ def render_hero_svg(theme: str, sky: dict, weather_text: str, time_str: str) -> 
   <rect x="172" y="144" width="42" height="4" fill="#f4b860"/>
 
   <!-- Role & Everyday Developer Tagline -->
-  <text x="44" y="182" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#120d0b">AI Engineer · LLMs, Computer Vision &amp; Edge AI</text>
-  <text x="42" y="180" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#f4b860">AI Engineer · LLMs, Computer Vision &amp; Edge AI</text>
+  <text x="44" y="182" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#120d0b">AI Engineer <tspan font-weight="500">— or Energy, your call</tspan></text>
+  <text x="42" y="180" font-family="{MONO_FONT}" font-size="15.5" font-weight="700" fill="#f4b860">AI Engineer <tspan font-weight="500" fill="#e6dccf" opacity="0.88">— or Energy, your call</tspan></text>
 
   <text x="43" y="216" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#120d0b">Turning AI research into software people actually run —</text>
   <text x="42" y="215" font-family="{SANS_FONT}" font-size="15" font-weight="600" fill="#f5efe4">Turning AI research into software people actually run —</text>
