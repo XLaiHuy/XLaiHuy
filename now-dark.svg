@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 118" width="100%" shape-rendering="crispEdges" role="img" aria-label="Life and Now Pixel Ledger">
+  <defs>
+    <style>
+      .now-wx { animation: nowBob 2.8s ease-in-out infinite; }
+      .now-lap { animation: nowBlink 2.2s ease-in-out infinite; }
+      .now-spark { animation: nowSpark 2.4s ease-in-out infinite; }
+      .now-ball { animation: nowBounce 2.6s ease-in-out 0.6s infinite; }
+      @keyframes nowBob {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -1.5px, 0); }
+      }
+      @keyframes nowBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.62; }
+      }
+      @keyframes nowSpark {
+        0%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        50% { opacity: 0.62; transform: translate3d(0, -1.5px, 0); }
+      }
+      @keyframes nowBounce {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -2px, 0); }
+      }
+    </style>
+  </defs>
+  <polygon points="6,2 1194,2 1194,6 1198,6 1198,112 1194,112 1194,116 6,116 6,112 2,112 2,6 6,6" fill="#171312"/>
+  <rect x="6" y="2" width="1188" height="2" fill="#4a3c34"/>
+  <rect x="6" y="114" width="1188" height="2" fill="#4a3c34"/>
+  <rect x="2" y="6" width="2" height="106" fill="#4a3c34"/>
+  <rect x="1196" y="6" width="2" height="106" fill="#4a3c34"/>
+  <rect x="4" y="4" width="2" height="2" fill="#4a3c34"/>
+  <rect x="1194" y="4" width="2" height="2" fill="#4a3c34"/>
+  <rect x="4" y="112" width="2" height="2" fill="#4a3c34"/>
+  <rect x="1194" y="112" width="2" height="2" fill="#4a3c34"/>
+  <rect x="6" y="4" width="1188" height="2" fill="#332924" opacity="0.5"/>
+  <rect x="4" y="4" width="1192" height="36" fill="#221b18"/>
+  <rect x="4" y="40" width="1192" height="2" fill="#4a3c34"/>
+
+  <rect x="299" y="4" width="2" height="110" fill="#4a3c34"/>
+  <rect x="599" y="4" width="2" height="110" fill="#4a3c34"/>
+  <rect x="899" y="4" width="2" height="110" fill="#4a3c34"/>
+
+    <g class="now-wx">
+      <rect x="30" y="15" width="4" height="2" fill="#e8b054"/>
+      <rect x="24" y="17" width="2" height="2" fill="#e8b054"/>
+      <rect x="30" y="17" width="4" height="2" fill="#e8b054"/>
+      <rect x="38" y="17" width="2" height="2" fill="#e8b054"/>
+      <rect x="26" y="19" width="12" height="2" fill="#e8b054"/>
+      <rect x="24" y="21" width="4" height="2" fill="#e8b054"/>
+      <rect x="28" y="21" width="8" height="2" fill="#f7d894"/>
+      <rect x="36" y="21" width="4" height="2" fill="#e8b054"/>
+      <rect x="22" y="23" width="4" height="2" fill="#e8b054"/>
+      <rect x="26" y="23" width="12" height="2" fill="#f7d894"/>
+      <rect x="38" y="23" width="4" height="2" fill="#e8b054"/>
+      <rect x="22" y="25" width="4" height="2" fill="#e8b054"/>
+      <rect x="26" y="25" width="12" height="2" fill="#f7d894"/>
+      <rect x="38" y="25" width="4" height="2" fill="#e8b054"/>
+      <rect x="24" y="27" width="4" height="2" fill="#e8b054"/>
+      <rect x="28" y="27" width="8" height="2" fill="#f7d894"/>
+      <rect x="36" y="27" width="4" height="2" fill="#e8b054"/>
+      <rect x="26" y="29" width="12" height="2" fill="#e8b054"/>
+      <rect x="24" y="31" width="2" height="2" fill="#e8b054"/>
+      <rect x="30" y="31" width="4" height="2" fill="#e8b054"/>
+      <rect x="38" y="31" width="2" height="2" fill="#e8b054"/>
+      <rect x="30" y="33" width="4" height="2" fill="#e8b054"/>
+    </g>
+    <text x="50" y="29" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6"><tspan fill="#e06c3a">01</tspan><tspan dx="6" fill="#b0a496">/ SAIGON NOW</tspan></text>
+    <text x="22" y="69" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="700" letter-spacing="-0.3" fill="#f5efe4">33°C · Clear</text>
+    <text x="22" y="95" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#b0a496">11:11 ICT · Wind 8km/h · Cloud 1%</text>
+    <g class="now-lap">
+      <rect x="324" y="17" width="16" height="2" fill="#b0a496"/>
+      <rect x="324" y="19" width="2" height="2" fill="#b0a496"/>
+      <rect x="326" y="19" width="12" height="2" fill="#7fa676"/>
+      <rect x="338" y="19" width="2" height="2" fill="#b0a496"/>
+      <rect x="324" y="21" width="2" height="2" fill="#b0a496"/>
+      <rect x="326" y="21" width="2" height="2" fill="#7fa676"/>
+      <rect x="328" y="21" width="8" height="2" fill="#7fa676"/>
+      <rect x="336" y="21" width="2" height="2" fill="#7fa676"/>
+      <rect x="338" y="21" width="2" height="2" fill="#b0a496"/>
+      <rect x="324" y="23" width="2" height="2" fill="#b0a496"/>
+      <rect x="326" y="23" width="2" height="2" fill="#7fa676"/>
+      <rect x="328" y="23" width="8" height="2" fill="#e8b054"/>
+      <rect x="336" y="23" width="2" height="2" fill="#7fa676"/>
+      <rect x="338" y="23" width="2" height="2" fill="#b0a496"/>
+      <rect x="324" y="25" width="16" height="2" fill="#b0a496"/>
+      <rect x="322" y="27" width="20" height="2" fill="#b0a496"/>
+      <rect x="322" y="29" width="20" height="2" fill="#4a3c34"/>
+    </g>
+    <text x="350" y="29" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6"><tspan fill="#e06c3a">02</tspan><tspan dx="6" fill="#b0a496">/ TINKERING</tspan></text>
+    <text x="322" y="69" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="700" letter-spacing="-0.3" fill="#f5efe4">ACD-CLIP-NextGen</text>
+    <text x="322" y="95" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#b0a496">Python · Recently active</text>
+    <g class="now-spark">
+      <rect x="630" y="15" width="4" height="2" fill="#e8b054"/>
+      <rect x="630" y="17" width="4" height="2" fill="#e8b054"/>
+      <rect x="626" y="19" width="2" height="2" fill="#e8b054"/>
+      <rect x="630" y="19" width="4" height="2" fill="#f7d894"/>
+      <rect x="636" y="19" width="2" height="2" fill="#e8b054"/>
+      <rect x="628" y="21" width="2" height="2" fill="#e8b054"/>
+      <rect x="630" y="21" width="4" height="2" fill="#f7d894"/>
+      <rect x="634" y="21" width="2" height="2" fill="#e8b054"/>
+      <rect x="622" y="23" width="4" height="2" fill="#e8b054"/>
+      <rect x="626" y="23" width="12" height="2" fill="#f7d894"/>
+      <rect x="638" y="23" width="4" height="2" fill="#e8b054"/>
+      <rect x="622" y="25" width="4" height="2" fill="#e8b054"/>
+      <rect x="626" y="25" width="12" height="2" fill="#f7d894"/>
+      <rect x="638" y="25" width="4" height="2" fill="#e8b054"/>
+      <rect x="628" y="27" width="2" height="2" fill="#e8b054"/>
+      <rect x="630" y="27" width="4" height="2" fill="#f7d894"/>
+      <rect x="634" y="27" width="2" height="2" fill="#e8b054"/>
+      <rect x="626" y="29" width="2" height="2" fill="#e8b054"/>
+      <rect x="630" y="29" width="4" height="2" fill="#f7d894"/>
+      <rect x="636" y="29" width="2" height="2" fill="#e8b054"/>
+      <rect x="630" y="31" width="4" height="2" fill="#e8b054"/>
+      <rect x="630" y="33" width="4" height="2" fill="#e8b054"/>
+    </g>
+    <text x="650" y="29" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6"><tspan fill="#e06c3a">03</tspan><tspan dx="6" fill="#b0a496">/ DIRECTION</tspan></text>
+    <text x="622" y="69" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="700" letter-spacing="-0.3" fill="#f5efe4">Papers → Products</text>
+    <text x="622" y="95" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#b0a496">LLMs, Vision &amp; Edge AI</text>
+    <g class="now-ball">
+      <rect x="928" y="15" width="8" height="2" fill="#5c2712"/>
+      <rect x="926" y="17" width="4" height="2" fill="#5c2712"/>
+      <rect x="930" y="17" width="4" height="2" fill="#e06c3a"/>
+      <rect x="934" y="17" width="4" height="2" fill="#5c2712"/>
+      <rect x="924" y="19" width="4" height="2" fill="#5c2712"/>
+      <rect x="928" y="19" width="2" height="2" fill="#e06c3a"/>
+      <rect x="930" y="19" width="4" height="2" fill="#241610"/>
+      <rect x="934" y="19" width="2" height="2" fill="#e06c3a"/>
+      <rect x="936" y="19" width="4" height="2" fill="#5c2712"/>
+      <rect x="922" y="21" width="4" height="2" fill="#5c2712"/>
+      <rect x="926" y="21" width="2" height="2" fill="#e06c3a"/>
+      <rect x="928" y="21" width="2" height="2" fill="#241610"/>
+      <rect x="930" y="21" width="2" height="2" fill="#e06c3a"/>
+      <rect x="932" y="21" width="2" height="2" fill="#241610"/>
+      <rect x="934" y="21" width="2" height="2" fill="#e06c3a"/>
+      <rect x="936" y="21" width="2" height="2" fill="#241610"/>
+      <rect x="938" y="21" width="4" height="2" fill="#5c2712"/>
+      <rect x="922" y="23" width="2" height="2" fill="#5c2712"/>
+      <rect x="924" y="23" width="16" height="2" fill="#241610"/>
+      <rect x="940" y="23" width="2" height="2" fill="#5c2712"/>
+      <rect x="922" y="25" width="2" height="2" fill="#5c2712"/>
+      <rect x="924" y="25" width="16" height="2" fill="#241610"/>
+      <rect x="940" y="25" width="2" height="2" fill="#5c2712"/>
+      <rect x="922" y="27" width="4" height="2" fill="#5c2712"/>
+      <rect x="926" y="27" width="2" height="2" fill="#e06c3a"/>
+      <rect x="928" y="27" width="2" height="2" fill="#241610"/>
+      <rect x="930" y="27" width="2" height="2" fill="#e06c3a"/>
+      <rect x="932" y="27" width="2" height="2" fill="#241610"/>
+      <rect x="934" y="27" width="2" height="2" fill="#e06c3a"/>
+      <rect x="936" y="27" width="2" height="2" fill="#241610"/>
+      <rect x="938" y="27" width="4" height="2" fill="#5c2712"/>
+      <rect x="924" y="29" width="4" height="2" fill="#5c2712"/>
+      <rect x="928" y="29" width="2" height="2" fill="#e06c3a"/>
+      <rect x="930" y="29" width="4" height="2" fill="#241610"/>
+      <rect x="934" y="29" width="2" height="2" fill="#e06c3a"/>
+      <rect x="936" y="29" width="4" height="2" fill="#5c2712"/>
+      <rect x="926" y="31" width="4" height="2" fill="#5c2712"/>
+      <rect x="930" y="31" width="4" height="2" fill="#e06c3a"/>
+      <rect x="934" y="31" width="4" height="2" fill="#5c2712"/>
+      <rect x="928" y="33" width="8" height="2" fill="#5c2712"/>
+    </g>
+    <text x="950" y="29" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.6"><tspan fill="#e06c3a">04</tspan><tspan dx="6" fill="#b0a496">/ OFF KEYBOARD</tspan></text>
+    <text x="922" y="69" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21.5" font-weight="700" letter-spacing="-0.3" fill="#f5efe4">Volleyball &amp; Hoops</text>
+    <text x="922" y="95" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#b0a496">One Piece · Coffee</text>
+</svg>
