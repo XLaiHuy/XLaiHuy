@@ -122,7 +122,7 @@ PROJECTS = [
         "slug": "fincopilot",
         "title": "FinCopilot AI",
         "category": "AI APP",
-        "status": "LIVE APP",
+        "status": "DOCKER / OCI",
         "accent": "#7fa676",
         "accent_light": "#4f7348",
         "desc": "Personal finance & anti-scam defense blending AI + rules",
@@ -131,7 +131,7 @@ PROJECTS = [
         "fit": "cover",
         "image2": PORFOLIO_IMG_DIR / "fincopilot-radar.webp",
         "fit2": "contain",
-        "is_live": True,
+        "is_live": False,
         "delay": "-3.0s",
     },
     {
@@ -179,7 +179,7 @@ PROJECTS = [
         "fit": "cover",
         "image2": PORFOLIO_IMG_DIR / "airsense-secondary.webp",
         "fit2": "contain",
-        "is_live": True,
+        "is_live": False,
         "delay": "-7.5s",
     },
 ]

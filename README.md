@@ -71,7 +71,7 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
         </picture>
       </a>
       <br />
-      <sub><a href="https://fincopilot-tht.me"><b>Live App</b></a> · <a href="https://github.com/XLaiHuy/AI-DSF"><b>Repo</b></a></sub>
+      <sub><a href="https://github.com/XLaiHuy/AI-DSF"><b>Repo</b></a></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://github.com/XLaiHuy/Smart-LLM-Optimizer">
