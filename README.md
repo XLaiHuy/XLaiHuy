@@ -98,25 +98,26 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
       <sub><a href="https://sign-emotion.vercel.app"><b>Live App</b></a> · <a href="https://github.com/XLaiHuy/Sign-Emotion"><b>Repo</b></a></sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <a href="https://github.com/XLaiHuy/AirSense-AI">
+      <a href="https://github.com/XLaiHuy/Hustly-Judge">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-airsense-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-airsense-light.svg" />
-          <img src="./assets/cards/card-airsense-dark.svg" alt="AirSense AI Project Card" width="100%" />
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/card-hustly-judge-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/cards/card-hustly-judge-light.svg" />
+          <img src="./assets/cards/card-hustly-judge-dark.svg" alt="Hustly Judge Engine Project Card" width="100%" />
         </picture>
       </a>
       <br />
-      <sub><a href="https://air-sense-ai-six.vercel.app"><b>Live Demo</b></a> · <a href="https://github.com/XLaiHuy/AirSense-AI"><b>Repo</b></a></sub>
+      <sub><a href="https://github.com/XLaiHuy/Hustly-Judge/releases/tag/DemoHustLy"><b>Demo Video</b></a> · <a href="https://github.com/XLaiHuy/Hustly-Judge"><b>Repo</b></a></sub>
     </td>
   </tr>
 </table>
 
 <details>
-  <summary>▸ <b>More Research, Papers &amp; Live Demos</b> (Multi-Agent Safe-RAG · EfficientNet-Hybrid-FER)</summary>
+  <summary>▸ <b>More Research, Papers &amp; Live Demos</b> (AirSense AI · Multi-Agent Safe-RAG · EfficientNet-Hybrid-FER)</summary>
   <br />
 
 | Project | Focus & Approach | Links |
 | :--- | :--- | :--- |
+| **[AirSense AI](https://github.com/XLaiHuy/AirSense-AI)** | Urban air quality Web GIS, wind-aware PM2.5 dispersion, GraphRAG & clean-route A* (`MapLibre` · `FastAPI` · `PostGIS`) | [Live Demo](https://air-sense-ai-six.vercel.app) · [Repo](https://github.com/XLaiHuy/AirSense-AI) |
 | **[Multi-Agent Safe-RAG](https://github.com/XLaiHuy/Multi-Agent-RAG)** | Evidence-bounded legal contract assistant with Planner, Critic & Verifier agents (`FastAPI` · `React 19`) | [Repo](https://github.com/XLaiHuy/Multi-Agent-RAG) |
 | **[EfficientNet-Hybrid-FER](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER)** | Comparing lightweight EfficientNet-B0 hybrid architectures for facial emotion recognition (`PyTorch`) | [Paper PDF](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER/blob/main/assets/paper/A_Comparative_Study_of_EfficientNet_B0.pdf) · [Checkpoints](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER/releases/tag/v1.0.0-checkpoints) · [Repo](https://github.com/XLaiHuy/EfficientNet-Hybrid-FER) |
 | **[3D Portfolio Showroom](https://ch-phan.tech)** | Interactive portfolio built with React, Vite & Three.js exoplanet showcase | [ch-phan.tech](https://ch-phan.tech) · [Repo](https://github.com/XLaiHuy/Porfolio) |
