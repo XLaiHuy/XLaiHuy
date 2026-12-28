@@ -106,7 +106,7 @@ Always happy to chat about AI engineering roles or side projects. Outside of cod
         </picture>
       </a>
       <br />
-      <sub><a href="https://github.com/XLaiHuy/Hustly-Judge/releases/tag/DemoHustLy"><b>Demo Video</b></a> · <a href="https://github.com/XLaiHuy/Hustly-Judge"><b>Repo</b></a></sub>
+      <sub><a href="https://github.com/XLaiHuy/Hustly-Judge/releases/tag/DemoHustLy"><b>Demo Video</b></a> · <a href="https://ch-phan.tech/certs/hack-at-hustly-2026.png"><b>Certificate</b></a> · <a href="https://github.com/XLaiHuy/Hustly-Judge"><b>Repo</b></a></sub>
     </td>
   </tr>
 </table>
